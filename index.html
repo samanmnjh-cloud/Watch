@@ -224,8 +224,8 @@ const C = {
   blue: '#2E5CFF', green: '#0B7A42', red: '#C62828', amber: '#9A6400',
   orange: '#C2410C', gray: '#9AA1AC', ink: '#0B0D12', ink2: '#3F4552', ink3: '#6B7280',
 };
-const APP_VERSION = 'v15';
-const APP_BUILT = '8 Nov 2026';
+const APP_VERSION = 'v16';
+const APP_BUILT = '2026-11-29';
 const MONO = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 /* Green, red and orange already mean added, reduced and trimmed, so a wallet
@@ -707,9 +707,9 @@ function Btn({ children, onClick, kind = 'default', disabled, style, title, ...r
     </button>
   );
 }
-function Chip({ on, children, onClick, title }) {
+function Chip({ on, children, onClick, title, ...rest }) {
   return (
-    <button type="button" onClick={onClick} title={title} style={{
+    <button {...rest} type="button" onClick={onClick} title={title} style={{
       border: '1px solid ' + (on ? '#C3CFFF' : C.border), background: on ? '#EEF2FF' : C.card,
       color: on ? C.blue : C.ink3, fontWeight: on ? 700 : 500, borderRadius: 999,
       padding: '5px 12px', font: 'inherit', fontSize: 12.5, cursor: 'pointer',
@@ -746,9 +746,10 @@ function Dot({ colour, size = 10 }) {
   return <span style={{ width: size, height: size, borderRadius: 3, background: colour,
     flexShrink: 0, display: 'inline-block' }} />;
 }
-function Card({ children, style }) {
-  return <div style={Object.assign({ background: C.card, border: '1px solid ' + C.border,
-    borderRadius: 12, overflow: 'hidden', marginBottom: 14 }, style)}>{children}</div>;
+function Card({ children, style, ...rest }) {
+  return <div {...rest} style={Object.assign({ background: C.card,
+    border: '1px solid ' + C.border, borderRadius: 12, overflow: 'hidden',
+    marginBottom: 14 }, style)}>{children}</div>;
 }
 function CardHead({ children }) {
   return <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 15px',
@@ -821,51 +822,38 @@ const REDO = (
     <path d="M3 12a9 9 0 1 0 2.6-6.4" /><path d="M3 4v5h5" /></svg>
 );
 
-function WalletStrip({ wallets, books, counts, sel, hidden, onPick, onHide, onRemove, onAdd }) {
+function WalletStrip({ wallets, sel, hidden, onPick, onHide, onRemove, onAdd }) {
+  /* A button, not a dashboard. The numbers live in the Wallets tab, which
+     is where you go when you want them. */
   return (
-    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
+    <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap', marginBottom: 16 }}>
       {wallets.map((w) => {
-        const b = books[w.id];
         const isSel = sel === w.id, isHid = !!hidden[w.id];
         return (
           <div key={w.id} data-wallet={w.id}
-            onClick={(e) => { if (e.target.closest('[data-stop]') || isHid) return; onPick(w.id); }}
-            style={{ flex: '1 1 232px', minWidth: 216, background: C.card, borderRadius: 10,
-              border: '1px solid ' + (isSel ? C.blue : C.border),
+            onClick={(e) => { if (e.target.closest('[data-stop]')) return; onPick(w.id); }}
+            style={{ display: 'flex', alignItems: 'center', gap: 8, background: C.card,
+              borderRadius: 999, border: '1px solid ' + (isSel ? C.blue : C.border),
               boxShadow: isSel ? '0 0 0 2px ' + C.blue + '22' : 'none',
-              opacity: isHid ? 0.42 : 1, padding: '11px 13px', cursor: isHid ? 'default' : 'pointer' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <WalletMark w={w} size={30} />
-              <span style={{ fontSize: 13, fontWeight: 700, minWidth: 0, overflow: 'hidden',
-                textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{w.label}</span>
-              {w.mine && <span style={{ fontSize: 9.5, letterSpacing: 0.5, textTransform: 'uppercase',
-                fontWeight: 700, color: C.ink2, background: C.cardAlt, border: '1px solid ' + C.border,
-                borderRadius: 4, padding: '0 5px', lineHeight: '15px', flexShrink: 0 }}>you</span>}
-              <span style={{ flex: 1 }} />
-              <span data-stop style={{ display: 'flex', gap: 1 }}>
-                <IconBtn title={isHid ? 'Show this wallet' : 'Hide this wallet'}
-                  onClick={() => onHide(w.id)}>{isHid ? EYE_OFF : EYE}</IconBtn>
-                <IconBtn title="Remove this wallet" onClick={() => onRemove(w)}>×</IconBtn>
-              </span>
-            </div>
-            <div style={{ fontFamily: MONO, fontSize: 10.5, color: C.ink3, marginTop: 4 }}>
-              {shortAddr(w.addr)}
-            </div>
-            <div style={{ display: 'flex', gap: 14, marginTop: 8, fontSize: 11.5, color: C.ink3 }}>
-              <span><b style={{ color: C.ink, fontSize: 15, display: 'block', lineHeight: 1.2 }}>
-                {b ? money(b.tot) : '—'}</b>portfolio</span>
-              <span><b style={{ color: C.ink, fontSize: 15, display: 'block', lineHeight: 1.2 }}>
-                {b ? b.pos.length : '—'}</b>markets</span>
-              <span><b style={{ color: counts[w.id] ? w.colour : C.gray, fontSize: 15,
-                display: 'block', lineHeight: 1.2 }}>{counts[w.id] || 0}</b>moves</span>
-            </div>
+              opacity: isHid ? 0.45 : 1, padding: '5px 7px 5px 6px', cursor: 'pointer' }}>
+            <WalletMark w={w} size={26} />
+            <span style={{ fontSize: 13, fontWeight: 650, maxWidth: 150, overflow: 'hidden',
+              textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{w.label}</span>
+            {w.mine && <span style={{ fontSize: 9.5, letterSpacing: 0.5, textTransform: 'uppercase',
+              fontWeight: 700, color: C.ink2, background: C.cardAlt, border: '1px solid ' + C.border,
+              borderRadius: 4, padding: '0 5px', lineHeight: '15px', flexShrink: 0 }}>you</span>}
+            <span data-stop style={{ display: 'flex', gap: 1 }}>
+              <IconBtn title={isHid ? 'Show this wallet' : 'Hide this wallet'}
+                onClick={() => onHide(w.id)}>{isHid ? EYE_OFF : EYE}</IconBtn>
+              <IconBtn title="Remove this wallet" onClick={() => onRemove(w)}>×</IconBtn>
+            </span>
           </div>
         );
       })}
-      <button type="button" onClick={onAdd} style={{ flex: '0 0 136px', display: 'flex', gap: 7,
+      <button type="button" onClick={onAdd} style={{ display: 'flex', gap: 7,
         alignItems: 'center', justifyContent: 'center', border: '1px dashed ' + C.border,
-        borderRadius: 10, color: C.ink3, font: 'inherit', fontSize: 12.5, cursor: 'pointer',
-        background: C.card }}>{PLUS} Add wallet</button>
+        borderRadius: 999, color: C.ink3, font: 'inherit', fontSize: 12.5, cursor: 'pointer',
+        background: C.card, padding: '6px 14px' }}>{PLUS} Add wallet</button>
     </div>
   );
 }
@@ -938,7 +926,56 @@ function amountOf(d) {
    them been doing", which a list of individual fills does not: a run of adds
    becomes one number, reduce-then-exit becomes an exit, and a wallet that
    bought and sold the same market shows its net. */
-function ActivitySummary({ events, wallets, byId, onOpenMarket, now }) {
+/* Polymarket's own page for a market. The event slug is the permanent
+   address; the market slug picks the leg inside a multi-outcome event. */
+function marketUrl(e) {
+  const ev = (e && e.eventSlug) || '';
+  const mk = (e && e.slug) || '';
+  if (!ev && !mk) return null;
+  return 'https://polymarket.com/event/' + (ev || mk) +
+    (ev && mk && ev !== mk ? '/' + mk : '');
+}
+
+const OUTLINK = (
+  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+    strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14 4h6v6" /><path d="M20 4 11 13" />
+    <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+);
+
+function GoToMarket({ e }) {
+  const href = marketUrl(e);
+  if (!href) return <span />;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" data-stop
+      title="Open this market on Polymarket"
+      onClick={(ev) => ev.stopPropagation()}
+      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+        width: 24, height: 24, borderRadius: 6, color: C.ink3, textDecoration: 'none' }}
+      onMouseEnter={(ev) => { ev.currentTarget.style.color = C.blue;
+        ev.currentTarget.style.background = C.blue + '12'; }}
+      onMouseLeave={(ev) => { ev.currentTarget.style.color = C.ink3;
+        ev.currentTarget.style.background = 'transparent'; }}>
+      {OUTLINK}
+    </a>
+  );
+}
+
+/* A market you are in yourself, marked on someone else's move. */
+function MineDot({ on }) {
+  if (!on) return <span />;
+  return <span title="You hold this market too" style={{ width: 8, height: 8,
+    background: C.blue, display: 'block', transform: 'rotate(45deg)', borderRadius: 1.5 }} />;
+}
+
+const SUM_SORTS = [
+  ['size', 'Cash in'],
+  ['recent', 'Recent'],
+  ['added', 'Added'],
+  ['reduced', 'Reduced'],
+];
+
+function ActivitySummary({ events, wallets, byId, onOpenMarket, now, sort, mineKeys }) {
   const blocks = useMemo(() => {
     const perWallet = {};
     events.forEach((e) => {
@@ -953,23 +990,36 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now }) {
         const d = digest(es);
         return d && { key: k, title: es[0].title, icon: es[0].icon,
           outcome: es[0].outcome, fresh: es.some((e) => e.fresh),
+          slug: es[0].slug, eventSlug: es[0].eventSlug,
           avg: avgFill(es), d };
-      }).filter(Boolean).sort((a, b) => b.d.last - a.d.last);
+      }).filter(Boolean);
+      /* Four questions, four orders: how much went in, what happened last,
+         what they bought into, what they backed out of. */
+      const bought = (r) => r.d.kind === 'ADDED' || r.d.kind === 'NEW';
+      if (sort === 'size') rows.sort((a, b) => b.d.inn - a.d.inn);
+      else if (sort === 'added') {
+        rows.sort((a, b) => (bought(b) - bought(a)) || (b.d.inn - a.d.inn));
+      } else if (sort === 'reduced') {
+        rows.sort((a, b) => (bought(a) - bought(b)) || (b.d.out - a.d.out));
+      } else rows.sort((a, b) => b.d.last - a.d.last);
       if (!rows.length) return null;
       const inn = rows.reduce((a, r) => a + r.d.inn, 0);
       const out = rows.reduce((a, r) => a + r.d.out, 0);
       const moves = rows.reduce((a, r) => a + r.d.n, 0);
       return { w, rows, inn, out, moves };
-    }).filter(Boolean).sort((a, b) => b.rows[0].d.last - a.rows[0].d.last);
-  }, [events, wallets]);
+    }).filter(Boolean).sort((a, b) => (sort === 'size' || sort === 'added')
+      ? b.inn - a.inn
+      : sort === 'reduced' ? b.out - a.out
+      : b.rows[0].d.last - a.rows[0].d.last);
+  }, [events, wallets, sort]);
 
   if (!blocks.length) {
     return <div style={{ padding: 26, textAlign: 'center', color: C.ink3, fontSize: 13 }}>
       Nothing in this window.</div>;
   }
   const ROW = { display: 'grid',
-    gridTemplateColumns: '32px 50px minmax(0,1fr) 108px 86px 58px 64px',
-    gap: 12, alignItems: 'center', padding: '11px 16px 11px 27px',
+    gridTemplateColumns: '12px 32px 50px minmax(0,1fr) 108px 86px 58px 64px 26px',
+    gap: 10, alignItems: 'center', padding: '11px 16px 11px 18px',
     borderTop: '1px solid #F2F4F7', fontSize: 13.5, lineHeight: 1.45,
     borderLeft: '3px solid transparent' };
   const NEW_ROW = Object.assign({}, ROW, { borderLeft: '3px solid ' + C.blue });
@@ -994,6 +1044,7 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now }) {
           {b.rows.map((r) => (
             <div key={r.key} data-fresh={r.fresh ? '1' : undefined}
               style={r.fresh ? NEW_ROW : ROW}>
+              <MineDot on={mineKeys && mineKeys[r.key]} />
               <MarketIcon src={r.icon} size={30} />
               <Badge kind={r.outcome === 'YES' ? 'YES' : 'NO'} width={50} />
               <span data-summary-market={r.key} onClick={() => onOpenMarket(r.key)} title={r.title}
@@ -1005,6 +1056,7 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now }) {
               <Tiny style={{ textAlign: 'right' }} title="Average price across these moves">
                 {cents(r.avg) ? '@ ' + cents(r.avg) : '—'}</Tiny>
               <Tiny style={{ textAlign: 'right' }}>{ago(r.d.last, now)}</Tiny>
+              <GoToMarket e={r} />
             </div>
           ))}
         </div>
@@ -1014,7 +1066,18 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now }) {
 }
 
 function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, now }) {
-  const [sub, setSub] = useState('every');
+  const [sub, setSub] = useState('summary');
+  const [sumSort, setSumSort] = useState('size');
+  /* Everything your own wallets hold, so someone else's move in one of them
+     can be flagged. */
+  const mineKeys = useMemo(() => {
+    const m = {};
+    wallets.filter((w) => w.mine).forEach((w) => {
+      const b = books[w.id];
+      if (b) b.pos.forEach((p) => { m[p.key] = 1; });
+    });
+    return m;
+  }, [wallets, books]);
   const byId = useMemo(() => {
     const m = {}; wallets.forEach((w) => { m[w.id] = w; }); return m;
   }, [wallets]);
@@ -1044,7 +1107,7 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
      a border rather than a shade so a run of new moves reads as one block,
      and the padding gives the width back so nothing shifts. */
   const ROW = { display: 'grid',
-    gridTemplateColumns: '58px 24px 32px 86px 48px minmax(0,1fr) 116px 78px 86px 92px',
+    gridTemplateColumns: '12px 56px 24px 32px 84px 48px minmax(0,1fr) 108px 74px 82px 88px 26px',
     gap: 9, alignItems: 'center', padding: '11px 16px', borderTop: '1px solid #F2F4F7',
     fontSize: 13.5, lineHeight: 1.45, borderLeft: '3px solid transparent' };
   const NEW_ROW = Object.assign({}, ROW, { borderLeft: '3px solid ' + C.blue });
@@ -1064,9 +1127,17 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
           </React.Fragment>
         ) : <Tiny>everyone you follow · tap a card to see just one</Tiny>}
         <span style={{ display: 'flex', gap: 6, marginLeft: 10 }}>
-          <Chip on={sub === 'every'} onClick={() => setSub('every')}>Every move</Chip>
           <Chip on={sub === 'summary'} onClick={() => setSub('summary')}>Summary</Chip>
+          <Chip on={sub === 'every'} onClick={() => setSub('every')}>Every move</Chip>
         </span>
+        {sub === 'summary' && (
+          <span style={{ display: 'flex', gap: 6 }}>
+            {SUM_SORTS.map((o) => (
+              <Chip key={o[0]} on={sumSort === o[0]}
+                onClick={() => setSumSort(o[0])}>{o[1]}</Chip>
+            ))}
+          </span>
+        )}
         <span style={{ marginLeft: 'auto', fontSize: 12, color: C.ink3 }}>
           {events.length} move{events.length === 1 ? '' : 's'} ·{' '}
           {arrived > 0 && (
@@ -1079,7 +1150,8 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
         </span>
       </CardHead>
       {sub === 'summary' ? (
-        <ActivitySummary events={events} byId={byId} now={now}
+        <ActivitySummary events={events} byId={byId} now={now} sort={sumSort}
+          mineKeys={mineKeys}
           wallets={sel ? wallets.filter((w) => w.id === sel) : wallets}
           onOpenMarket={onOpenMarket} />
       ) : days.map((day) => (
@@ -1098,6 +1170,7 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
             return (
               <div key={e.at + '-' + e.asset + '-' + i} data-fresh={e.fresh ? '1' : undefined}
                 style={e.fresh ? NEW_ROW : ROW}>
+                <MineDot on={mineKeys[e.key]} />
                 <Tiny>{ago(e.at, now)}</Tiny>
                 <WalletMark w={w} size={24} />
                 <MarketIcon src={e.icon} size={32} />
@@ -1124,6 +1197,7 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
                   {held ? money(held.value) : <Tiny>out</Tiny>}
                 </span>
                 <BookShare pct={held ? held.pct : null} colour={w.colour} biggest={big} />
+                <GoToMarket e={e} />
               </div>
             );
           })}
@@ -1161,194 +1235,107 @@ function cellsFor(m, wallets, books, events, cutoff) {
   });
 }
 
-function CompareBars({ cells, height = 84 }) {
-  const top = Math.max.apply(null, cells.map((c) => c.pct).concat([0.0001]));
-  const half = height / 2;
-  return cells.map((c) => {
-    const yes = String(c.outcome).toUpperCase() === 'YES';
-    const h = c.held ? Math.max(7, Math.sqrt(c.pct / top) * (half - 6)) : 0;
-    return (
-      <div key={c.w.id} data-cell={c.w.id}
-        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
-        <div style={{ position: 'relative', width: '100%', height, flexShrink: 0 }}>
-          <div style={{ position: 'absolute', left: 0, right: 0, top: half, height: 1,
-            background: C.border }} />
-          {c.held ? (
-            <div title={c.w.label + ' — ' + c.outcome + ' · ' + money(c.value) +
-              ' · ' + c.pct.toFixed(1) + '% of their book'}
-              style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)',
-                width: 16, borderRadius: 3, background: c.w.colour,
-                height: h, top: yes ? half - h : half }} />
-          ) : (
-            <div style={{ position: 'absolute', left: '50%', top: half - 5,
-              transform: 'translateX(-50%)', fontSize: 11, color: C.ink3 }}>—</div>
-          )}
-        </div>
-        <span style={{ fontSize: 12.5, fontWeight: 700,
-          color: c.held ? C.ink : C.ink3 }}>{c.held ? money(c.value) : 'out'}</span>
-        <Tiny title="Average entry price">{c.held && cents(c.avg) ? '@ ' + cents(c.avg) : ' '}</Tiny>
-        {c.d ? (
-          <span style={{ fontSize: 12.5, fontWeight: 700, color: driftColour(c.drift) }}
-            title={c.d.text + ' · ' + c.moves + ' move' + (c.moves === 1 ? '' : 's') +
-              (cents(c.movedAvg) ? ' at ' + cents(c.movedAvg) + ' on average' : '')}>
-            {(c.drift === 'yes' ? '\u25B2 ' : '\u25BC ') + money(Math.abs(c.moved))}
-          </span>
-        ) : <Tiny>no moves</Tiny>}
-        {c.d && cents(c.movedAvg) ? <Tiny>@ {cents(c.movedAvg)}</Tiny> : <Tiny> </Tiny>}
-      </div>
-    );
-  });
-}
-
-/* The panel that sits under a market, wherever the market is shown. */
+/* Every wallet's figure for one market, laid out as rows rather than as
+   columns of differing height — a column that happened to have fewer lines
+   used to float, and the centre lines stopped agreeing with each other. */
 function MarketCompare({ m, wallets, books, events, cutoff, cols, names }) {
   const cells = useMemo(() => cellsFor(m, wallets, books, events, cutoff),
     [m, wallets, books, events, cutoff]);
+  const H = 84, half = H / 2;
+  const top = Math.max.apply(null, cells.map((c) => c.pct).concat([0.0001]));
+
+  const row = (label, render, key) => (
+    <div key={key} style={{ display: 'grid', gridTemplateColumns: cols, gap: 10,
+      alignItems: 'center' }}>
+      <Tiny style={{ textAlign: 'right', paddingRight: 4 }}>{label}</Tiny>
+      {cells.map((c) => (
+        <div key={c.w.id} style={{ textAlign: 'center', minWidth: 0 }}>{render(c)}</div>
+      ))}
+      <span />
+    </div>
+  );
+
   return (
-    <div style={{ padding: '14px 16px 16px', background: '#FCFCFD' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 10, alignItems: 'end' }}>
-        <div style={{ fontSize: 11, letterSpacing: 0.5, textTransform: 'uppercase',
-          color: C.ink3, fontWeight: 700, paddingBottom: 30 }}>
-          up = yes · down = no
-        </div>
-        <CompareBars cells={cells} />
+    <div style={{ padding: '14px 16px 16px', background: '#FCFCFD', display: 'grid', gap: 6 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 10, alignItems: 'center' }}>
+        <Tiny style={{ textAlign: 'right', paddingRight: 4 }}>up = yes · down = no</Tiny>
+        {cells.map((c) => {
+          const yes = String(c.outcome).toUpperCase() === 'YES';
+          /* Square root, not straight proportion: side by side, 86% of one
+             book and 2% of another are both worth seeing, and a linear
+             scale turns the second into a smudge. */
+          const h = c.held ? Math.max(7, Math.sqrt(c.pct / top) * (half - 6)) : 0;
+          return (
+            <div key={c.w.id} data-cell={c.w.id}
+              style={{ position: 'relative', height: H }}>
+              <div style={{ position: 'absolute', left: 0, right: 0, top: half, height: 1,
+                background: C.border }} />
+              {c.held ? (
+                <div title={c.w.label + ' — ' + c.outcome + ' · ' + money(c.value) +
+                  ' · ' + c.pct.toFixed(1) + '% of their book'}
+                  style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)',
+                    width: 16, borderRadius: 3, background: c.w.colour,
+                    height: h, top: yes ? half - h : half }} />
+              ) : (
+                <span style={{ position: 'absolute', left: '50%', top: half - 9,
+                  transform: 'translateX(-50%)', fontSize: 11, color: C.ink3 }}>—</span>
+              )}
+            </div>
+          );
+        })}
         <span />
       </div>
-      {/* Under the Compare table the wallet names are already in the header
-          above; a market card has no header, so it gets them here. */}
-      {names !== false && (
-      <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 10, marginTop: 10 }}>
-        <span />
-        {cells.map((c) => (
-          <div key={c.w.id} style={{ textAlign: 'center', display: 'flex',
-            alignItems: 'center', justifyContent: 'center', gap: 6, minWidth: 0 }}>
-            <WalletMark w={c.w} size={18} />
-            <Tiny style={{ whiteSpace: 'nowrap', overflow: 'hidden',
-              textOverflow: 'ellipsis' }}>{c.w.label}</Tiny>
-          </div>
-        ))}
-        <span />
-      </div>
-      )}
+
+      {row('holds', (c) => (
+        <span style={{ fontSize: 13, fontWeight: 700, color: c.held ? C.ink : C.ink3 }}
+          title={c.held ? Math.round(c.held.shares).toLocaleString() + ' shares' : ''}>
+          {c.held ? money(c.value) : 'out'}
+        </span>
+      ), 'holds')}
+
+      {row('in at', (c) => (
+        <Tiny>{c.held && cents(c.avg) ? cents(c.avg) : ' '}</Tiny>
+      ), 'entry')}
+
+      {row('moved', (c) => (c.d ? (
+        <span style={{ fontSize: 12.5, fontWeight: 700, color: driftColour(c.drift) }}
+          title={c.d.text + ' · ' + c.moves + ' move' + (c.moves === 1 ? '' : 's')}>
+          {(c.drift === 'yes' ? '▲ ' : '▼ ') + money(Math.abs(c.moved))}
+        </span>
+      ) : <Tiny>no moves</Tiny>), 'moved')}
+
+      {row('at', (c) => (
+        <Tiny>{c.d && cents(c.movedAvg) ? cents(c.movedAvg) : ' '}</Tiny>
+      ), 'movedat')}
+
+      {names !== false && row('', (c) => (
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+          <WalletMark w={c.w} size={18} />
+          <Tiny style={{ whiteSpace: 'nowrap', overflow: 'hidden',
+            textOverflow: 'ellipsis' }}>{c.w.label}</Tiny>
+        </span>
+      ), 'names')}
     </div>
   );
 }
 
-/* ------------------------------------------------------ one market */
-function MarketRow({ m, wallets, books, events, watched, onToggleWatch, onOpen, open, now,
-  sub, onSub, pinned }) {
-  const byId = {}; wallets.forEach((w) => { byId[w.id] = w; });
-  const holders = m.holders;
-  const tot = holders.reduce((a, h) => a + h.value, 0);
-  const outs = {}; holders.forEach((h) => { outs[h.outcome] = 1; });
-  const mine = events.filter((e) => e.key === m.key);
-  const biggest = Math.max.apply(null, holders.map((h) => h.pct).concat([0.0001]));
-  const ROW = { display: 'grid',
-    gridTemplateColumns: '34px minmax(0,1fr) 54px 190px 92px 74px 26px',
-    gap: 12, alignItems: 'center', padding: '13px 16px', borderTop: '1px solid #F2F4F7',
-    fontSize: 13.5, lineHeight: 1.45 };
-
-  const bars = holders.map((h) => {
-    const w = byId[h.w] || {};
-    const yes = h.outcome === 'YES';
-    const len = Math.max(4, h.pct / biggest * 48);
-    return (
-      <div key={h.w} title={(w.label || '') + ' — ' + h.outcome + ', ' + h.pct.toFixed(1) +
-        '% of their book'}
-        style={{ position: 'relative', height: 8, background: C.cardAlt, borderRadius: 2 }}>
-        <span style={Object.assign({ position: 'absolute', top: 0, bottom: 0, borderRadius: 2,
-          width: len + '%', background: w.colour }, yes ? { left: '50%' } : { right: '50%' })} />
-      </div>
-    );
-  });
-
-  const head = (
-    <div style={Object.assign({}, ROW, { cursor: pinned ? 'default' : 'pointer',
-      background: pinned ? '#FCFCFD' : undefined })}
-      data-mrow={m.key}
-      onClick={(e) => { if (e.target.closest('[data-stop]') || pinned) return; onOpen(m.key); }}>
-      <MarketIcon src={m.icon} size={34} />
-      <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden',
-        textOverflow: 'ellipsis' }} title={m.title}>{m.title}</span>
-<span />
-      <span style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 3 }}>
-        {bars}
-        <span style={{ position: 'absolute', left: '50%', top: -2, bottom: -2, width: 1,
-          background: '#B9BFC9' }} />
-      </span>
-      <span style={{ textAlign: 'right', fontWeight: 600 }}>{money(tot)}</span>
-      <Tiny style={{ textAlign: 'right' }}>
-        {mine.length ? mine.length + ' move' + (mine.length === 1 ? '' : 's') : '—'}
-      </Tiny>
-      <span data-stop>
-        <IconBtn title={watched ? 'Remove from watchlist' : 'Add to watchlist'}
-          tone={watched ? C.ink3 : C.blue} onClick={() => onToggleWatch(m.key)}>
-          {watched ? '×' : PLUS}
-        </IconBtn>
-      </span>
-    </div>
-  );
-  if (!open) return <div>{head}</div>;
-
-  const DROW = { display: 'grid',
-    gridTemplateColumns: '132px 46px 78px 58px 92px minmax(0,1fr)',
-    gap: 12, alignItems: 'center', padding: '5px 0', fontSize: 12.5 };
-  const tab = sub || 'summary';
-  /* Summary is now the side-by-side comparison, using the same column
-     widths as the Compare tab so the two read identically. */
-  const cols = 'minmax(0,1fr) repeat(' + Math.max(1, wallets.length) + ', 96px) 186px';
-  const body = tab === 'summary'
-    ? <MarketCompare m={m} wallets={wallets} books={books} events={events}
-        cutoff={0} cols={cols} />
-    : (mine.length ? mine.map((e, i) => {
-      const w = byId[e.w] || {};
-      const d = driftOf(e.kind, e.outcome);
-      return (
-        <div key={i} style={DROW}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 600 }}>
-            <Dot colour={w.colour} />{w.label}
-          </span>
-          <span style={{ width: 84 }}><Badge kind={e.kind} /></span>
-          <span style={{ textAlign: 'right', fontWeight: 600, color: driftColour(d) }}>
-            {signed(e.kind, e.value)}
-          </span>
-          <Tiny style={{ textAlign: 'right' }}>@ {cents(e.price) || '—'}</Tiny>
-          <Tiny style={{ textAlign: 'right' }}>
-            {Math.round(e.shares).toLocaleString()} sh
-          </Tiny>
-          <Tiny>{ago(e.at, now)}</Tiny>
-        </div>
-      );
-    }) : <Tiny style={{ display: 'block', padding: '6px 0' }}>No moves in this window.</Tiny>);
-
-  return (
-    <div>
-      {head}
-      <div style={{ background: '#FCFCFD', borderTop: '1px solid ' + C.border,
-        padding: '11px 15px 13px' }}>
-        <div style={{ display: 'flex', gap: 6, marginBottom: 9 }}>
-          <Chip on={tab === 'summary'} onClick={() => onSub(m.key, 'summary')}>Summary</Chip>
-          <Chip on={tab === 'moves'} onClick={() => onSub(m.key, 'moves')}>Every move</Chip>
-        </div>
-        {body}
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------- markets / watchlist */
 /* --------------------------------------------------- the compare tab */
 function CompareView({ markets, wallets, books, events, cutoff, now, onOpenMarket }) {
   const [open, setOpen] = useState(null);
-  const cols = 'minmax(0,1fr) repeat(' + Math.max(1, wallets.length) + ', 96px) 186px';
+  /* Which wallets this comparison is between. Empty means all of them, so
+     the table is useful before you have chosen anything. */
+  const [picked, setPicked] = useState({});
+  const chosen = wallets.filter((w) => picked[w.id]);
+  const cmp = chosen.length ? chosen : wallets;
+  const cols = 'minmax(0,1fr) repeat(' + Math.max(1, cmp.length) + ', 96px) 186px';
 
   const rows = useMemo(() => markets.map((m) => {
-    const cells = cellsFor(m, wallets, books, events, cutoff);
+    const cells = cellsFor(m, cmp, books, events, cutoff);
     return { m, cells, verdict: verdictOf(cells),
       total: cells.reduce((a, c) => a + c.value, 0),
       moves: cells.reduce((a, c) => a + c.moves, 0),
       fresh: cells.some((c) => c.fresh) };
-  }).sort((a, b) => b.total - a.total), [markets, wallets, books, events, cutoff]);
+  }).sort((a, b) => b.total - a.total), [markets, cmp, books, events, cutoff]);
 
   if (!wallets.length) {
     return <Card><div style={{ padding: 26, textAlign: 'center', color: C.ink3, fontSize: 13 }}>
@@ -1370,16 +1357,25 @@ function CompareView({ markets, wallets, books, events, cutoff, now, onOpenMarke
     <Card>
       <CardHead>
         <span style={{ fontSize: 13, fontWeight: 700 }}>Compare</span>
-        <Tiny>every watched market · tap a row to see the sizes</Tiny>
+        <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {wallets.map((w) => (
+            <Chip key={w.id} on={!!picked[w.id]} data-pick={w.id}
+              onClick={() => setPicked(Object.assign({}, picked,
+                { [w.id]: !picked[w.id] }))}>{w.label}</Chip>
+          ))}
+          {chosen.length > 0 && (
+            <Chip onClick={() => setPicked({})}>All</Chip>
+          )}
+        </span>
         <span style={{ marginLeft: 'auto', fontSize: 12, color: C.ink3 }}>
           {rows.length} market{rows.length === 1 ? '' : 's'}
         </span>
       </CardHead>
       <div style={{ overflowX: 'auto' }}>
-        <div style={{ minWidth: 300 + wallets.length * 106 + 168 }}>
+        <div style={{ minWidth: 300 + cmp.length * 106 + 186 }}>
           <div style={HEAD}>
             <span>Market</span>
-            {wallets.map((w) => (
+            {cmp.map((w) => (
               <span key={w.id} style={{ display: 'flex', alignItems: 'center', gap: 6,
                 justifyContent: 'center', minWidth: 0 }}>
                 <WalletMark w={w} size={18} />
@@ -1417,7 +1413,7 @@ function CompareView({ markets, wallets, books, events, cutoff, now, onOpenMarke
                   color: r.verdict.tone }}>{r.verdict.text}</span>
               </div>
               {open === r.m.key && (
-                <MarketCompare m={r.m} wallets={wallets} books={books} events={events}
+                <MarketCompare m={r.m} wallets={cmp} books={books} events={events}
                   cutoff={cutoff} cols={cols} names={false} />
               )}
             </div>
@@ -1562,7 +1558,7 @@ function WalletsView({ wallets, books, events, now }) {
           alignItems: 'center', padding: '11px 16px', borderTop: '1px solid #F2F4F7',
           fontSize: 13.5, lineHeight: 1.45 };
         return (
-          <Card key={w.id}>
+          <Card key={w.id} data-wallet-book={w.id}>
             <CardHead>
               <WalletMark w={w} size={26} />
               <span style={{ fontSize: 13, fontWeight: 700 }}>{w.label}</span>
@@ -2079,8 +2075,10 @@ function App() {
       </div>
 
       <div style={{ maxWidth: 1180, margin: '0 auto', padding: '16px 18px 80px' }}>
-        <WalletStrip wallets={wallets} books={books} counts={counts} sel={sel} hidden={hidden}
-          onPick={(id) => { setSel(sel === id ? null : id); setTab('activity'); }}
+        {/* Picking a wallet no longer drags you to a tab: it narrows whatever
+            tab you are already on — the feed, or that wallet's portfolio. */}
+        <WalletStrip wallets={wallets} sel={sel} hidden={hidden}
+          onPick={(id) => setSel(sel === id ? null : id)}
           onHide={(id) => { setHidden(Object.assign({}, hidden, { [id]: !hidden[id] }));
             if (sel === id) setSel(null); }}
           onRemove={removeWallet} onAdd={() => setAdding(true)} />
@@ -2109,7 +2107,8 @@ function App() {
             cutoff={cutoff} now={now}
             onOpenMarket={(k) => { setFocus(k); setTab('markets'); }} />
         ) : (
-          <WalletsView wallets={forMarkets} books={books} events={marketEvents} now={now} />
+          <WalletsView books={books} events={marketEvents} now={now}
+            wallets={sel ? forMarkets.filter((w) => w.id === sel) : forMarkets} />
         )}
       </div>
 
