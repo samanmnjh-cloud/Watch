@@ -224,8 +224,8 @@ const C = {
   blue: '#2E5CFF', green: '#0B7A42', red: '#C62828', amber: '#9A6400',
   orange: '#C2410C', gray: '#9AA1AC', ink: '#0B0D12', ink2: '#3F4552', ink3: '#6B7280',
 };
-const APP_VERSION = 'v16';
-const APP_BUILT = '2026-11-29';
+const APP_VERSION = 'v17';
+const APP_BUILT = '2026-12-08';
 const MONO = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 /* Green, red and orange already mean added, reduced and trimmed, so a wallet
@@ -692,6 +692,28 @@ function digest(events) {
   return { kind, text, n: es.length, last: es[es.length - 1].at, net, inn, out };
 }
 
+/* ------------------------------------------------------------ width
+
+   A phone is not a narrow desktop. The tables here put a market's name in a
+   flexible column between fixed ones, and below roughly 760px that column
+   is squeezed to nothing — the one thing you actually need to read. So the
+   layouts have two shapes, and this is how a component knows which it is
+   in. Watching the viewport rather than guessing from the user agent, so
+   turning the phone sideways changes the answer. */
+function useNarrow(at) {
+  const limit = at || 760;
+  const get = () => (typeof window === 'undefined' ? false : window.innerWidth < limit);
+  const [narrow, setNarrow] = useState(get);
+  useEffect(() => {
+    const on = () => setNarrow(get());
+    window.addEventListener('resize', on);
+    window.addEventListener('orientationchange', on);
+    return () => { window.removeEventListener('resize', on);
+      window.removeEventListener('orientationchange', on); };
+  }, [limit]);
+  return narrow;
+}
+
 /* -------------------------------------------------------- primitives */
 function Btn({ children, onClick, kind = 'default', disabled, style, title, ...rest }) {
   const k = { default: { bg: C.card, fg: C.ink2, bd: C.border },
@@ -894,6 +916,8 @@ function verdictOf(cells) {
   }
   if (split) return { text: 'split', tone: C.orange };
   if (leaving) return { text: 'quiet', tone: C.ink3 };
+  /* "all 1 agree" is not a sentence. One holder is a fact about who. */
+  if (held.length === 1) return { text: 'only ' + held[0].w.label, tone: C.ink2 };
   return { text: 'all ' + held.length + ' agree', tone: C.green };
 }
 
@@ -976,6 +1000,7 @@ const SUM_SORTS = [
 ];
 
 function ActivitySummary({ events, wallets, byId, onOpenMarket, now, sort, mineKeys }) {
+  const narrow = useNarrow();
   const blocks = useMemo(() => {
     const perWallet = {};
     events.forEach((e) => {
@@ -1017,7 +1042,10 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now, sort, mineK
     return <div style={{ padding: 26, textAlign: 'center', color: C.ink3, fontSize: 13 }}>
       Nothing in this window.</div>;
   }
-  const ROW = { display: 'grid',
+  const ROW = narrow ? {
+    display: 'block', padding: '11px 14px', borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5, lineHeight: 1.45, borderLeft: '3px solid transparent',
+  } : { display: 'grid',
     gridTemplateColumns: '12px 32px 50px minmax(0,1fr) 108px 86px 58px 64px 26px',
     gap: 10, alignItems: 'center', padding: '11px 16px 11px 18px',
     borderTop: '1px solid #F2F4F7', fontSize: 13.5, lineHeight: 1.45,
@@ -1041,7 +1069,28 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now, sort, mineK
               {b.out > 0 && <span><span style={{ color: C.orange }}>−{money(b.out)}</span> out</span>}
             </span>
           </div>
-          {b.rows.map((r) => (
+          {b.rows.map((r) => (narrow ? (
+            <div key={r.key} data-fresh={r.fresh ? '1' : undefined}
+              style={r.fresh ? NEW_ROW : ROW}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <MineDot on={mineKeys && mineKeys[r.key]} />
+                <MarketIcon src={r.icon} size={24} />
+                <span data-summary-market={r.key} onClick={() => onOpenMarket(r.key)}
+                  style={{ flex: 1, minWidth: 0, color: C.ink, cursor: 'pointer',
+                    fontWeight: 600, lineHeight: 1.35 }}>{r.title}</span>
+                <GoToMarket e={r} />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 7,
+                flexWrap: 'wrap' }}>
+                <Badge kind={r.outcome === 'YES' ? 'YES' : 'NO'} width={44} />
+                <Badge kind={r.d.kind} width={78} />
+                <span style={{ color: C.ink2, fontWeight: 600 }}
+                  title={r.d.text}>{amountOf(r.d)}</span>
+                <Tiny>{cents(r.avg) ? '@ ' + cents(r.avg) : '—'}</Tiny>
+                <Tiny style={{ marginLeft: 'auto' }}>{ago(r.d.last, now)}</Tiny>
+              </div>
+            </div>
+          ) : (
             <div key={r.key} data-fresh={r.fresh ? '1' : undefined}
               style={r.fresh ? NEW_ROW : ROW}>
               <MineDot on={mineKeys && mineKeys[r.key]} />
@@ -1058,7 +1107,7 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now, sort, mineK
               <Tiny style={{ textAlign: 'right' }}>{ago(r.d.last, now)}</Tiny>
               <GoToMarket e={r} />
             </div>
-          ))}
+          )))}
         </div>
       ))}
     </div>
@@ -1066,6 +1115,7 @@ function ActivitySummary({ events, wallets, byId, onOpenMarket, now, sort, mineK
 }
 
 function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, now }) {
+  const narrow = useNarrow();
   const [sub, setSub] = useState('summary');
   const [sumSort, setSumSort] = useState('size');
   /* Everything your own wallets hold, so someone else's move in one of them
@@ -1106,7 +1156,13 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
   /* A bar down the left edge of everything the last sync brought in. It is
      a border rather than a shade so a run of new moves reads as one block,
      and the padding gives the width back so nothing shifts. */
-  const ROW = { display: 'grid',
+  /* Wide: one line, every figure in its own column. Narrow: the market's
+     name gets a line of its own and the figures sit under it, because a
+     name squeezed into a 40px column is worse than no name at all. */
+  const ROW = narrow ? {
+    display: 'block', padding: '11px 14px', borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5, lineHeight: 1.45, borderLeft: '3px solid transparent',
+  } : { display: 'grid',
     gridTemplateColumns: '12px 56px 24px 32px 84px 48px minmax(0,1fr) 108px 74px 82px 88px 26px',
     gap: 9, alignItems: 'center', padding: '11px 16px', borderTop: '1px solid #F2F4F7',
     fontSize: 13.5, lineHeight: 1.45, borderLeft: '3px solid transparent' };
@@ -1144,9 +1200,9 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
             <span style={{ color: C.blue, fontWeight: 600 }}
               title="Brought in by the last sync">{arrived} since last sync · </span>
           )}
-          {news} new ·{' '}
-          <span style={{ color: C.green }}>+{money(inn)}</span> in ·{' '}
-          <span style={{ color: C.orange }}>−{money(out)}</span> out
+          {news} new
+          {inn > 0 && <span> · <span style={{ color: C.green }}>+{money(inn)}</span> in</span>}
+          {out > 0 && <span> · <span style={{ color: C.orange }}>−{money(out)}</span> out</span>}
         </span>
       </CardHead>
       {sub === 'summary' ? (
@@ -1167,6 +1223,41 @@ function ActivityView({ events, wallets, books, sel, onClearSel, onOpenMarket, n
             const held = b && b.pos.filter((p) => p.key === e.key)[0];
             const big = b && b.pos.length ? b.pos[0].pct : 1;
             const up = e.kind === 'ADDED' || e.kind === 'NEW';
+            if (narrow) {
+              return (
+                <div key={e.at + '-' + e.asset + '-' + i} data-fresh={e.fresh ? '1' : undefined}
+                  style={e.fresh ? NEW_ROW : ROW}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <MineDot on={mineKeys[e.key]} />
+                    <WalletMark w={w} size={20} />
+                    <MarketIcon src={e.icon} size={24} />
+                    <span data-market={e.key} onClick={() => onOpenMarket(e.key)}
+                      style={{ flex: 1, minWidth: 0, color: C.ink, cursor: 'pointer',
+                        fontWeight: 600, lineHeight: 1.35 }}>{e.title}</span>
+                    <GoToMarket e={e} />
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 7,
+                    flexWrap: 'wrap' }}>
+                    <Badge kind={e.kind} width={78} />
+                    <Badge kind={e.outcome === 'YES' ? 'YES' : 'NO'} width={44} />
+                    <span style={{ fontWeight: 600, whiteSpace: 'nowrap',
+                      color: up ? C.green : C.orange }}>{signed(e.kind, e.value)}</span>
+                    <Tiny style={{ whiteSpace: 'nowrap' }}>
+                      {Math.round(e.shares).toLocaleString()} sh @ {cents(e.price) || '—'}
+                    </Tiny>
+                    <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center',
+                      gap: 8, whiteSpace: 'nowrap' }}>
+                      <Tiny>{ago(e.at, now)}</Tiny>
+                      <span style={{ color: C.ink2, fontWeight: 600 }}
+                        title={held ? 'Holds ' + Math.round(held.shares).toLocaleString() +
+                          ' shares' : 'Holds nothing here now'}>
+                        {held ? money(held.value) : <Tiny>out</Tiny>}
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              );
+            }
             return (
               <div key={e.at + '-' + e.asset + '-' + i} data-fresh={e.fresh ? '1' : undefined}
                 style={e.fresh ? NEW_ROW : ROW}>
@@ -1239,10 +1330,56 @@ function cellsFor(m, wallets, books, events, cutoff) {
    columns of differing height — a column that happened to have fewer lines
    used to float, and the centre lines stopped agreeing with each other. */
 function MarketCompare({ m, wallets, books, events, cutoff, cols, names }) {
+  const narrow = useNarrow();
   const cells = useMemo(() => cellsFor(m, wallets, books, events, cutoff),
     [m, wallets, books, events, cutoff]);
   const H = 84, half = H / 2;
   const top = Math.max.apply(null, cells.map((c) => c.pct).concat([0.0001]));
+
+  /* On a phone the columns become rows: one line per wallet, with the bar
+     laid on its side so up/down still reads as yes/no. */
+  if (narrow) {
+    return (
+      <div style={{ padding: '10px 14px 14px', background: '#FCFCFD' }}>
+        {cells.map((c) => {
+          const yes = String(c.outcome).toUpperCase() === 'YES';
+          const h = c.held ? Math.max(6, Math.sqrt(c.pct / top) * 20) : 0;
+          return (
+            <div key={c.w.id} data-cell={c.w.id}
+              style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '8px 0',
+                borderTop: '1px solid #F2F4F7' }}>
+              <span style={{ position: 'relative', width: 14, height: 46, flexShrink: 0 }}>
+                <span style={{ position: 'absolute', left: 0, right: 0, top: 23, height: 1,
+                  background: C.border }} />
+                {c.held && <span style={{ position: 'absolute', left: '50%',
+                  transform: 'translateX(-50%)', width: 10, borderRadius: 2,
+                  background: c.w.colour, height: h, top: yes ? 23 - h : 23 }} />}
+              </span>
+              <WalletMark w={c.w} size={22} />
+              <span style={{ minWidth: 0, flex: 1 }}>
+                <span style={{ fontSize: 13, fontWeight: 650, display: 'block',
+                  whiteSpace: 'nowrap', overflow: 'hidden',
+                  textOverflow: 'ellipsis' }}>{c.w.label}</span>
+                <Tiny>{c.held ? (c.outcome + ' · in at ' + (cents(c.avg) || '—'))
+                  : 'out'}</Tiny>
+              </span>
+              <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: 13.5, fontWeight: 700, display: 'block',
+                  color: c.held ? C.ink : C.ink3 }}>
+                  {c.held ? money(c.value) : 'out'}</span>
+                {c.d ? (
+                  <span style={{ fontSize: 12, fontWeight: 700, color: driftColour(c.drift) }}>
+                    {(c.drift === 'yes' ? '▲ ' : '▼ ') + money(Math.abs(c.moved)) +
+                      (cents(c.movedAvg) ? ' @ ' + cents(c.movedAvg) : '')}
+                  </span>
+                ) : <Tiny>no moves</Tiny>}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
 
   const row = (label, render, key) => (
     <div key={key} style={{ display: 'grid', gridTemplateColumns: cols, gap: 10,
@@ -1319,8 +1456,146 @@ function MarketCompare({ m, wallets, books, events, cutoff, cols, names }) {
   );
 }
 
+/* ------------------------------------------------------ one market */
+function MarketRow({ m, wallets, books, events, watched, onToggleWatch, onOpen, open, now,
+  sub, onSub, pinned }) {
+  const narrow = useNarrow();
+  const byId = {}; wallets.forEach((w) => { byId[w.id] = w; });
+  const holders = m.holders;
+  const tot = holders.reduce((a, h) => a + h.value, 0);
+  const outs = {}; holders.forEach((h) => { outs[h.outcome] = 1; });
+  const mine = events.filter((e) => e.key === m.key);
+  const biggest = Math.max.apply(null, holders.map((h) => h.pct).concat([0.0001]));
+  const ROW = narrow ? {
+    display: 'block', padding: '12px 14px', borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5, lineHeight: 1.45,
+  } : { display: 'grid',
+    gridTemplateColumns: '34px minmax(0,1fr) 54px 190px 92px 74px 26px',
+    gap: 12, alignItems: 'center', padding: '13px 16px', borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5, lineHeight: 1.45 };
+
+  const bars = holders.map((h) => {
+    const w = byId[h.w] || {};
+    const yes = h.outcome === 'YES';
+    const len = Math.max(4, h.pct / biggest * 48);
+    return (
+      <div key={h.w} title={(w.label || '') + ' — ' + h.outcome + ', ' + h.pct.toFixed(1) +
+        '% of their book'}
+        style={{ position: 'relative', height: 8, background: C.cardAlt, borderRadius: 2 }}>
+        <span style={Object.assign({ position: 'absolute', top: 0, bottom: 0, borderRadius: 2,
+          width: len + '%', background: w.colour }, yes ? { left: '50%' } : { right: '50%' })} />
+      </div>
+    );
+  });
+
+  const head = narrow ? (
+    <div style={Object.assign({}, ROW, { cursor: pinned ? 'default' : 'pointer',
+      background: pinned ? '#FCFCFD' : undefined })}
+      data-mrow={m.key}
+      onClick={(e) => { if (e.target.closest('[data-stop]') || pinned) return; onOpen(m.key); }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+        <MarketIcon src={m.icon} size={26} />
+        <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 600,
+          lineHeight: 1.35 }}>{m.title}</span>
+        <span data-stop>
+          <IconBtn title={watched ? 'Remove from watchlist' : 'Add to watchlist'}
+            tone={watched ? C.ink3 : C.blue} onClick={() => onToggleWatch(m.key)}>
+            {watched ? '×' : PLUS}
+          </IconBtn>
+        </span>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 9 }}>
+        <span style={{ position: 'relative', display: 'flex', flexDirection: 'column',
+          gap: 3, flex: 1, minWidth: 0 }}>
+          {bars}
+          <span style={{ position: 'absolute', left: '50%', top: -2, bottom: -2, width: 1,
+            background: '#B9BFC9' }} />
+        </span>
+        <span style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{money(tot)}</span>
+        <Tiny style={{ whiteSpace: 'nowrap' }}>
+          {mine.length ? mine.length + ' move' + (mine.length === 1 ? '' : 's') : '—'}
+        </Tiny>
+      </div>
+    </div>
+  ) : (
+    <div style={Object.assign({}, ROW, { cursor: pinned ? 'default' : 'pointer',
+      background: pinned ? '#FCFCFD' : undefined })}
+      data-mrow={m.key}
+      onClick={(e) => { if (e.target.closest('[data-stop]') || pinned) return; onOpen(m.key); }}>
+      <MarketIcon src={m.icon} size={34} />
+      <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden',
+        textOverflow: 'ellipsis' }} title={m.title}>{m.title}</span>
+<span />
+      <span style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 3 }}>
+        {bars}
+        <span style={{ position: 'absolute', left: '50%', top: -2, bottom: -2, width: 1,
+          background: '#B9BFC9' }} />
+      </span>
+      <span style={{ textAlign: 'right', fontWeight: 600 }}>{money(tot)}</span>
+      <Tiny style={{ textAlign: 'right' }}>
+        {mine.length ? mine.length + ' move' + (mine.length === 1 ? '' : 's') : '—'}
+      </Tiny>
+      <span data-stop>
+        <IconBtn title={watched ? 'Remove from watchlist' : 'Add to watchlist'}
+          tone={watched ? C.ink3 : C.blue} onClick={() => onToggleWatch(m.key)}>
+          {watched ? '×' : PLUS}
+        </IconBtn>
+      </span>
+    </div>
+  );
+  if (!open) return <div>{head}</div>;
+
+  const DROW = { display: 'grid',
+    gridTemplateColumns: '132px 46px 78px 58px 92px minmax(0,1fr)',
+    gap: 12, alignItems: 'center', padding: '5px 0', fontSize: 12.5 };
+  const tab = sub || 'summary';
+  /* Summary is now the side-by-side comparison, using the same column
+     widths as the Compare tab so the two read identically. */
+  const cols = 'minmax(0,1fr) repeat(' + Math.max(1, wallets.length) + ', 96px) 186px';
+  const body = tab === 'summary'
+    ? <MarketCompare m={m} wallets={wallets} books={books} events={events}
+        cutoff={0} cols={cols} />
+    : (mine.length ? mine.map((e, i) => {
+      const w = byId[e.w] || {};
+      const d = driftOf(e.kind, e.outcome);
+      return (
+        <div key={i} style={DROW}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 600 }}>
+            <Dot colour={w.colour} />{w.label}
+          </span>
+          <span style={{ width: 84 }}><Badge kind={e.kind} /></span>
+          <span style={{ textAlign: 'right', fontWeight: 600, color: driftColour(d) }}>
+            {signed(e.kind, e.value)}
+          </span>
+          <Tiny style={{ textAlign: 'right' }}>@ {cents(e.price) || '—'}</Tiny>
+          <Tiny style={{ textAlign: 'right' }}>
+            {Math.round(e.shares).toLocaleString()} sh
+          </Tiny>
+          <Tiny>{ago(e.at, now)}</Tiny>
+        </div>
+      );
+    }) : <Tiny style={{ display: 'block', padding: '6px 0' }}>No moves in this window.</Tiny>);
+
+  return (
+    <div>
+      {head}
+      <div style={{ background: '#FCFCFD', borderTop: '1px solid ' + C.border,
+        padding: '11px 15px 13px' }}>
+        <div style={{ display: 'flex', gap: 6, marginBottom: 9 }}>
+          <Chip on={tab === 'summary'} onClick={() => onSub(m.key, 'summary')}>Summary</Chip>
+          <Chip on={tab === 'moves'} onClick={() => onSub(m.key, 'moves')}>Every move</Chip>
+        </div>
+        {body}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------- markets / watchlist */
+
 /* --------------------------------------------------- the compare tab */
 function CompareView({ markets, wallets, books, events, cutoff, now, onOpenMarket }) {
+  const narrow = useNarrow();
   const [open, setOpen] = useState(null);
   /* Which wallets this comparison is between. Empty means all of them, so
      the table is useful before you have chosen anything. */
@@ -1372,8 +1647,8 @@ function CompareView({ markets, wallets, books, events, cutoff, now, onOpenMarke
         </span>
       </CardHead>
       <div style={{ overflowX: 'auto' }}>
-        <div style={{ minWidth: 300 + cmp.length * 106 + 186 }}>
-          <div style={HEAD}>
+        <div style={narrow ? null : { minWidth: 300 + cmp.length * 106 + 186 }}>
+          {!narrow && <div style={HEAD}>
             <span>Market</span>
             {cmp.map((w) => (
               <span key={w.id} style={{ display: 'flex', alignItems: 'center', gap: 6,
@@ -1384,8 +1659,43 @@ function CompareView({ markets, wallets, books, events, cutoff, now, onOpenMarke
               </span>
             ))}
             <span style={{ textAlign: 'right' }}>Verdict</span>
-          </div>
-          {rows.map((r) => (
+          </div>}
+          {rows.map((r) => (narrow ? (
+            /* A phone gets a card per market: the name, the verdict, and the
+               wallets underneath when you open it. A column per wallet does
+               not fit and never will. */
+            <div key={r.m.key} data-compare={r.m.key}
+              style={{ borderTop: '1px solid #F2F4F7',
+                borderLeft: '3px solid ' + (r.fresh ? C.blue : 'transparent') }}>
+              <div onClick={() => setOpen(open === r.m.key ? null : r.m.key)}
+                style={{ padding: '12px 14px', cursor: 'pointer' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                  <MarketIcon src={r.m.icon} size={26} />
+                  <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 600,
+                    lineHeight: 1.35 }}>{r.m.title}</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8,
+                  flexWrap: 'wrap' }}>
+                  {r.cells.filter((c) => c.held).map((c) => (
+                    <span key={c.w.id} data-stance={c.w.id}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <WalletMark w={c.w} size={16} />
+                      <Badge kind={c.outcome === 'YES' ? 'YES' : 'NO'} width={40} />
+                      <Tiny style={{ color: driftColour(c.drift) }}>
+                        {c.pct.toFixed(1)}%{c.drift ? (c.drift === 'yes' ? ' \u25B2' : ' \u25BC') : ''}
+                      </Tiny>
+                    </span>
+                  ))}
+                  <span style={{ marginLeft: 'auto', fontWeight: 700, fontSize: 12.5,
+                    color: r.verdict.tone, whiteSpace: 'nowrap' }}>{r.verdict.text}</span>
+                </div>
+              </div>
+              {open === r.m.key && (
+                <MarketCompare m={r.m} wallets={cmp} books={books} events={events}
+                  cutoff={cutoff} cols={cols} names={false} />
+              )}
+            </div>
+          ) : (
             <div key={r.m.key} data-compare={r.m.key}>
               <div style={Object.assign({}, ROW, r.fresh
                 ? { borderLeft: '3px solid ' + C.blue } : null)}
@@ -1417,7 +1727,7 @@ function CompareView({ markets, wallets, books, events, cutoff, now, onOpenMarke
                   cutoff={cutoff} cols={cols} names={false} />
               )}
             </div>
-          ))}
+          )))}
         </div>
       </div>
     </Card>
@@ -1538,6 +1848,7 @@ function MarketsView({ markets, index, wallets, books, events, watch, focus, onT
 
 /* ----------------------------------------------------------- wallets */
 function WalletsView({ wallets, books, events, now }) {
+  const narrow = useNarrow();
   const [sort, setSort] = useState('size');
   return (
     <div>
@@ -1553,7 +1864,11 @@ function WalletsView({ wallets, books, events, now }) {
           : (x, y) => ((touched[y.key] ? touched[y.key].at : 0) -
               (touched[x.key] ? touched[x.key].at : 0)) || y.value - x.value);
         const big = b.pos.length ? b.pos[0].pct : 1;
-        const ROW = { display: 'grid',
+        const ROW = narrow ? {
+          display: 'grid', gridTemplateColumns: '26px 40px minmax(0,1fr) auto',
+          gap: 9, alignItems: 'center', padding: '10px 14px',
+          borderTop: '1px solid #F2F4F7', fontSize: 13, lineHeight: 1.35,
+        } : { display: 'grid',
           gridTemplateColumns: '32px 50px minmax(0,1fr) 84px 96px 92px', gap: 12,
           alignItems: 'center', padding: '11px 16px', borderTop: '1px solid #F2F4F7',
           fontSize: 13.5, lineHeight: 1.45 };
@@ -1573,6 +1888,20 @@ function WalletsView({ wallets, books, events, now }) {
             </CardHead>
             {ps.slice(0, 14).map((p) => {
               const t = touched[p.key];
+              if (narrow) {
+                return (
+                  <div key={p.key + p.asset} style={ROW}>
+                    <MarketIcon src={p.icon} size={26} />
+                    <Badge kind={p.outcome === 'YES' ? 'YES' : 'NO'} width={40} />
+                    <span style={{ minWidth: 0, color: C.ink2,
+                      lineHeight: 1.35 }}>{p.title}</span>
+                    <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontWeight: 700, display: 'block' }}>{money(p.value)}</span>
+                      <Tiny>{p.pct.toFixed(1)}%{t ? ' · ' + t.kind.toLowerCase() : ''}</Tiny>
+                    </span>
+                  </div>
+                );
+              }
               return (
                 <div key={p.key + p.asset} style={ROW}>
                   <MarketIcon src={p.icon} size={30} />
@@ -1763,6 +2092,7 @@ function App() {
         'Polymarket. Put it on your GitHub Pages address and open it there.' }
     : null);
   const [now, setNow] = useState(Date.now());
+  const narrow = useNarrow();
 
   const wRef = useRef([]); const bRef = useRef({}); const eRef = useRef({}); const watRef = useRef([]);
   const syRef = useRef({});
@@ -1827,399 +2157,4 @@ function App() {
     const say = () => setStatus({ kind: 'info',
       text: 'Reading ' + ws.length + ' wallet' + (ws.length === 1 ? '' : 's') +
         '\u2026 ' + done + ' done' + (note ? ' \u00b7 ' + note : '') });
-    /* Calls overlap now, so the note is whatever was last asked for rather
-       than a single thread of work \u2014 enough to show it is alive, and to
-       show a retry when one happens. */
-    Progress.say = (what) => { note = what; say(); };
-    say();
-
-    await Promise.all(ws.map(async (w) => {
-      try {
-        const from = startFor(w);
-        const [book, trades] = await Promise.all([
-          fetchPositions(w.addr),
-          fetchTrades(w.addr, from).catch(() => []),
-        ]);
-        nb[w.id] = bookFrom(book.pos);
-        const held = {};
-        book.pos.forEach((p) => { held[p.asset] = num(p.size); });
-        const fresh = classify(trades, held).filter((t) => t.at >= from)
-          .map((t) => Object.assign({ w: w.id }, t));
-        /* A full read replaces the history; a catch-up is folded into it. */
-        const kept = eRef.current[w.id] || [];
-        const list = (full || from <= floor)
-          ? fresh.filter((t) => t.at >= floor)
-          : mergeEvents(kept, fresh, floor);
-        /* What this sync actually brought in, so the feed can mark it. On a
-           wallet's first read nothing is marked \u2014 all of it is new, and a
-           page of stripes says nothing. A full re-read finds the same moves
-           again, so it marks nothing either. */
-        const before = {};
-        kept.forEach((e) => { before[eventId(e)] = 1; });
-        const hadBefore = kept.length > 0;
-        ne[w.id] = list.map((e) => Object.assign({}, e,
-          { fresh: hadBefore && !before[eventId(e)] }));
-        marks[w.id] = Math.floor(Date.now() / 1000);
-        /* Who it belongs to, from the positions or, failing that, a trade. */
-        const o = book.owner ||
-          (trades.length ? ownerFrom(trades[0]) : null);
-        if (o) named[w.id] = o;
-      } catch (err) {
-        if (err && err.stop) failed.push({ label: w.label, why: 'stopped' });
-        else failed.push({ label: w.label,
-          why: (err && err.plain) ? err.message : readError(err) });
-      }
-      done += 1; say();
-    }));
-
-    /* A name you typed is yours to keep; one we invented gets replaced. */
-    if (Object.keys(named).length) {
-      const next = wRef.current.map((w) => {
-        const o = named[w.id];
-        if (!o) return w;
-        const auto = !w.named || w.label === shortAddr(w.addr);
-        return Object.assign({}, w, {
-          avatar: o.avatar || w.avatar || '',
-          label: (auto && o.name) ? o.name : w.label,
-        });
-      });
-      putWallets(next);
-    }
-
-    putBooks(nb); putEvents(ne); putSynced(marks); setNow(Date.now());
-
-    /* Your own markets follow themselves onto the list. */
-    const mineIds = ws.filter((w) => w.mine).map((w) => w.id);
-    const add = [];
-    mineIds.forEach((id) => {
-      const bk = nb[id];
-      if (bk) bk.pos.forEach((p) => {
-        if (watRef.current.indexOf(p.key) < 0 && add.indexOf(p.key) < 0) add.push(p.key);
-      });
-    });
-    if (add.length) putWatch(watRef.current.concat(add));
-
-    Progress.say = null;
-    const wasStopped = Progress.stopped;
-    Progress.stopped = false;
-    setSyncing(false);
-    if (wasStopped) {
-      setStatus({ kind: 'info', text: 'Stopped. Whatever was read before you stopped is kept.' });
-      return;
-    }
-    const reasons = failed.map((f) => f.why);
-    const same = reasons.length && reasons.every((r) => r === reasons[0]);
-    setStatus(failed.length
-      ? { kind: 'error', text: failed.length === ws.length
-            ? 'No wallet could be read — ' + reasons[0]
-            : 'Could not read ' + failed.map((f) => f.label).join(', ') +
-              (same ? ' — ' + reasons[0] : '. ' + failed.map((f) => f.label + ': ' + f.why).join('; ')) }
-      : { kind: 'ok', text: 'Synced ' + new Date().toLocaleTimeString('en-US',
-          { hour: '2-digit', minute: '2-digit' }) + ' · ' + ws.length + ' wallet' +
-          (ws.length === 1 ? '' : 's') + (full ? ' · full re-read' : '') +
-          (add.length ? ' · ' + add.length + ' added to the watchlist' : '') });
-  }, [syncing]);
-
-  /* ---- derived */
-  /* Two different audiences. The feed is for watching other people, so your
-     own wallet is never in it — you know what you did. The markets tab is
-     for comparing, where leaving yourself out would defeat the point, so you
-     are always there and the eye governs everyone else. */
-  const forMarkets = useMemo(() => wallets.filter((w) => w.mine || !hidden[w.id]),
-    [wallets, hidden]);
-  const forFeed = useMemo(() => wallets.filter((w) => !w.mine && !hidden[w.id]),
-    [wallets, hidden]);
-  const cutoff = Math.floor(now / 1000) - win * 3600;
-  const allEvents = useMemo(() => {
-    const out = [];
-    forFeed.forEach((w) => { (events[w.id] || []).forEach((e) => {
-      if (e.at >= cutoff) out.push(e); }); });
-    return out.sort((a, b) => b.at - a.at);
-  }, [forFeed, events, cutoff]);
-  const feed = useMemo(() => (sel ? allEvents.filter((e) => e.w === sel) : allEvents),
-    [allEvents, sel]);
-  /* The comparison counts your own moves even though the feed does not. */
-  const marketEvents = useMemo(() => {
-    const out = [];
-    forMarkets.forEach((w) => { (events[w.id] || []).forEach((e) => {
-      if (e.at >= cutoff) out.push(e); }); });
-    return out.sort((a, b) => b.at - a.at);
-  }, [forMarkets, events, cutoff]);
-  const counts = useMemo(() => {
-    const m = {};
-    wallets.forEach((w) => { m[w.id] = (events[w.id] || []).filter((e) => e.at >= cutoff).length; });
-    return m;
-  }, [wallets, events, cutoff]);
-
-  /* every market anyone in the comparison holds, or touched in the window */
-  const index = useMemo(() => {
-    const ix = {};
-    const put = (key, title, icon) => {
-      if (!key) return null;
-      if (!ix[key]) ix[key] = { key, title, icon: icon || null, holders: [], resolved: false };
-      if (icon && !ix[key].icon) ix[key].icon = icon;
-      if (title && title.length < ix[key].title.length) ix[key].title = title;
-      return ix[key];
-    };
-    forMarkets.forEach((w) => {
-      const b = books[w.id];
-      if (b) {
-        b.pos.forEach((p) => {
-          const m = put(p.key, p.title, p.icon);
-          if (m) m.holders.push({ w: w.id, outcome: p.outcome, value: p.value,
-            pct: p.pct, avg: p.avg, shares: p.shares });
-        });
-        (b.resolved || []).forEach((k) => { if (ix[k]) ix[k].resolved = true; });
-      }
-      (events[w.id] || []).forEach((e) => { if (e.at >= cutoff) put(e.key, e.title, e.icon); });
-    });
-    Object.keys(ix).forEach((k) => { ix[k].gone = ix[k].resolved || ix[k].holders.length === 0; });
-    return ix;
-  }, [forMarkets, books, events, cutoff]);
-  const markets = useMemo(() => Object.keys(index).map((k) => index[k])
-    .sort((a, b) => b.holders.reduce((s, h) => s + h.value, 0) -
-      a.holders.reduce((s, h) => s + h.value, 0)), [index]);
-
-  const toggleWatch = useCallback((k) => {
-    const i = watRef.current.indexOf(k);
-    putWatch(i < 0 ? watRef.current.concat([k]) : watRef.current.filter((x) => x !== k));
-  }, []);
-  const addWallet = useCallback((d) => {
-    const used = wRef.current.map((w) => w.colour);
-    const colour = d.mine ? MINE_COLOUR :
-      (WCOLOURS.filter((c) => used.indexOf(c) < 0)[0] || WCOLOURS[wRef.current.length % WCOLOURS.length]);
-    putWallets(wRef.current.concat([{ id: 'w' + Date.now().toString(36), addr: d.addr,
-      label: d.label, named: !!d.named, avatar: '', colour, mine: !!d.mine }]));
-    setAdding(false);
-    setStatus({ kind: 'info', text: 'Added ' + d.label + ' — press Sync to read it.' });
-  }, []);
-  const removeWallet = useCallback((w) => {
-    putWallets(wRef.current.filter((x) => x.id !== w.id));
-    const nb = Object.assign({}, bRef.current); delete nb[w.id]; putBooks(nb);
-    const ne = Object.assign({}, eRef.current); delete ne[w.id]; putEvents(ne);
-    const ns = Object.assign({}, syRef.current); delete ns[w.id]; putSynced(ns);
-    if (sel === w.id) setSel(null);
-  }, [sel]);
-
-  if (!ready) return <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center',
-    color: C.ink3, fontFamily: MONO, fontSize: 13 }}>Loading…</div>;
-
-  const TABS = [['activity', 'Activity'], ['markets', 'Markets'],
-    ['compare', 'Compare'], ['wallets', 'Wallets']];
-  return (
-    <div style={{ minHeight: '100vh' }}>
-      <div style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(255,255,255,0.93)',
-        backdropFilter: 'blur(10px)', borderBottom: '1px solid ' + C.border }}>
-        <div style={{ maxWidth: 1180, margin: '0 auto', padding: '11px 18px', display: 'flex',
-          alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-            <span style={{ width: 8, height: 8, background: C.blue, borderRadius: 2 }} />
-            <span style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: 0.2 }}>Wallet Watch</span>
-            <span title={'Build ' + APP_VERSION + ' — ' + APP_BUILT} style={{ fontFamily: MONO,
-              fontSize: 11, color: C.blue, background: C.blue + '18',
-              border: '1px solid ' + C.blue + '3A', borderRadius: 4, padding: '1px 6px',
-              fontWeight: 700 }}>{APP_VERSION}</span>
-          </div>
-          <div style={{ display: 'flex', gap: 3, background: C.card,
-            border: '1px solid ' + C.border, borderRadius: 8, padding: 3 }}>
-            {TABS.map((t) => (
-              <button key={t[0]} onClick={() => setTab(t[0])} style={{
-                background: tab === t[0] ? C.border : 'transparent',
-                color: tab === t[0] ? C.ink : C.ink3, border: 'none', borderRadius: 6,
-                padding: '6px 13px', font: 'inherit', fontSize: 12.5, fontWeight: 600,
-                cursor: 'pointer' }}>{t[1]}</button>
-            ))}
-          </div>
-          <span style={{ flex: 1 }} />
-          <span style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-            <span style={{ fontSize: 10.5, letterSpacing: 0.7, textTransform: 'uppercase',
-              color: C.ink3, fontWeight: 700 }}>Window</span>
-            {WINDOWS.map((x) => (
-              <Chip key={x.h} on={win === x.h} onClick={() => setWin(x.h)}>{x.l}</Chip>
-            ))}
-          </span>
-          <Btn onClick={() => setConn(true)} title="How this page reaches Polymarket">
-            {relay ? 'Connection \u00b7 relay' : 'Connection'}
-          </Btn>
-          {syncing
-            ? <Btn onClick={() => { Progress.stopped = true; }}>Stop</Btn>
-            : null}
-          {/* A click event is truthy, so the handler must not take it as
-              "read everything". */}
-          <Btn kind="primary" onClick={() => sync(false)} disabled={syncing || !wallets.length}>
-            {syncing ? 'Syncing…' : 'Sync'}
-          </Btn>
-          <IconBtn title="Re-read all history from scratch"
-            onClick={() => { if (!syncing && wallets.length) sync(true); }}>{REDO}</IconBtn>
-        </div>
-        {status && (
-          <div style={{ borderTop: '1px solid ' + C.border,
-            background: status.kind === 'error' ? C.red + '12' : C.cardAlt }}>
-            <div style={{ maxWidth: 1180, margin: '0 auto', padding: '8px 18px', fontSize: 12.5,
-              color: status.kind === 'error' ? C.red : C.ink3, display: 'flex', gap: 10 }}>
-              <span style={{ fontFamily: MONO, color: status.kind === 'error' ? C.red
-                : status.kind === 'ok' ? C.green : C.blue }}>
-                {status.kind === 'error' ? '!' : status.kind === 'ok' ? '✓' : '…'}
-              </span>
-              <span>{status.text}</span>
-              {status.kind === 'error' && /relay|Connection/i.test(status.text) && (
-                <button onClick={() => setConn(true)} style={{ font: 'inherit', fontSize: 12.5,
-                  fontWeight: 700, color: C.red, background: 'none', border: 'none',
-                  textDecoration: 'underline', cursor: 'pointer', padding: 0, flexShrink: 0 }}>
-                  Fix it
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: '16px 18px 80px' }}>
-        {/* Picking a wallet no longer drags you to a tab: it narrows whatever
-            tab you are already on — the feed, or that wallet's portfolio. */}
-        <WalletStrip wallets={wallets} sel={sel} hidden={hidden}
-          onPick={(id) => setSel(sel === id ? null : id)}
-          onHide={(id) => { setHidden(Object.assign({}, hidden, { [id]: !hidden[id] }));
-            if (sel === id) setSel(null); }}
-          onRemove={removeWallet} onAdd={() => setAdding(true)} />
-
-        {!wallets.length ? (
-          <Card><div style={{ padding: 30, textAlign: 'center' }}>
-            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 7 }}>Nobody followed yet</div>
-            <Tiny style={{ display: 'block', marginBottom: 16, lineHeight: 1.6 }}>
-              Add a wallet address and press Sync. Start with your own and tick “this one is mine”,
-              so everything you hold is watched from the off.
-            </Tiny>
-            <Btn kind="primary" onClick={() => setAdding(true)}>Add a wallet</Btn>
-          </div></Card>
-        ) : tab === 'activity' ? (
-          <ActivityView events={feed} wallets={wallets} books={books} sel={sel}
-            onClearSel={() => setSel(null)} now={now}
-            onOpenMarket={(k) => { setFocus(k); setTab('markets');
-              window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
-        ) : tab === 'markets' ? (
-          <MarketsView markets={markets} index={index} wallets={wallets} books={books}
-            events={marketEvents} watch={watch} focus={focus} now={now}
-            onToggleWatch={toggleWatch} onUnfocus={() => setFocus(null)} />
-        ) : tab === 'compare' ? (
-          <CompareView markets={markets.filter((m) => watch.indexOf(m.key) >= 0)}
-            wallets={forMarkets} books={books} events={marketEvents}
-            cutoff={cutoff} now={now}
-            onOpenMarket={(k) => { setFocus(k); setTab('markets'); }} />
-        ) : (
-          <WalletsView books={books} events={marketEvents} now={now}
-            wallets={sel ? forMarkets.filter((w) => w.id === sel) : forMarkets} />
-        )}
-      </div>
-
-      {conn && <ConnectionModal value={relay}
-        onSave={(v) => { setRelay(v); setRelayV(v); Store.set(K_RELAY, v); setConn(false);
-          setStatus({ kind: 'info', text: v ? 'Relay saved \u2014 press Sync.'
-            : 'Relay cleared \u2014 calls go straight to Polymarket.' }); }}
-        onClose={() => setConn(false)} />}
-      {adding && <AddWallet onSave={addWallet} onClose={() => setAdding(false)}
-        taken={wallets.map((w) => w.addr)} />}
-    </div>
-  );
-}
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-
-</script>
-
-<script>
-/* Dependency loader. Each entry lists fallback URLs; the first one that
-   defines its global wins. Keeps the app from silently rendering blank if a
-   single CDN path moves. */
-(function () {
-  var DEPS = [
-  {
-    "name": "React",
-    "global": "React",
-    "urls": [
-      "https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js",
-      "https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"
-    ]
-  },
-  {
-    "name": "ReactDOM",
-    "global": "ReactDOM",
-    "urls": [
-      "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js",
-      "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"
-    ]
-  },
-  {
-    "name": "PropTypes",
-    "global": "PropTypes",
-    "urls": [
-      "https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js"
-    ]
-  },
-  {
-    "name": "Babel",
-    "global": "Babel",
-    "urls": [
-      "https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js",
-      "https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.25.6/babel.min.js",
-      "https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js",
-      "https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.9/babel.min.js"
-    ]
-  }
-];
-
-  function loadOne(url) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = url;
-      s.onload = resolve;
-      s.onerror = function () { reject(new Error('failed: ' + url)); };
-      document.head.appendChild(s);
-    });
-  }
-
-  function loadDep(dep) {
-    if (window[dep.global]) return Promise.resolve();
-    var i = 0;
-    function attempt() {
-      if (i >= dep.urls.length) {
-        return Promise.reject(new Error(dep.name + ' could not be loaded'));
-      }
-      var url = dep.urls[i++];
-      return loadOne(url).then(function () {
-        if (!window[dep.global]) return attempt();
-      }, attempt);
-    }
-    return attempt();
-  }
-
-  function fail(msg) {
-    document.getElementById('root').innerHTML =
-      '<div class="boot"><h1>Could not start</h1><p>' + msg + '</p>' +
-      '<p><code>Check your network connection, then reload. No journal data is lost — ' +
-      'everything you have logged stays in storage.</code></p></div>';
-  }
-
-  DEPS.reduce(function (chain, dep) {
-    return chain.then(function () { return loadDep(dep); });
-  }, Promise.resolve())
-    .then(function () {
-      var src = document.getElementById('app-source').textContent;
-      var out = Babel.transform(src, { presets: ['react'] }).code;
-      var el = document.createElement('script');
-      el.textContent = out;
-      document.body.appendChild(el);
-    })
-    .catch(function (e) {
-      fail((e && e.message ? e.message : String(e)) +
-        '. The app needs React and Babel to render.');
-    });
-
-  window.addEventListener('error', function (ev) {
-    if (document.getElementById('root').childElementCount === 0) {
-      fail('Runtime error: ' + (ev.message || 'unknown'));
-    }
-  });
-})();
-</script>
-</body>
-</html>
+    /* Calls overlap now, so the note is whatever was last asked for 
