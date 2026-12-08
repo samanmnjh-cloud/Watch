@@ -269,4 +269,4121 @@ case 5:Wb(r,r.return);break;case 22:if(null!==r.memoizedState){Gi(u);continue}}n
 n?"":u.memoizedProps}catch(I){G(a,a.return,I)}}else if((22!==u.tag&&23!==u.tag||null===u.memoizedState||u===a)&&null!==u.child){u.child.return=u;u=u.child;continue}if(u===a)break a;for(;null===u.sibling;){if(null===u.return||u.return===a)break a;q===u&&(q=null);u=u.return}q===u&&(q=null);u.sibling.return=u.return;u=u.sibling}}break;case 19:Aa(b,a);Ha(a);c&4&&Ei(a);break;case 21:break;default:Aa(b,a),Ha(a)}}function Ha(a){var b=a.flags;if(b&2){try{a:{for(var c=a.return;null!==c;){if(Bi(c)){var d=c;
 break a}c=c.return}throw Error(m(160));}switch(d.tag){case 5:var e=d.stateNode;d.flags&32&&(Fc(e,""),d.flags&=-33);var f=Ci(a);Nf(a,f,e);break;case 3:case 4:var g=d.stateNode.containerInfo,h=Ci(a);Mf(a,h,g);break;default:throw Error(m(161));}}catch(k){G(a,a.return,k)}a.flags&=-3}b&4096&&(a.flags&=-4097)}function Hk(a,b,c){l=a;Hi(a,b,c)}function Hi(a,b,c){for(var d=0!==(a.mode&1);null!==l;){var e=l,f=e.child;if(22===e.tag&&d){var g=null!==e.memoizedState||Jd;if(!g){var h=e.alternate,k=null!==h&&null!==
 h.memoizedState||X;h=Jd;var n=X;Jd=g;if((X=k)&&!n)for(l=e;null!==l;)g=l,k=g.child,22===g.tag&&null!==g.memoizedState?Ii(e):null!==k?(k.return=g,l=k):Ii(e);for(;null!==f;)l=f,Hi(f,b,c),f=f.sibling;l=e;Jd=h;X=n}Ji(a,b,c)}else 0!==(e.subtreeFlags&8772)&&null!==f?(f.return=e,l=f):Ji(a,b,c)}}function Ji(a,b,c){for(;null!==l;){b=l;if(0!==(b.flags&8772)){c=b.alternate;try{if(0!==(b.flags&8772))switch(b.tag){case 0:case 11:case 15:X||Id(5,b);break;case 1:var d=b.stateNode;if(b.flags&4&&!X)if(null===c)d.componentDidMount();
-else{var e=b.elementType===b.type?c.memoizedProps:ya(b.type,c.memoizedProps);d.componentDidUpdate(e,c.memoizedState,d.__reactInternalSnapshotBeforeUpdate)}var f=b.updateQueue;null!==f&&Hh(b,f,d);break;case 3:var g=b.updateQueue;if(null!==g){c=null;if(null!==b.child)switch(b.child.tag){case 5:c=b.child.stateNode;break;case 1:c=b.child.stateNode}Hh(b,g,c)}break;case
+else{var e=b.elementType===b.type?c.memoizedProps:ya(b.type,c.memoizedProps);d.componentDidUpdate(e,c.memoizedState,d.__reactInternalSnapshotBeforeUpdate)}var f=b.updateQueue;null!==f&&Hh(b,f,d);break;case 3:var g=b.updateQueue;if(null!==g){c=null;if(null!==b.child)switch(b.child.tag){case 5:c=b.child.stateNode;break;case 1:c=b.child.stateNode}Hh(b,g,c)}break;case 5:var h=b.stateNode;if(null===c&&b.flags&4){c=h;var k=b.memoizedProps;switch(b.type){case "button":case "input":case "select":case "textarea":k.autoFocus&&
+c.focus();break;case "img":k.src&&(c.src=k.src)}}break;case 6:break;case 4:break;case 12:break;case 13:if(null===b.memoizedState){var n=b.alternate;if(null!==n){var q=n.memoizedState;if(null!==q){var p=q.dehydrated;null!==p&&nc(p)}}}break;case 19:case 17:case 21:case 22:case 23:case 25:break;default:throw Error(m(163));}X||b.flags&512&&Lf(b)}catch(r){G(b,b.return,r)}}if(b===a){l=null;break}c=b.sibling;if(null!==c){c.return=b.return;l=c;break}l=b.return}}function Gi(a){for(;null!==l;){var b=l;if(b===
+a){l=null;break}var c=b.sibling;if(null!==c){c.return=b.return;l=c;break}l=b.return}}function Ii(a){for(;null!==l;){var b=l;try{switch(b.tag){case 0:case 11:case 15:var c=b.return;try{Id(4,b)}catch(k){G(b,c,k)}break;case 1:var d=b.stateNode;if("function"===typeof d.componentDidMount){var e=b.return;try{d.componentDidMount()}catch(k){G(b,e,k)}}var f=b.return;try{Lf(b)}catch(k){G(b,f,k)}break;case 5:var g=b.return;try{Lf(b)}catch(k){G(b,g,k)}}}catch(k){G(b,b.return,k)}if(b===a){l=null;break}var h=b.sibling;
+if(null!==h){h.return=b.return;l=h;break}l=b.return}}function Hc(){Hf=P()+500}function Z(){return 0!==(p&6)?P():-1!==Kd?Kd:Kd=P()}function hb(a){if(0===(a.mode&1))return 1;if(0!==(p&2)&&0!==U)return U&-U;if(null!==Ik.transition)return 0===Ld&&(Ld=Dg()),Ld;a=z;if(0!==a)return a;a=window.event;a=void 0===a?16:Lg(a.type);return a}function xa(a,b,c,d){if(50<Ic)throw Ic=0,Pf=null,Error(m(185));ic(a,c,d);if(0===(p&2)||a!==O)a===O&&(0===(p&2)&&(Md|=c),4===L&&kb(a,U)),ia(a,d),1===c&&0===p&&0===(b.mode&1)&&
+(Hc(),md&&db())}function ia(a,b){var c=a.callbackNode;tj(a,b);var d=Vc(a,a===O?U:0);if(0===d)null!==c&&Ki(c),a.callbackNode=null,a.callbackPriority=0;else if(b=d&-d,a.callbackPriority!==b){null!=c&&Ki(c);if(1===b)0===a.tag?jk(Li.bind(null,a)):wh(Li.bind(null,a)),Jk(function(){0===(p&6)&&db()}),c=null;else{switch(Eg(d)){case 1:c=De;break;case 4:c=Mg;break;case 16:c=ad;break;case 536870912:c=Ng;break;default:c=ad}c=Mi(c,Ni.bind(null,a))}a.callbackPriority=b;a.callbackNode=c}}function Ni(a,b){Kd=-1;
+Ld=0;if(0!==(p&6))throw Error(m(327));var c=a.callbackNode;if(Xb()&&a.callbackNode!==c)return null;var d=Vc(a,a===O?U:0);if(0===d)return null;if(0!==(d&30)||0!==(d&a.expiredLanes)||b)b=Nd(a,d);else{b=d;var e=p;p|=2;var f=Oi();if(O!==a||U!==b)Ra=null,Hc(),wb(a,b);do try{Kk();break}catch(h){Pi(a,h)}while(1);af();Od.current=f;p=e;null!==H?b=0:(O=null,U=0,b=L)}if(0!==b){2===b&&(e=ve(a),0!==e&&(d=e,b=Qf(a,e)));if(1===b)throw c=Jc,wb(a,0),kb(a,d),ia(a,P()),c;if(6===b)kb(a,d);else{e=a.current.alternate;
+if(0===(d&30)&&!Lk(e)&&(b=Nd(a,d),2===b&&(f=ve(a),0!==f&&(d=f,b=Qf(a,f))),1===b))throw c=Jc,wb(a,0),kb(a,d),ia(a,P()),c;a.finishedWork=e;a.finishedLanes=d;switch(b){case 0:case 1:throw Error(m(345));case 2:xb(a,ja,Ra);break;case 3:kb(a,d);if((d&130023424)===d&&(b=Of+500-P(),10<b)){if(0!==Vc(a,0))break;e=a.suspendedLanes;if((e&d)!==d){Z();a.pingedLanes|=a.suspendedLanes&e;break}a.timeoutHandle=Rf(xb.bind(null,a,ja,Ra),b);break}xb(a,ja,Ra);break;case 4:kb(a,d);if((d&4194240)===d)break;b=a.eventTimes;
+for(e=-1;0<d;){var g=31-ta(d);f=1<<g;g=b[g];g>e&&(e=g);d&=~f}d=e;d=P()-d;d=(120>d?120:480>d?480:1080>d?1080:1920>d?1920:3E3>d?3E3:4320>d?4320:1960*Mk(d/1960))-d;if(10<d){a.timeoutHandle=Rf(xb.bind(null,a,ja,Ra),d);break}xb(a,ja,Ra);break;case 5:xb(a,ja,Ra);break;default:throw Error(m(329));}}}ia(a,P());return a.callbackNode===c?Ni.bind(null,a):null}function Qf(a,b){var c=Kc;a.current.memoizedState.isDehydrated&&(wb(a,b).flags|=256);a=Nd(a,b);2!==a&&(b=ja,ja=c,null!==b&&Gf(b));return a}function Gf(a){null===
+ja?ja=a:ja.push.apply(ja,a)}function Lk(a){for(var b=a;;){if(b.flags&16384){var c=b.updateQueue;if(null!==c&&(c=c.stores,null!==c))for(var d=0;d<c.length;d++){var e=c[d],f=e.getSnapshot;e=e.value;try{if(!ua(f(),e))return!1}catch(g){return!1}}}c=b.child;if(b.subtreeFlags&16384&&null!==c)c.return=b,b=c;else{if(b===a)break;for(;null===b.sibling;){if(null===b.return||b.return===a)return!0;b=b.return}b.sibling.return=b.return;b=b.sibling}}return!0}function kb(a,b){b&=~Sf;b&=~Md;a.suspendedLanes|=b;a.pingedLanes&=
+~b;for(a=a.expirationTimes;0<b;){var c=31-ta(b),d=1<<c;a[c]=-1;b&=~d}}function Li(a){if(0!==(p&6))throw Error(m(327));Xb();var b=Vc(a,0);if(0===(b&1))return ia(a,P()),null;var c=Nd(a,b);if(0!==a.tag&&2===c){var d=ve(a);0!==d&&(b=d,c=Qf(a,d))}if(1===c)throw c=Jc,wb(a,0),kb(a,b),ia(a,P()),c;if(6===c)throw Error(m(345));a.finishedWork=a.current.alternate;a.finishedLanes=b;xb(a,ja,Ra);ia(a,P());return null}function Tf(a,b){var c=p;p|=1;try{return a(b)}finally{p=c,0===p&&(Hc(),md&&db())}}function yb(a){null!==
+lb&&0===lb.tag&&0===(p&6)&&Xb();var b=p;p|=1;var c=ca.transition,d=z;try{if(ca.transition=null,z=1,a)return a()}finally{z=d,ca.transition=c,p=b,0===(p&6)&&db()}}function wb(a,b){a.finishedWork=null;a.finishedLanes=0;var c=a.timeoutHandle;-1!==c&&(a.timeoutHandle=-1,Nk(c));if(null!==H)for(c=H.return;null!==c;){var d=c;Ve(d);switch(d.tag){case 1:d=d.type.childContextTypes;null!==d&&void 0!==d&&(v(S),v(J));break;case 3:Tb();v(S);v(J);jf();break;case 5:hf(d);break;case 4:Tb();break;case 13:v(F);break;
+case 19:v(F);break;case 10:cf(d.type._context);break;case 22:case 23:ba=Ga.current,v(Ga)}c=c.return}O=a;H=a=eb(a.current,null);U=ba=b;L=0;Jc=null;Sf=Md=ra=0;ja=Kc=null;if(null!==tb){for(b=0;b<tb.length;b++)if(c=tb[b],d=c.interleaved,null!==d){c.interleaved=null;var e=d.next,f=c.pending;if(null!==f){var g=f.next;f.next=e;d.next=g}c.pending=d}tb=null}return a}function Pi(a,b){do{var c=H;try{af();yd.current=zd;if(Ad){for(var d=C.memoizedState;null!==d;){var e=d.queue;null!==e&&(e.pending=null);d=d.next}Ad=
+!1}vb=0;N=K=C=null;zc=!1;Ac=0;Uf.current=null;if(null===c||null===c.return){L=1;Jc=b;H=null;break}a:{var f=a,g=c.return,h=c,k=b;b=U;h.flags|=32768;if(null!==k&&"object"===typeof k&&"function"===typeof k.then){var n=k,l=h,p=l.tag;if(0===(l.mode&1)&&(0===p||11===p||15===p)){var r=l.alternate;r?(l.updateQueue=r.updateQueue,l.memoizedState=r.memoizedState,l.lanes=r.lanes):(l.updateQueue=null,l.memoizedState=null)}var v=ji(g);if(null!==v){v.flags&=-257;ki(v,g,h,f,b);v.mode&1&&ii(f,n,b);b=v;k=n;var x=b.updateQueue;
+if(null===x){var z=new Set;z.add(k);b.updateQueue=z}else x.add(k);break a}else{if(0===(b&1)){ii(f,n,b);Ef();break a}k=Error(m(426))}}else if(D&&h.mode&1){var y=ji(g);if(null!==y){0===(y.flags&65536)&&(y.flags|=256);ki(y,g,h,f,b);Ye(Ub(k,h));break a}}f=k=Ub(k,h);4!==L&&(L=2);null===Kc?Kc=[f]:Kc.push(f);f=g;do{switch(f.tag){case 3:f.flags|=65536;b&=-b;f.lanes|=b;var w=gi(f,k,b);Gh(f,w);break a;case 1:h=k;var A=f.type,t=f.stateNode;if(0===(f.flags&128)&&("function"===typeof A.getDerivedStateFromError||
+null!==t&&"function"===typeof t.componentDidCatch&&(null===ib||!ib.has(t)))){f.flags|=65536;b&=-b;f.lanes|=b;var B=hi(f,h,b);Gh(f,B);break a}}f=f.return}while(null!==f)}Qi(c)}catch(ma){b=ma;H===c&&null!==c&&(H=c=c.return);continue}break}while(1)}function Oi(){var a=Od.current;Od.current=zd;return null===a?zd:a}function Ef(){if(0===L||3===L||2===L)L=4;null===O||0===(ra&268435455)&&0===(Md&268435455)||kb(O,U)}function Nd(a,b){var c=p;p|=2;var d=Oi();if(O!==a||U!==b)Ra=null,wb(a,b);do try{Ok();break}catch(e){Pi(a,
+e)}while(1);af();p=c;Od.current=d;if(null!==H)throw Error(m(261));O=null;U=0;return L}function Ok(){for(;null!==H;)Ri(H)}function Kk(){for(;null!==H&&!Pk();)Ri(H)}function Ri(a){var b=Qk(a.alternate,a,ba);a.memoizedProps=a.pendingProps;null===b?Qi(a):H=b;Uf.current=null}function Qi(a){var b=a;do{var c=b.alternate;a=b.return;if(0===(b.flags&32768)){if(c=xk(c,b,ba),null!==c){H=c;return}}else{c=Bk(c,b);if(null!==c){c.flags&=32767;H=c;return}if(null!==a)a.flags|=32768,a.subtreeFlags=0,a.deletions=null;
+else{L=6;H=null;return}}b=b.sibling;if(null!==b){H=b;return}H=b=a}while(null!==b);0===L&&(L=5)}function xb(a,b,c){var d=z,e=ca.transition;try{ca.transition=null,z=1,Rk(a,b,c,d)}finally{ca.transition=e,z=d}return null}function Rk(a,b,c,d){do Xb();while(null!==lb);if(0!==(p&6))throw Error(m(327));c=a.finishedWork;var e=a.finishedLanes;if(null===c)return null;a.finishedWork=null;a.finishedLanes=0;if(c===a.current)throw Error(m(177));a.callbackNode=null;a.callbackPriority=0;var f=c.lanes|c.childLanes;
+uj(a,f);a===O&&(H=O=null,U=0);0===(c.subtreeFlags&2064)&&0===(c.flags&2064)||Pd||(Pd=!0,Mi(ad,function(){Xb();return null}));f=0!==(c.flags&15990);if(0!==(c.subtreeFlags&15990)||f){f=ca.transition;ca.transition=null;var g=z;z=1;var h=p;p|=4;Uf.current=null;Ck(a,c);Fi(c,a);Tj(Kf);Zc=!!Jf;Kf=Jf=null;a.current=c;Hk(c,a,e);Sk();p=h;z=g;ca.transition=f}else a.current=c;Pd&&(Pd=!1,lb=a,Qd=e);f=a.pendingLanes;0===f&&(ib=null);oj(c.stateNode,d);ia(a,P());if(null!==b)for(d=a.onRecoverableError,c=0;c<b.length;c++)e=
+b[c],d(e.value,{componentStack:e.stack,digest:e.digest});if(Ed)throw Ed=!1,a=xf,xf=null,a;0!==(Qd&1)&&0!==a.tag&&Xb();f=a.pendingLanes;0!==(f&1)?a===Pf?Ic++:(Ic=0,Pf=a):Ic=0;db();return null}function Xb(){if(null!==lb){var a=Eg(Qd),b=ca.transition,c=z;try{ca.transition=null;z=16>a?16:a;if(null===lb)var d=!1;else{a=lb;lb=null;Qd=0;if(0!==(p&6))throw Error(m(331));var e=p;p|=4;for(l=a.current;null!==l;){var f=l,g=f.child;if(0!==(l.flags&16)){var h=f.deletions;if(null!==h){for(var k=0;k<h.length;k++){var n=
+h[k];for(l=n;null!==l;){var q=l;switch(q.tag){case 0:case 11:case 15:Gc(8,q,f)}var u=q.child;if(null!==u)u.return=q,l=u;else for(;null!==l;){q=l;var r=q.sibling,v=q.return;Ai(q);if(q===n){l=null;break}if(null!==r){r.return=v;l=r;break}l=v}}}var x=f.alternate;if(null!==x){var y=x.child;if(null!==y){x.child=null;do{var C=y.sibling;y.sibling=null;y=C}while(null!==y)}}l=f}}if(0!==(f.subtreeFlags&2064)&&null!==g)g.return=f,l=g;else b:for(;null!==l;){f=l;if(0!==(f.flags&2048))switch(f.tag){case 0:case 11:case 15:Gc(9,
+f,f.return)}var w=f.sibling;if(null!==w){w.return=f.return;l=w;break b}l=f.return}}var A=a.current;for(l=A;null!==l;){g=l;var t=g.child;if(0!==(g.subtreeFlags&2064)&&null!==t)t.return=g,l=t;else b:for(g=A;null!==l;){h=l;if(0!==(h.flags&2048))try{switch(h.tag){case 0:case 11:case 15:Id(9,h)}}catch(ma){G(h,h.return,ma)}if(h===g){l=null;break b}var B=h.sibling;if(null!==B){B.return=h.return;l=B;break b}l=h.return}}p=e;db();if(Ca&&"function"===typeof Ca.onPostCommitFiberRoot)try{Ca.onPostCommitFiberRoot(Uc,
+a)}catch(ma){}d=!0}return d}finally{z=c,ca.transition=b}}return!1}function Si(a,b,c){b=Ub(c,b);b=gi(a,b,1);a=fb(a,b,1);b=Z();null!==a&&(ic(a,1,b),ia(a,b))}function G(a,b,c){if(3===a.tag)Si(a,a,c);else for(;null!==b;){if(3===b.tag){Si(b,a,c);break}else if(1===b.tag){var d=b.stateNode;if("function"===typeof b.type.getDerivedStateFromError||"function"===typeof d.componentDidCatch&&(null===ib||!ib.has(d))){a=Ub(c,a);a=hi(b,a,1);b=fb(b,a,1);a=Z();null!==b&&(ic(b,1,a),ia(b,a));break}}b=b.return}}function sk(a,
+b,c){var d=a.pingCache;null!==d&&d.delete(b);b=Z();a.pingedLanes|=a.suspendedLanes&c;O===a&&(U&c)===c&&(4===L||3===L&&(U&130023424)===U&&500>P()-Of?wb(a,0):Sf|=c);ia(a,b)}function Ti(a,b){0===b&&(0===(a.mode&1)?b=1:(b=Rd,Rd<<=1,0===(Rd&130023424)&&(Rd=4194304)));var c=Z();a=Oa(a,b);null!==a&&(ic(a,b,c),ia(a,c))}function vk(a){var b=a.memoizedState,c=0;null!==b&&(c=b.retryLane);Ti(a,c)}function Gk(a,b){var c=0;switch(a.tag){case 13:var d=a.stateNode;var e=a.memoizedState;null!==e&&(c=e.retryLane);
+break;case 19:d=a.stateNode;break;default:throw Error(m(314));}null!==d&&d.delete(b);Ti(a,c)}function Mi(a,b){return xh(a,b)}function Tk(a,b,c,d){this.tag=a;this.key=c;this.sibling=this.child=this.return=this.stateNode=this.type=this.elementType=null;this.index=0;this.ref=null;this.pendingProps=b;this.dependencies=this.memoizedState=this.updateQueue=this.memoizedProps=null;this.mode=d;this.subtreeFlags=this.flags=0;this.deletions=null;this.childLanes=this.lanes=0;this.alternate=null}function yf(a){a=
+a.prototype;return!(!a||!a.isReactComponent)}function Uk(a){if("function"===typeof a)return yf(a)?1:0;if(void 0!==a&&null!==a){a=a.$$typeof;if(a===ie)return 11;if(a===je)return 14}return 2}function eb(a,b){var c=a.alternate;null===c?(c=pa(a.tag,b,a.key,a.mode),c.elementType=a.elementType,c.type=a.type,c.stateNode=a.stateNode,c.alternate=a,a.alternate=c):(c.pendingProps=b,c.type=a.type,c.flags=0,c.subtreeFlags=0,c.deletions=null);c.flags=a.flags&14680064;c.childLanes=a.childLanes;c.lanes=a.lanes;c.child=
+a.child;c.memoizedProps=a.memoizedProps;c.memoizedState=a.memoizedState;c.updateQueue=a.updateQueue;b=a.dependencies;c.dependencies=null===b?null:{lanes:b.lanes,firstContext:b.firstContext};c.sibling=a.sibling;c.index=a.index;c.ref=a.ref;return c}function rd(a,b,c,d,e,f){var g=2;d=a;if("function"===typeof a)yf(a)&&(g=1);else if("string"===typeof a)g=5;else a:switch(a){case Bb:return sb(c.children,e,f,b);case fe:g=8;e|=8;break;case ee:return a=pa(12,c,b,e|2),a.elementType=ee,a.lanes=f,a;case ge:return a=
+pa(13,c,b,e),a.elementType=ge,a.lanes=f,a;case he:return a=pa(19,c,b,e),a.elementType=he,a.lanes=f,a;case Ui:return Gd(c,e,f,b);default:if("object"===typeof a&&null!==a)switch(a.$$typeof){case hg:g=10;break a;case gg:g=9;break a;case ie:g=11;break a;case je:g=14;break a;case Ta:g=16;d=null;break a}throw Error(m(130,null==a?a:typeof a,""));}b=pa(g,c,b,e);b.elementType=a;b.type=d;b.lanes=f;return b}function sb(a,b,c,d){a=pa(7,a,d,b);a.lanes=c;return a}function Gd(a,b,c,d){a=pa(22,a,d,b);a.elementType=
+Ui;a.lanes=c;a.stateNode={isHidden:!1};return a}function Ze(a,b,c){a=pa(6,a,null,b);a.lanes=c;return a}function $e(a,b,c){b=pa(4,null!==a.children?a.children:[],a.key,b);b.lanes=c;b.stateNode={containerInfo:a.containerInfo,pendingChildren:null,implementation:a.implementation};return b}function Vk(a,b,c,d,e){this.tag=b;this.containerInfo=a;this.finishedWork=this.pingCache=this.current=this.pendingChildren=null;this.timeoutHandle=-1;this.callbackNode=this.pendingContext=this.context=null;this.callbackPriority=
+0;this.eventTimes=we(0);this.expirationTimes=we(-1);this.entangledLanes=this.finishedLanes=this.mutableReadLanes=this.expiredLanes=this.pingedLanes=this.suspendedLanes=this.pendingLanes=0;this.entanglements=we(0);this.identifierPrefix=d;this.onRecoverableError=e;this.mutableSourceEagerHydrationData=null}function Vf(a,b,c,d,e,f,g,h,k,l){a=new Vk(a,b,c,h,k);1===b?(b=1,!0===f&&(b|=8)):b=0;f=pa(3,null,null,b);a.current=f;f.stateNode=a;f.memoizedState={element:d,isDehydrated:c,cache:null,transitions:null,
+pendingSuspenseBoundaries:null};ff(f);return a}function Wk(a,b,c){var d=3<arguments.length&&void 0!==arguments[3]?arguments[3]:null;return{$$typeof:Cb,key:null==d?null:""+d,children:a,containerInfo:b,implementation:c}}function Vi(a){if(!a)return cb;a=a._reactInternals;a:{if(nb(a)!==a||1!==a.tag)throw Error(m(170));var b=a;do{switch(b.tag){case 3:b=b.stateNode.context;break a;case 1:if(ea(b.type)){b=b.stateNode.__reactInternalMemoizedMergedChildContext;break a}}b=b.return}while(null!==b);throw Error(m(171));
+}if(1===a.tag){var c=a.type;if(ea(c))return uh(a,c,b)}return b}function Wi(a,b,c,d,e,f,g,h,k,l){a=Vf(c,d,!0,a,e,f,g,h,k);a.context=Vi(null);c=a.current;d=Z();e=hb(c);f=Pa(d,e);f.callback=void 0!==b&&null!==b?b:null;fb(c,f,e);a.current.lanes=e;ic(a,e,d);ia(a,d);return a}function Sd(a,b,c,d){var e=b.current,f=Z(),g=hb(e);c=Vi(c);null===b.context?b.context=c:b.pendingContext=c;b=Pa(f,g);b.payload={element:a};d=void 0===d?null:d;null!==d&&(b.callback=d);a=fb(e,b,g);null!==a&&(xa(a,e,g,f),vd(a,e,g));return g}
+function Td(a){a=a.current;if(!a.child)return null;switch(a.child.tag){case 5:return a.child.stateNode;default:return a.child.stateNode}}function Xi(a,b){a=a.memoizedState;if(null!==a&&null!==a.dehydrated){var c=a.retryLane;a.retryLane=0!==c&&c<b?c:b}}function Wf(a,b){Xi(a,b);(a=a.alternate)&&Xi(a,b)}function Xk(a){a=Bg(a);return null===a?null:a.stateNode}function Yk(a){return null}function Xf(a){this._internalRoot=a}function Ud(a){this._internalRoot=a}function Yf(a){return!(!a||1!==a.nodeType&&9!==
+a.nodeType&&11!==a.nodeType)}function Vd(a){return!(!a||1!==a.nodeType&&9!==a.nodeType&&11!==a.nodeType&&(8!==a.nodeType||" react-mount-point-unstable "!==a.nodeValue))}function Yi(){}function Zk(a,b,c,d,e){if(e){if("function"===typeof d){var f=d;d=function(){var a=Td(g);f.call(a)}}var g=Wi(b,d,a,0,null,!1,!1,"",Yi);a._reactRootContainer=g;a[Ja]=g.current;sc(8===a.nodeType?a.parentNode:a);yb();return g}for(;e=a.lastChild;)a.removeChild(e);if("function"===typeof d){var h=d;d=function(){var a=Td(k);
+h.call(a)}}var k=Vf(a,0,!1,null,null,!1,!1,"",Yi);a._reactRootContainer=k;a[Ja]=k.current;sc(8===a.nodeType?a.parentNode:a);yb(function(){Sd(b,k,c,d)});return k}function Wd(a,b,c,d,e){var f=c._reactRootContainer;if(f){var g=f;if("function"===typeof e){var h=e;e=function(){var a=Td(g);h.call(a)}}Sd(b,g,a,e)}else g=Zk(c,b,a,e,d);return Td(g)}var cg=new Set,$b={},Ia=!("undefined"===typeof window||"undefined"===typeof window.document||"undefined"===typeof window.document.createElement),Zd=Object.prototype.hasOwnProperty,
+cj=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,eg={},dg={},R={};"children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(a){R[a]=
+new Y(a,0,!1,a,null,!1,!1)});[["acceptCharset","accept-charset"],["className","class"],["htmlFor","for"],["httpEquiv","http-equiv"]].forEach(function(a){var b=a[0];R[b]=new Y(b,1,!1,a[1],null,!1,!1)});["contentEditable","draggable","spellCheck","value"].forEach(function(a){R[a]=new Y(a,2,!1,a.toLowerCase(),null,!1,!1)});["autoReverse","externalResourcesRequired","focusable","preserveAlpha"].forEach(function(a){R[a]=new Y(a,2,!1,a,null,!1,!1)});"allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(a){R[a]=
+new Y(a,3,!1,a.toLowerCase(),null,!1,!1)});["checked","multiple","muted","selected"].forEach(function(a){R[a]=new Y(a,3,!0,a,null,!1,!1)});["capture","download"].forEach(function(a){R[a]=new Y(a,4,!1,a,null,!1,!1)});["cols","rows","size","span"].forEach(function(a){R[a]=new Y(a,6,!1,a,null,!1,!1)});["rowSpan","start"].forEach(function(a){R[a]=new Y(a,5,!1,a.toLowerCase(),null,!1,!1)});var Zf=/[\-:]([a-z])/g,$f=function(a){return a[1].toUpperCase()};"accent-height alignment-baseline arabic-form baseline-shift cap-height clip-path clip-rule color-interpolation color-interpolation-filters color-profile color-rendering dominant-baseline enable-background fill-opacity fill-rule flood-color flood-opacity font-family font-size font-size-adjust font-stretch font-style font-variant font-weight glyph-name glyph-orientation-horizontal glyph-orientation-vertical horiz-adv-x horiz-origin-x image-rendering letter-spacing lighting-color marker-end marker-mid marker-start overline-position overline-thickness paint-order panose-1 pointer-events rendering-intent shape-rendering stop-color stop-opacity strikethrough-position strikethrough-thickness stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering underline-position underline-thickness unicode-bidi unicode-range units-per-em v-alphabetic v-hanging v-ideographic v-mathematical vector-effect vert-adv-y vert-origin-x vert-origin-y word-spacing writing-mode xmlns:xlink x-height".split(" ").forEach(function(a){var b=
+a.replace(Zf,$f);R[b]=new Y(b,1,!1,a,null,!1,!1)});"xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(a){var b=a.replace(Zf,$f);R[b]=new Y(b,1,!1,a,"http://www.w3.org/1999/xlink",!1,!1)});["xml:base","xml:lang","xml:space"].forEach(function(a){var b=a.replace(Zf,$f);R[b]=new Y(b,1,!1,a,"http://www.w3.org/XML/1998/namespace",!1,!1)});["tabIndex","crossOrigin"].forEach(function(a){R[a]=new Y(a,1,!1,a.toLowerCase(),null,!1,!1)});R.xlinkHref=new Y("xlinkHref",
+1,!1,"xlink:href","http://www.w3.org/1999/xlink",!0,!1);["src","href","action","formAction"].forEach(function(a){R[a]=new Y(a,1,!1,a.toLowerCase(),null,!0,!0)});var Sa=zb.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED,sd=Symbol.for("react.element"),Cb=Symbol.for("react.portal"),Bb=Symbol.for("react.fragment"),fe=Symbol.for("react.strict_mode"),ee=Symbol.for("react.profiler"),hg=Symbol.for("react.provider"),gg=Symbol.for("react.context"),ie=Symbol.for("react.forward_ref"),ge=Symbol.for("react.suspense"),
+he=Symbol.for("react.suspense_list"),je=Symbol.for("react.memo"),Ta=Symbol.for("react.lazy");Symbol.for("react.scope");Symbol.for("react.debug_trace_mode");var Ui=Symbol.for("react.offscreen");Symbol.for("react.legacy_hidden");Symbol.for("react.cache");Symbol.for("react.tracing_marker");var fg=Symbol.iterator,E=Object.assign,ae,ce=!1,cc=Array.isArray,Xd,yi=function(a){return"undefined"!==typeof MSApp&&MSApp.execUnsafeLocalFunction?function(b,c,d,e){MSApp.execUnsafeLocalFunction(function(){return a(b,
+c,d,e)})}:a}(function(a,b){if("http://www.w3.org/2000/svg"!==a.namespaceURI||"innerHTML"in a)a.innerHTML=b;else{Xd=Xd||document.createElement("div");Xd.innerHTML="<svg>"+b.valueOf().toString()+"</svg>";for(b=Xd.firstChild;a.firstChild;)a.removeChild(a.firstChild);for(;b.firstChild;)a.appendChild(b.firstChild)}}),Fc=function(a,b){if(b){var c=a.firstChild;if(c&&c===a.lastChild&&3===c.nodeType){c.nodeValue=b;return}}a.textContent=b},dc={animationIterationCount:!0,aspectRatio:!0,borderImageOutset:!0,
+borderImageSlice:!0,borderImageWidth:!0,boxFlex:!0,boxFlexGroup:!0,boxOrdinalGroup:!0,columnCount:!0,columns:!0,flex:!0,flexGrow:!0,flexPositive:!0,flexShrink:!0,flexNegative:!0,flexOrder:!0,gridArea:!0,gridRow:!0,gridRowEnd:!0,gridRowSpan:!0,gridRowStart:!0,gridColumn:!0,gridColumnEnd:!0,gridColumnSpan:!0,gridColumnStart:!0,fontWeight:!0,lineClamp:!0,lineHeight:!0,opacity:!0,order:!0,orphans:!0,tabSize:!0,widows:!0,zIndex:!0,zoom:!0,fillOpacity:!0,floodOpacity:!0,stopOpacity:!0,strokeDasharray:!0,
+strokeDashoffset:!0,strokeMiterlimit:!0,strokeOpacity:!0,strokeWidth:!0},$k=["Webkit","ms","Moz","O"];Object.keys(dc).forEach(function(a){$k.forEach(function(b){b=b+a.charAt(0).toUpperCase()+a.substring(1);dc[b]=dc[a]})});var ij=E({menuitem:!0},{area:!0,base:!0,br:!0,col:!0,embed:!0,hr:!0,img:!0,input:!0,keygen:!0,link:!0,meta:!0,param:!0,source:!0,track:!0,wbr:!0}),ze=null,se=null,Eb=null,Fb=null,xg=function(a,b){return a(b)},yg=function(){},te=!1,Oe=!1;if(Ia)try{var Lc={};Object.defineProperty(Lc,
+"passive",{get:function(){Oe=!0}});window.addEventListener("test",Lc,Lc);window.removeEventListener("test",Lc,Lc)}catch(a){Oe=!1}var kj=function(a,b,c,d,e,f,g,h,k){var l=Array.prototype.slice.call(arguments,3);try{b.apply(c,l)}catch(q){this.onError(q)}},gc=!1,Sc=null,Tc=!1,ue=null,lj={onError:function(a){gc=!0;Sc=a}},Ba=zb.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.Scheduler,Jg=Ba.unstable_scheduleCallback,Kg=Ba.unstable_NormalPriority,xh=Jg,Ki=Ba.unstable_cancelCallback,Pk=Ba.unstable_shouldYield,
+Sk=Ba.unstable_requestPaint,P=Ba.unstable_now,Dj=Ba.unstable_getCurrentPriorityLevel,De=Ba.unstable_ImmediatePriority,Mg=Ba.unstable_UserBlockingPriority,ad=Kg,Ej=Ba.unstable_LowPriority,Ng=Ba.unstable_IdlePriority,Uc=null,Ca=null,ta=Math.clz32?Math.clz32:pj,qj=Math.log,rj=Math.LN2,Wc=64,Rd=4194304,z=0,Ae=!1,Yc=[],Va=null,Wa=null,Xa=null,jc=new Map,kc=new Map,Ya=[],Bj="mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset submit".split(" "),
+Gb=Sa.ReactCurrentBatchConfig,Zc=!0,$c=null,Za=null,Ee=null,bd=null,Yb={eventPhase:0,bubbles:0,cancelable:0,timeStamp:function(a){return a.timeStamp||Date.now()},defaultPrevented:0,isTrusted:0},He=ka(Yb),Mc=E({},Yb,{view:0,detail:0}),ak=ka(Mc),ag,bg,Nc,Yd=E({},Mc,{screenX:0,screenY:0,clientX:0,clientY:0,pageX:0,pageY:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,getModifierState:Fe,button:0,buttons:0,relatedTarget:function(a){return void 0===a.relatedTarget?a.fromElement===a.srcElement?a.toElement:a.fromElement:
+a.relatedTarget},movementX:function(a){if("movementX"in a)return a.movementX;a!==Nc&&(Nc&&"mousemove"===a.type?(ag=a.screenX-Nc.screenX,bg=a.screenY-Nc.screenY):bg=ag=0,Nc=a);return ag},movementY:function(a){return"movementY"in a?a.movementY:bg}}),ih=ka(Yd),al=E({},Yd,{dataTransfer:0}),Wj=ka(al),bl=E({},Mc,{relatedTarget:0}),Pe=ka(bl),cl=E({},Yb,{animationName:0,elapsedTime:0,pseudoElement:0}),Yj=ka(cl),dl=E({},Yb,{clipboardData:function(a){return"clipboardData"in a?a.clipboardData:window.clipboardData}}),
+ck=ka(dl),el=E({},Yb,{data:0}),qh=ka(el),fk=qh,fl={Esc:"Escape",Spacebar:" ",Left:"ArrowLeft",Up:"ArrowUp",Right:"ArrowRight",Down:"ArrowDown",Del:"Delete",Win:"OS",Menu:"ContextMenu",Apps:"ContextMenu",Scroll:"ScrollLock",MozPrintableKey:"Unidentified"},gl={8:"Backspace",9:"Tab",12:"Clear",13:"Enter",16:"Shift",17:"Control",18:"Alt",19:"Pause",20:"CapsLock",27:"Escape",32:" ",33:"PageUp",34:"PageDown",35:"End",36:"Home",37:"ArrowLeft",38:"ArrowUp",39:"ArrowRight",40:"ArrowDown",45:"Insert",46:"Delete",
+112:"F1",113:"F2",114:"F3",115:"F4",116:"F5",117:"F6",118:"F7",119:"F8",120:"F9",121:"F10",122:"F11",123:"F12",144:"NumLock",145:"ScrollLock",224:"Meta"},Gj={Alt:"altKey",Control:"ctrlKey",Meta:"metaKey",Shift:"shiftKey"},hl=E({},Mc,{key:function(a){if(a.key){var b=fl[a.key]||a.key;if("Unidentified"!==b)return b}return"keypress"===a.type?(a=cd(a),13===a?"Enter":String.fromCharCode(a)):"keydown"===a.type||"keyup"===a.type?gl[a.keyCode]||"Unidentified":""},code:0,location:0,ctrlKey:0,shiftKey:0,altKey:0,
+metaKey:0,repeat:0,locale:0,getModifierState:Fe,charCode:function(a){return"keypress"===a.type?cd(a):0},keyCode:function(a){return"keydown"===a.type||"keyup"===a.type?a.keyCode:0},which:function(a){return"keypress"===a.type?cd(a):"keydown"===a.type||"keyup"===a.type?a.keyCode:0}}),Vj=ka(hl),il=E({},Yd,{pointerId:0,width:0,height:0,pressure:0,tangentialPressure:0,tiltX:0,tiltY:0,twist:0,pointerType:0,isPrimary:0}),nh=ka(il),jl=E({},Mc,{touches:0,targetTouches:0,changedTouches:0,altKey:0,metaKey:0,
+ctrlKey:0,shiftKey:0,getModifierState:Fe}),Xj=ka(jl),kl=E({},Yb,{propertyName:0,elapsedTime:0,pseudoElement:0}),Zj=ka(kl),ll=E({},Yd,{deltaX:function(a){return"deltaX"in a?a.deltaX:"wheelDeltaX"in a?-a.wheelDeltaX:0},deltaY:function(a){return"deltaY"in a?a.deltaY:"wheelDeltaY"in a?-a.wheelDeltaY:"wheelDelta"in a?-a.wheelDelta:0},deltaZ:0,deltaMode:0}),bk=ka(ll),Hj=[9,13,27,32],Ge=Ia&&"CompositionEvent"in window,Oc=null;Ia&&"documentMode"in document&&(Oc=document.documentMode);var ek=Ia&&"TextEvent"in
+window&&!Oc,Ug=Ia&&(!Ge||Oc&&8<Oc&&11>=Oc),Tg=String.fromCharCode(32),Sg=!1,Hb=!1,Kj={color:!0,date:!0,datetime:!0,"datetime-local":!0,email:!0,month:!0,number:!0,password:!0,range:!0,search:!0,tel:!0,text:!0,time:!0,url:!0,week:!0},oc=null,pc=null,ph=!1;Ia&&(ph=Lj("input")&&(!document.documentMode||9<document.documentMode));var ua="function"===typeof Object.is?Object.is:Sj,dk=Ia&&"documentMode"in document&&11>=document.documentMode,Jb=null,Ke=null,rc=null,Je=!1,Kb={animationend:gd("Animation","AnimationEnd"),
+animationiteration:gd("Animation","AnimationIteration"),animationstart:gd("Animation","AnimationStart"),transitionend:gd("Transition","TransitionEnd")},Le={},eh={};Ia&&(eh=document.createElement("div").style,"AnimationEvent"in window||(delete Kb.animationend.animation,delete Kb.animationiteration.animation,delete Kb.animationstart.animation),"TransitionEvent"in window||delete Kb.transitionend.transition);var jh=hd("animationend"),kh=hd("animationiteration"),lh=hd("animationstart"),mh=hd("transitionend"),
+fh=new Map,Zi="abort auxClick cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
+(function(){for(var a=0;a<Zi.length;a++){var b=Zi[a],c=b.toLowerCase();b=b[0].toUpperCase()+b.slice(1);$a(c,"on"+b)}$a(jh,"onAnimationEnd");$a(kh,"onAnimationIteration");$a(lh,"onAnimationStart");$a("dblclick","onDoubleClick");$a("focusin","onFocus");$a("focusout","onBlur");$a(mh,"onTransitionEnd")})();Ab("onMouseEnter",["mouseout","mouseover"]);Ab("onMouseLeave",["mouseout","mouseover"]);Ab("onPointerEnter",["pointerout","pointerover"]);Ab("onPointerLeave",["pointerout","pointerover"]);mb("onChange",
+"change click focusin focusout input keydown keyup selectionchange".split(" "));mb("onSelect","focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" "));mb("onBeforeInput",["compositionend","keypress","textInput","paste"]);mb("onCompositionEnd","compositionend focusout keydown keypress keyup mousedown".split(" "));mb("onCompositionStart","compositionstart focusout keydown keypress keyup mousedown".split(" "));mb("onCompositionUpdate","compositionupdate focusout keydown keypress keyup mousedown".split(" "));
+var Ec="abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "),Uj=new Set("cancel close invalid load scroll toggle".split(" ").concat(Ec)),id="_reactListening"+Math.random().toString(36).slice(2),gk=/\r\n?/g,hk=/\u0000|\uFFFD/g,Jf=null,Kf=null,Rf="function"===typeof setTimeout?setTimeout:void 0,Nk="function"===typeof clearTimeout?
+clearTimeout:void 0,$i="function"===typeof Promise?Promise:void 0,Jk="function"===typeof queueMicrotask?queueMicrotask:"undefined"!==typeof $i?function(a){return $i.resolve(null).then(a).catch(ik)}:Rf,Zb=Math.random().toString(36).slice(2),Da="__reactFiber$"+Zb,uc="__reactProps$"+Zb,Ja="__reactContainer$"+Zb,Me="__reactEvents$"+Zb,Dk="__reactListeners$"+Zb,Ek="__reactHandles$"+Zb,Se=[],Mb=-1,cb={},J=bb(cb),S=bb(!1),pb=cb,La=null,md=!1,Te=!1,Ob=[],Pb=0,od=null,nd=0,na=[],oa=0,rb=null,Ma=1,Na="",la=
+null,fa=null,D=!1,wa=null,Ik=Sa.ReactCurrentBatchConfig,Vb=Dh(!0),li=Dh(!1),ud=bb(null),td=null,Rb=null,bf=null,tb=null,kk=Oa,gb=!1,wc={},Ea=bb(wc),yc=bb(wc),xc=bb(wc),F=bb(0),kf=[],yd=Sa.ReactCurrentDispatcher,sf=Sa.ReactCurrentBatchConfig,vb=0,C=null,K=null,N=null,Ad=!1,zc=!1,Ac=0,ml=0,zd={readContext:qa,useCallback:V,useContext:V,useEffect:V,useImperativeHandle:V,useInsertionEffect:V,useLayoutEffect:V,useMemo:V,useReducer:V,useRef:V,useState:V,useDebugValue:V,useDeferredValue:V,useTransition:V,
+useMutableSource:V,useSyncExternalStore:V,useId:V,unstable_isNewReconciler:!1},lk={readContext:qa,useCallback:function(a,b){Fa().memoizedState=[a,void 0===b?null:b];return a},useContext:qa,useEffect:Sh,useImperativeHandle:function(a,b,c){c=null!==c&&void 0!==c?c.concat([a]):null;return Bd(4194308,4,Vh.bind(null,b,a),c)},useLayoutEffect:function(a,b){return Bd(4194308,4,a,b)},useInsertionEffect:function(a,b){return Bd(4,2,a,b)},useMemo:function(a,b){var c=Fa();b=void 0===b?null:b;a=a();c.memoizedState=
+[a,b];return a},useReducer:function(a,b,c){var d=Fa();b=void 0!==c?c(b):b;d.memoizedState=d.baseState=b;a={pending:null,interleaved:null,lanes:0,dispatch:null,lastRenderedReducer:a,lastRenderedState:b};d.queue=a;a=a.dispatch=qk.bind(null,C,a);return[d.memoizedState,a]},useRef:function(a){var b=Fa();a={current:a};return b.memoizedState=a},useState:Qh,useDebugValue:rf,useDeferredValue:function(a){return Fa().memoizedState=a},useTransition:function(){var a=Qh(!1),b=a[0];a=pk.bind(null,a[1]);Fa().memoizedState=
+a;return[b,a]},useMutableSource:function(a,b,c){},useSyncExternalStore:function(a,b,c){var d=C,e=Fa();if(D){if(void 0===c)throw Error(m(407));c=c()}else{c=b();if(null===O)throw Error(m(349));0!==(vb&30)||Nh(d,b,c)}e.memoizedState=c;var f={value:c,getSnapshot:b};e.queue=f;Sh(Lh.bind(null,d,f,a),[a]);d.flags|=2048;Cc(9,Mh.bind(null,d,f,c,b),void 0,null);return c},useId:function(){var a=Fa(),b=O.identifierPrefix;if(D){var c=Na;var d=Ma;c=(d&~(1<<32-ta(d)-1)).toString(32)+c;b=":"+b+"R"+c;c=Ac++;0<c&&
+(b+="H"+c.toString(32));b+=":"}else c=ml++,b=":"+b+"r"+c.toString(32)+":";return a.memoizedState=b},unstable_isNewReconciler:!1},mk={readContext:qa,useCallback:Xh,useContext:qa,useEffect:qf,useImperativeHandle:Wh,useInsertionEffect:Th,useLayoutEffect:Uh,useMemo:Yh,useReducer:of,useRef:Rh,useState:function(a){return of(Bc)},useDebugValue:rf,useDeferredValue:function(a){var b=sa();return Zh(b,K.memoizedState,a)},useTransition:function(){var a=of(Bc)[0],b=sa().memoizedState;return[a,b]},useMutableSource:Jh,
+useSyncExternalStore:Kh,useId:$h,unstable_isNewReconciler:!1},nk={readContext:qa,useCallback:Xh,useContext:qa,useEffect:qf,useImperativeHandle:Wh,useInsertionEffect:Th,useLayoutEffect:Uh,useMemo:Yh,useReducer:pf,useRef:Rh,useState:function(a){return pf(Bc)},useDebugValue:rf,useDeferredValue:function(a){var b=sa();return null===K?b.memoizedState=a:Zh(b,K.memoizedState,a)},useTransition:function(){var a=pf(Bc)[0],b=sa().memoizedState;return[a,b]},useMutableSource:Jh,useSyncExternalStore:Kh,useId:$h,
+unstable_isNewReconciler:!1},Dd={isMounted:function(a){return(a=a._reactInternals)?nb(a)===a:!1},enqueueSetState:function(a,b,c){a=a._reactInternals;var d=Z(),e=hb(a),f=Pa(d,e);f.payload=b;void 0!==c&&null!==c&&(f.callback=c);b=fb(a,f,e);null!==b&&(xa(b,a,e,d),vd(b,a,e))},enqueueReplaceState:function(a,b,c){a=a._reactInternals;var d=Z(),e=hb(a),f=Pa(d,e);f.tag=1;f.payload=b;void 0!==c&&null!==c&&(f.callback=c);b=fb(a,f,e);null!==b&&(xa(b,a,e,d),vd(b,a,e))},enqueueForceUpdate:function(a,b){a=a._reactInternals;
+var c=Z(),d=hb(a),e=Pa(c,d);e.tag=2;void 0!==b&&null!==b&&(e.callback=b);b=fb(a,e,d);null!==b&&(xa(b,a,d,c),vd(b,a,d))}},rk="function"===typeof WeakMap?WeakMap:Map,tk=Sa.ReactCurrentOwner,ha=!1,Cf={dehydrated:null,treeContext:null,retryLane:0};var zk=function(a,b,c,d){for(c=b.child;null!==c;){if(5===c.tag||6===c.tag)a.appendChild(c.stateNode);else if(4!==c.tag&&null!==c.child){c.child.return=c;c=c.child;continue}if(c===b)break;for(;null===c.sibling;){if(null===c.return||c.return===b)return;c=c.return}c.sibling.return=
+c.return;c=c.sibling}};var xi=function(a,b){};var yk=function(a,b,c,d,e){var f=a.memoizedProps;if(f!==d){a=b.stateNode;ub(Ea.current);e=null;switch(c){case "input":f=ke(a,f);d=ke(a,d);e=[];break;case "select":f=E({},f,{value:void 0});d=E({},d,{value:void 0});e=[];break;case "textarea":f=ne(a,f);d=ne(a,d);e=[];break;default:"function"!==typeof f.onClick&&"function"===typeof d.onClick&&(a.onclick=kd)}pe(c,d);var g;c=null;for(l in f)if(!d.hasOwnProperty(l)&&f.hasOwnProperty(l)&&null!=f[l])if("style"===
+l){var h=f[l];for(g in h)h.hasOwnProperty(g)&&(c||(c={}),c[g]="")}else"dangerouslySetInnerHTML"!==l&&"children"!==l&&"suppressContentEditableWarning"!==l&&"suppressHydrationWarning"!==l&&"autoFocus"!==l&&($b.hasOwnProperty(l)?e||(e=[]):(e=e||[]).push(l,null));for(l in d){var k=d[l];h=null!=f?f[l]:void 0;if(d.hasOwnProperty(l)&&k!==h&&(null!=k||null!=h))if("style"===l)if(h){for(g in h)!h.hasOwnProperty(g)||k&&k.hasOwnProperty(g)||(c||(c={}),c[g]="");for(g in k)k.hasOwnProperty(g)&&h[g]!==k[g]&&(c||
+(c={}),c[g]=k[g])}else c||(e||(e=[]),e.push(l,c)),c=k;else"dangerouslySetInnerHTML"===l?(k=k?k.__html:void 0,h=h?h.__html:void 0,null!=k&&h!==k&&(e=e||[]).push(l,k)):"children"===l?"string"!==typeof k&&"number"!==typeof k||(e=e||[]).push(l,""+k):"suppressContentEditableWarning"!==l&&"suppressHydrationWarning"!==l&&($b.hasOwnProperty(l)?(null!=k&&"onScroll"===l&&B("scroll",a),e||h===k||(e=[])):(e=e||[]).push(l,k))}c&&(e=e||[]).push("style",c);var l=e;if(b.updateQueue=l)b.flags|=4}};var Ak=function(a,
+b,c,d){c!==d&&(b.flags|=4)};var Jd=!1,X=!1,Fk="function"===typeof WeakSet?WeakSet:Set,l=null,zi=!1,T=null,za=!1,Mk=Math.ceil,Od=Sa.ReactCurrentDispatcher,Uf=Sa.ReactCurrentOwner,ca=Sa.ReactCurrentBatchConfig,p=0,O=null,H=null,U=0,ba=0,Ga=bb(0),L=0,Jc=null,ra=0,Md=0,Sf=0,Kc=null,ja=null,Of=0,Hf=Infinity,Ra=null,Ed=!1,xf=null,ib=null,Pd=!1,lb=null,Qd=0,Ic=0,Pf=null,Kd=-1,Ld=0;var Qk=function(a,b,c){if(null!==a)if(a.memoizedProps!==b.pendingProps||S.current)ha=!0;else{if(0===(a.lanes&c)&&0===(b.flags&
+128))return ha=!1,wk(a,b,c);ha=0!==(a.flags&131072)?!0:!1}else ha=!1,D&&0!==(b.flags&1048576)&&yh(b,nd,b.index);b.lanes=0;switch(b.tag){case 2:var d=b.type;Fd(a,b);a=b.pendingProps;var e=Nb(b,J.current);Sb(b,c);e=mf(null,b,d,a,e,c);var f=nf();b.flags|=1;"object"===typeof e&&null!==e&&"function"===typeof e.render&&void 0===e.$$typeof?(b.tag=1,b.memoizedState=null,b.updateQueue=null,ea(d)?(f=!0,ld(b)):f=!1,b.memoizedState=null!==e.state&&void 0!==e.state?e.state:null,ff(b),e.updater=Dd,b.stateNode=
+e,e._reactInternals=b,uf(b,d,a,c),b=Af(null,b,d,!0,f,c)):(b.tag=0,D&&f&&Ue(b),aa(null,b,e,c),b=b.child);return b;case 16:d=b.elementType;a:{Fd(a,b);a=b.pendingProps;e=d._init;d=e(d._payload);b.type=d;e=b.tag=Uk(d);a=ya(d,a);switch(e){case 0:b=zf(null,b,d,a,c);break a;case 1:b=ri(null,b,d,a,c);break a;case 11:b=mi(null,b,d,a,c);break a;case 14:b=ni(null,b,d,ya(d.type,a),c);break a}throw Error(m(306,d,""));}return b;case 0:return d=b.type,e=b.pendingProps,e=b.elementType===d?e:ya(d,e),zf(a,b,d,e,c);
+case 1:return d=b.type,e=b.pendingProps,e=b.elementType===d?e:ya(d,e),ri(a,b,d,e,c);case 3:a:{si(b);if(null===a)throw Error(m(387));d=b.pendingProps;f=b.memoizedState;e=f.element;Fh(a,b);wd(b,d,null,c);var g=b.memoizedState;d=g.element;if(f.isDehydrated)if(f={element:d,isDehydrated:!1,cache:g.cache,pendingSuspenseBoundaries:g.pendingSuspenseBoundaries,transitions:g.transitions},b.updateQueue.baseState=f,b.memoizedState=f,b.flags&256){e=Ub(Error(m(423)),b);b=ti(a,b,d,c,e);break a}else if(d!==e){e=
+Ub(Error(m(424)),b);b=ti(a,b,d,c,e);break a}else for(fa=Ka(b.stateNode.containerInfo.firstChild),la=b,D=!0,wa=null,c=li(b,null,d,c),b.child=c;c;)c.flags=c.flags&-3|4096,c=c.sibling;else{Qb();if(d===e){b=Qa(a,b,c);break a}aa(a,b,d,c)}b=b.child}return b;case 5:return Ih(b),null===a&&Xe(b),d=b.type,e=b.pendingProps,f=null!==a?a.memoizedProps:null,g=e.children,Qe(d,e)?g=null:null!==f&&Qe(d,f)&&(b.flags|=32),qi(a,b),aa(a,b,g,c),b.child;case 6:return null===a&&Xe(b),null;case 13:return ui(a,b,c);case 4:return gf(b,
+b.stateNode.containerInfo),d=b.pendingProps,null===a?b.child=Vb(b,null,d,c):aa(a,b,d,c),b.child;case 11:return d=b.type,e=b.pendingProps,e=b.elementType===d?e:ya(d,e),mi(a,b,d,e,c);case 7:return aa(a,b,b.pendingProps,c),b.child;case 8:return aa(a,b,b.pendingProps.children,c),b.child;case 12:return aa(a,b,b.pendingProps.children,c),b.child;case 10:a:{d=b.type._context;e=b.pendingProps;f=b.memoizedProps;g=e.value;y(ud,d._currentValue);d._currentValue=g;if(null!==f)if(ua(f.value,g)){if(f.children===
+e.children&&!S.current){b=Qa(a,b,c);break a}}else for(f=b.child,null!==f&&(f.return=b);null!==f;){var h=f.dependencies;if(null!==h){g=f.child;for(var k=h.firstContext;null!==k;){if(k.context===d){if(1===f.tag){k=Pa(-1,c&-c);k.tag=2;var l=f.updateQueue;if(null!==l){l=l.shared;var p=l.pending;null===p?k.next=k:(k.next=p.next,p.next=k);l.pending=k}}f.lanes|=c;k=f.alternate;null!==k&&(k.lanes|=c);df(f.return,c,b);h.lanes|=c;break}k=k.next}}else if(10===f.tag)g=f.type===b.type?null:f.child;else if(18===
+f.tag){g=f.return;if(null===g)throw Error(m(341));g.lanes|=c;h=g.alternate;null!==h&&(h.lanes|=c);df(g,c,b);g=f.sibling}else g=f.child;if(null!==g)g.return=f;else for(g=f;null!==g;){if(g===b){g=null;break}f=g.sibling;if(null!==f){f.return=g.return;g=f;break}g=g.return}f=g}aa(a,b,e.children,c);b=b.child}return b;case 9:return e=b.type,d=b.pendingProps.children,Sb(b,c),e=qa(e),d=d(e),b.flags|=1,aa(a,b,d,c),b.child;case 14:return d=b.type,e=ya(d,b.pendingProps),e=ya(d.type,e),ni(a,b,d,e,c);case 15:return oi(a,
+b,b.type,b.pendingProps,c);case 17:return d=b.type,e=b.pendingProps,e=b.elementType===d?e:ya(d,e),Fd(a,b),b.tag=1,ea(d)?(a=!0,ld(b)):a=!1,Sb(b,c),ei(b,d,e),uf(b,d,e,c),Af(null,b,d,!0,a,c);case 19:return wi(a,b,c);case 22:return pi(a,b,c)}throw Error(m(156,b.tag));};var pa=function(a,b,c,d){return new Tk(a,b,c,d)},aj="function"===typeof reportError?reportError:function(a){console.error(a)};Ud.prototype.render=Xf.prototype.render=function(a){var b=this._internalRoot;if(null===b)throw Error(m(409));
+Sd(a,b,null,null)};Ud.prototype.unmount=Xf.prototype.unmount=function(){var a=this._internalRoot;if(null!==a){this._internalRoot=null;var b=a.containerInfo;yb(function(){Sd(null,a,null,null)});b[Ja]=null}};Ud.prototype.unstable_scheduleHydration=function(a){if(a){var b=nl();a={blockedOn:null,target:a,priority:b};for(var c=0;c<Ya.length&&0!==b&&b<Ya[c].priority;c++);Ya.splice(c,0,a);0===c&&Hg(a)}};var Cj=function(a){switch(a.tag){case 3:var b=a.stateNode;if(b.current.memoizedState.isDehydrated){var c=
+hc(b.pendingLanes);0!==c&&(xe(b,c|1),ia(b,P()),0===(p&6)&&(Hc(),db()))}break;case 13:yb(function(){var b=Oa(a,1);if(null!==b){var c=Z();xa(b,a,1,c)}}),Wf(a,1)}};var Gg=function(a){if(13===a.tag){var b=Oa(a,134217728);if(null!==b){var c=Z();xa(b,a,134217728,c)}Wf(a,134217728)}};var xj=function(a){if(13===a.tag){var b=hb(a),c=Oa(a,b);if(null!==c){var d=Z();xa(c,a,b,d)}Wf(a,b)}};var nl=function(){return z};var wj=function(a,b){var c=z;try{return z=a,b()}finally{z=c}};se=function(a,b,c){switch(b){case "input":le(a,
+c);b=c.name;if("radio"===c.type&&null!=b){for(c=a;c.parentNode;)c=c.parentNode;c=c.querySelectorAll("input[name="+JSON.stringify(""+b)+'][type="radio"]');for(b=0;b<c.length;b++){var d=c[b];if(d!==a&&d.form===a.form){var e=Rc(d);if(!e)throw Error(m(90));jg(d);le(d,e)}}}break;case "textarea":og(a,c);break;case "select":b=c.value,null!=b&&Db(a,!!c.multiple,b,!1)}};(function(a,b,c){xg=a;yg=c})(Tf,function(a,b,c,d,e){var f=z,g=ca.transition;try{return ca.transition=null,z=1,a(b,c,d,e)}finally{z=f,ca.transition=
+g,0===p&&Hc()}},yb);var ol={usingClientEntryPoint:!1,Events:[ec,Ib,Rc,ug,vg,Tf]};(function(a){a={bundleType:a.bundleType,version:a.version,rendererPackageName:a.rendererPackageName,rendererConfig:a.rendererConfig,overrideHookState:null,overrideHookStateDeletePath:null,overrideHookStateRenamePath:null,overrideProps:null,overridePropsDeletePath:null,overridePropsRenamePath:null,setErrorHandler:null,setSuspenseHandler:null,scheduleUpdate:null,currentDispatcherRef:Sa.ReactCurrentDispatcher,findHostInstanceByFiber:Xk,
+findFiberByHostInstance:a.findFiberByHostInstance||Yk,findHostInstancesForRefresh:null,scheduleRefresh:null,scheduleRoot:null,setRefreshHandler:null,getCurrentFiber:null,reconcilerVersion:"18.3.1"};if("undefined"===typeof __REACT_DEVTOOLS_GLOBAL_HOOK__)a=!1;else{var b=__REACT_DEVTOOLS_GLOBAL_HOOK__;if(b.isDisabled||!b.supportsFiber)a=!0;else{try{Uc=b.inject(a),Ca=b}catch(c){}a=b.checkDCE?!0:!1}}return a})({findFiberByHostInstance:ob,bundleType:0,version:"18.3.1-next-f1338f8080-20240426",
+rendererPackageName:"react-dom"});Q.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=ol;Q.createPortal=function(a,b){var c=2<arguments.length&&void 0!==arguments[2]?arguments[2]:null;if(!Yf(b))throw Error(m(200));return Wk(a,b,null,c)};Q.createRoot=function(a,b){if(!Yf(a))throw Error(m(299));var c=!1,d="",e=aj;null!==b&&void 0!==b&&(!0===b.unstable_strictMode&&(c=!0),void 0!==b.identifierPrefix&&(d=b.identifierPrefix),void 0!==b.onRecoverableError&&(e=b.onRecoverableError));b=Vf(a,1,!1,null,null,
+c,!1,d,e);a[Ja]=b.current;sc(8===a.nodeType?a.parentNode:a);return new Xf(b)};Q.findDOMNode=function(a){if(null==a)return null;if(1===a.nodeType)return a;var b=a._reactInternals;if(void 0===b){if("function"===typeof a.render)throw Error(m(188));a=Object.keys(a).join(",");throw Error(m(268,a));}a=Bg(b);a=null===a?null:a.stateNode;return a};Q.flushSync=function(a){return yb(a)};Q.hydrate=function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!0,c)};Q.hydrateRoot=function(a,b,c){if(!Yf(a))throw Error(m(405));
+var d=null!=c&&c.hydratedSources||null,e=!1,f="",g=aj;null!==c&&void 0!==c&&(!0===c.unstable_strictMode&&(e=!0),void 0!==c.identifierPrefix&&(f=c.identifierPrefix),void 0!==c.onRecoverableError&&(g=c.onRecoverableError));b=Wi(b,null,a,1,null!=c?c:null,e,!1,f,g);a[Ja]=b.current;sc(a);if(d)for(a=0;a<d.length;a++)c=d[a],e=c._getVersion,e=e(c._source),null==b.mutableSourceEagerHydrationData?b.mutableSourceEagerHydrationData=[c,e]:b.mutableSourceEagerHydrationData.push(c,e);return new Ud(b)};Q.render=
+function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmountComponentAtNode=function(a){if(!Vd(a))throw Error(m(40));return a._reactRootContainer?(yb(function(){Wd(null,null,a,!1,function(){a._reactRootContainer=null;a[Ja]=null})}),!0):!1};Q.unstable_batchedUpdates=Tf;Q.unstable_renderSubtreeIntoContainer=function(a,b,c,d){if(!Vd(c))throw Error(m(200));if(null==a||void 0===a._reactInternals)throw Error(m(38));return Wd(a,b,c,!1,d)};Q.version="18.3.1-next-f1338f8080-20240426"});
+})();
+</script>
+<script>
+(function () {
+  function fail(msg) {
+    document.getElementById('root').innerHTML =
+      '<div class="boot"><h1>Could not start</h1><p>' + msg + '</p>' +
+      '<p><code>Reload the page. Nothing is lost \u2014 your wallets, watchlist ' +
+      'and history stay in storage. If it keeps happening, the message above ' +
+      'is what to send on.</code></p></div>';
+  }
+  if (!window.React || !window.ReactDOM) {
+    fail('React did not load, which should be impossible \u2014 it is part of this file.');
+    return;
+  }
+  /* A script compiled into the page reports as a bare "Script error." with no
+     detail, which tells nobody anything. The error object usually has the
+     real message and the first line of the stack, so say those instead. */
+  window.addEventListener('error', function (ev) {
+    if (document.getElementById('root').childElementCount !== 0) return;
+    var err = ev && ev.error;
+    var msg = (err && err.message) || ev.message || 'unknown';
+    var at = '';
+    if (err && err.stack) {
+      var line = String(err.stack).split('\n')[1] || '';
+      at = line.trim() ? ' (' + line.trim().slice(0, 90) + ')' : '';
+    }
+    fail('Runtime error: ' + msg + at);
+  });
+  try {
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+/* --------------------------------------------------------- persistence */
+/* Wraps window.storage. Tolerates get/set OR getItem/setItem, sync or
+   promise-returning. Falls back to an in-memory map so the app still runs
+   (for the current session only) if no host storage is present.          */
+const Store = (() => {
+  const mem = new Map();
+  const host = typeof window !== 'undefined' && window.storage ? window.storage : null;
+
+  /* Host storage APIs differ between environments — method names, whether
+     they take structured values or strings, and whether reading an unset key
+     returns null or throws. Rather than assume, probe once at boot and adopt
+     whichever shape actually round-trips. */
+  const PAIRS = [['getItem', 'setItem'], ['get', 'set'], ['read', 'write'], ['getValue', 'setValue']];
+  const PROBE_KEY = '__tj_probe__';
+  let impl = null; // { g, st, structured, unwrap }
+  const log = []; // human-readable trace, surfaced in the UI
+
+  const unwrapValue = v => {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      for (const k of ['value', 'data', 'result']) {
+        if (k in v) return v[k];
+      }
+    }
+    return v;
+  };
+
+  /* A write that throws has NOT necessarily failed — some host bridges
+     complete the write and then reject while parsing their own response.
+     So always read back before writing a shape off. */
+  async function tryRoundTrip(g, st, payload, matches) {
+    let wroteThrew = null;
+    try {
+      await host[st](PROBE_KEY, payload);
+    } catch (e) {
+      wroteThrew = e && e.message || String(e);
+    }
+    let back;
+    try {
+      back = unwrapValue(await host[g](PROBE_KEY));
+    } catch (e) {
+      log.push(g + '/' + st + ' [' + typeof payload + ']: write ' + (wroteThrew ? 'threw (' + wroteThrew + ')' : 'ok') + ', read threw (' + (e && e.message || e) + ')');
+      return false;
+    }
+    if (matches(back)) {
+      if (wroteThrew) log.push(g + '/' + st + ' [' + typeof payload + ']: write reported "' + wroteThrew + '" but the value read back correctly — treating as usable');
+      return true;
+    }
+    log.push(g + '/' + st + ' [' + typeof payload + ']: write ' + (wroteThrew ? 'threw (' + wroteThrew + ')' : 'ok') + ', read back ' + JSON.stringify(back));
+    return false;
+  }
+  async function probe() {
+    if (!host) {
+      log.push('window.storage is not present');
+      return;
+    }
+    log.push('window.storage members: ' + Object.keys(host).concat(Object.getPrototypeOf(host) && Object.getPrototypeOf(host) !== Object.prototype ? Object.getOwnPropertyNames(Object.getPrototypeOf(host)).filter(k => k !== 'constructor') : []).join(', '));
+    for (const [g, st] of PAIRS) {
+      if (typeof host[g] !== 'function' || typeof host[st] !== 'function') continue;
+
+      // A host that keeps structured values is preferable — no double encoding.
+      try {
+        if (await tryRoundTrip(g, st, {
+          __tj: 'ok'
+        }, b => b && b.__tj === 'ok')) {
+          impl = {
+            g,
+            st,
+            structured: true
+          };
+          log.push('using ' + g + '/' + st + ' with structured values');
+          return;
+        }
+      } catch (e) {
+        log.push(g + '/' + st + ' (object) threw: ' + (e && e.message));
+      }
+      try {
+        if (await tryRoundTrip(g, st, 'tj-ok', b => b === 'tj-ok')) {
+          impl = {
+            g,
+            st,
+            structured: false
+          };
+          log.push('using ' + g + '/' + st + ' with JSON strings');
+          return;
+        }
+      } catch (e) {
+        log.push(g + '/' + st + ' (string) threw: ' + (e && e.message));
+      }
+    }
+    log.push('no usable window.storage shape found');
+  }
+
+  /* Tier 2. When the host API is unusable — or absent because the file was
+     downloaded and opened directly — plain localStorage still persists. */
+  function probeLocalStorage() {
+    try {
+      const t = '__tj_ls_probe__';
+      window.localStorage.setItem(t, 'ok');
+      const ok = window.localStorage.getItem(t) === 'ok';
+      window.localStorage.removeItem(t);
+      if (ok) {
+        impl = {
+          local: true
+        };
+        log.push('falling back to window.localStorage — persistence is per-browser, not per-account');
+        return true;
+      }
+      log.push('localStorage did not round-trip');
+    } catch (e) {
+      log.push('localStorage unavailable: ' + (e && e.message || e));
+    }
+    return false;
+  }
+  const ready = probe().catch(e => {
+    log.push('probe failed: ' + (e && e.message || e));
+  }).then(() => {
+    if (!impl && !probeLocalStorage()) {
+      log.push('no persistent storage available — entries will not survive a reload');
+    }
+  });
+  return {
+    ready,
+    get diagnostics() {
+      return log.slice();
+    },
+    note(msg) {
+      log.push(msg);
+    },
+    get ephemeral() {
+      return !impl;
+    },
+    get mode() {
+      if (!impl) return 'in-memory only';
+      if (impl.local) return 'window.localStorage';
+      return 'window.storage.' + impl.g + '/' + impl.st + (impl.structured ? ' (structured)' : ' (string)');
+    },
+    async get(k, fallback) {
+      await ready;
+      if (!impl) return mem.has(k) ? mem.get(k) : fallback;
+      let raw;
+      try {
+        raw = impl.local ? window.localStorage.getItem(k) : unwrapValue(await host[impl.g](k));
+      } catch (e) {
+        /* Several hosts throw rather than return null for an unset key —
+           that is a miss, not a failure. */
+        return fallback;
+      }
+      if (raw === null || raw === undefined || raw === '') return fallback;
+      /* Parse strings in either mode: a structured host may still be holding
+         JSON written by an earlier build, or may serialise on its own. */
+      if (typeof raw === 'string') {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          return raw;
+        }
+      }
+      return raw;
+    },
+    async set(k, v) {
+      await ready;
+      if (!impl) {
+        mem.set(k, v);
+        return true;
+      }
+      try {
+        if (impl.local) window.localStorage.setItem(k, JSON.stringify(v));else await host[impl.st](k, impl.structured ? v : JSON.stringify(v));
+        return true;
+      } catch (e) {
+        log.push('write to "' + k + '" failed: ' + (e && e.message));
+        mem.set(k, v);
+        return false;
+      }
+    }
+  };
+})();
+
+/* =====================================================================
+   WALLET WATCH — what the wallets you follow are doing, market by market.
+   Reads public Polymarket data: a wallet's positions, and its trades.
+   Nothing here needs a key, because none of it is private.
+   ===================================================================== */
+const {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useRef
+} = React;
+const C = {
+  bg: '#FFFFFF',
+  card: '#FFFFFF',
+  cardAlt: '#F6F7F9',
+  border: '#E4E7EC',
+  blue: '#2E5CFF',
+  green: '#0B7A42',
+  red: '#C62828',
+  amber: '#9A6400',
+  orange: '#C2410C',
+  gray: '#9AA1AC',
+  ink: '#0B0D12',
+  ink2: '#3F4552',
+  ink3: '#6B7280'
+};
+const APP_VERSION = 'v18';
+const APP_BUILT = '2026-12-08';
+const MONO = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
+/* Green, red and orange already mean added, reduced and trimmed, so a wallet
+   never wears one — otherwise a colour would say two things at once. */
+const WCOLOURS = ['#4338CA', '#7C4DFF', '#0E7490', '#0891B2', '#6D28D9', '#BE185D', '#1D4ED8'];
+const MINE_COLOUR = '#334155';
+const K_WALLETS = 'ww_wallets';
+const K_BOOKS = 'ww_books';
+const K_EVENTS = 'ww_events';
+const K_WATCH = 'ww_watch';
+const K_PREFS = 'ww_prefs';
+const K_RELAY = 'ww_relay';
+const K_SYNCED = 'ww_synced';
+
+/* ------------------------------------------------------------- helpers */
+const num = (v, d = 0) => Number.isFinite(+v) ? +v : d;
+const money = v => {
+  const a = Math.abs(num(v));
+  if (a >= 1e6) return (v < 0 ? '-' : '') + '$' + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M';
+  if (a >= 1000) return (v < 0 ? '-' : '') + '$' + Math.round(a / 1000) + 'k';
+  if (a >= 1) return (v < 0 ? '-' : '') + '$' + Math.round(a);
+  return (v < 0 ? '-' : '') + '$' + a.toFixed(2);
+};
+const signed = (kind, v) => (kind === 'ADDED' || kind === 'NEW' ? '+' : '−') + money(v);
+const shortAddr = a => a && a.length > 12 ? a.slice(0, 6) + '…' + a.slice(-4) : a || '';
+const ago = (t, now) => {
+  const s = Math.max(0, (now || Date.now()) / 1000 - t),
+    h = s / 3600;
+  if (h < 1) return Math.max(1, Math.round(s / 60)) + 'm ago';
+  if (h < 36) return Math.round(h) + 'h ago';
+  return Math.round(h / 24) + 'd ago';
+};
+const WINDOWS = [{
+  h: 24,
+  l: '24h'
+}, {
+  h: 48,
+  l: '2d'
+}, {
+  h: 168,
+  l: '7d'
+}, {
+  h: 720,
+  l: '30d'
+}];
+
+/* A wallet has no picture on Polymarket, so it gets a mark of its own that is
+   the same every time: four squares drawn from the address. */
+/* Polymarket knows most of these wallets by name and face. Use that when it
+   exists and fall back to a mark generated from the address, so a wallet is
+   never just a row of hex. */
+function WalletMark({
+  w,
+  size = 26
+}) {
+  const [bad, setBad] = useState(false);
+  useEffect(() => {
+    setBad(false);
+  }, [w && w.avatar]);
+  if (w && w.avatar && !bad) {
+    return /*#__PURE__*/React.createElement("img", {
+      src: w.avatar,
+      alt: "",
+      width: size,
+      height: size,
+      onError: () => setBad(true),
+      style: {
+        width: size,
+        height: size,
+        borderRadius: 7,
+        flexShrink: 0,
+        objectFit: 'cover',
+        border: '1px solid ' + (w.colour || C.gray) + '55',
+        display: 'block'
+      }
+    });
+  }
+  return /*#__PURE__*/React.createElement(Identicon, {
+    addr: w && w.addr,
+    colour: w && w.colour,
+    size: size
+  });
+}
+function Identicon({
+  addr,
+  colour,
+  size = 26
+}) {
+  const cells = useMemo(() => {
+    const h = String(addr || '').toLowerCase().replace(/[^0-9a-f]/g, '');
+    const out = [];
+    for (let i = 0; i < 9; i++) out.push(parseInt(h.charAt(i + 2) || '0', 16) > 7);
+    return out;
+  }, [addr]);
+  const u = size / 3;
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: size,
+      height: size,
+      borderRadius: 7,
+      flexShrink: 0,
+      display: 'block',
+      background: (colour || C.gray) + '1A',
+      border: '1px solid ' + (colour || C.gray) + '33',
+      position: 'relative',
+      overflow: 'hidden'
+    }
+  }, cells.map((on, i) => on ? /*#__PURE__*/React.createElement("span", {
+    key: i,
+    style: {
+      position: 'absolute',
+      background: colour || C.gray,
+      left: i % 3 * u,
+      top: Math.floor(i / 3) * u,
+      width: u,
+      height: u,
+      opacity: 0.85
+    }
+  }) : null));
+}
+function MarketIcon({
+  src,
+  size = 26
+}) {
+  const [bad, setBad] = useState(false);
+  const box = {
+    width: size,
+    height: size,
+    borderRadius: 7,
+    flexShrink: 0,
+    objectFit: 'cover',
+    border: '1px solid ' + C.border,
+    background: C.cardAlt
+  };
+  if (!src || bad) return /*#__PURE__*/React.createElement("span", {
+    style: box
+  });
+  return /*#__PURE__*/React.createElement("img", {
+    src: src,
+    alt: "",
+    width: size,
+    height: size,
+    onError: () => setBad(true),
+    style: box
+  });
+}
+
+/* ------------------------------------------------------------- the API */
+/* Positions moved to v2 with everything else. Snake_case rows in a
+   {data, pagination} envelope, paged by cursor — sending offset is a 400.
+   status defaults to OPEN, which includes a settled winner you have not
+   redeemed yet, so a resolved market still shows up and can be flagged. */
+const POS_URL = (w, cursor) => 'https://data-api.polymarket.com/v2/positions?user=' + encodeURIComponent(w) + '&limit=' + pageSize() + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '');
+
+/* Back to the names this file speaks. Old spellings are kept as fallbacks so
+   a row from either generation of the API reads the same. */
+function normalizePosition(r) {
+  const pick = (...names) => {
+    for (const n of names) if (r[n] !== undefined && r[n] !== null) return r[n];
+    return undefined;
+  };
+  return {
+    conditionId: pick('condition_id', 'conditionId') || '',
+    asset: pick('token_id', 'asset') || '',
+    title: pick('title', 'market_title', 'question') || '',
+    slug: pick('slug', 'market_slug') || '',
+    eventSlug: pick('event_slug', 'eventSlug') || '',
+    icon: pick('icon', 'image', 'imageOptimized') || null,
+    outcome: pick('outcome') || '',
+    size: num(pick('current_size', 'size')),
+    curPrice: num(pick('current_price', 'curPrice')),
+    currentValue: num(pick('current_value', 'currentValue')),
+    avgPrice: num(pick('avg_price', 'avgPrice')),
+    endDate: pick('end_date', 'endDate') || null,
+    /* A row is finished if the API says so, by flag or by status. */
+    redeemable: !!pick('redeemable') || ['CLOSED', 'REDEEMABLE', 'REDEEMABLE_LOST'].indexOf(String(pick('status') || '').toUpperCase()) >= 0
+  };
+}
+
+/* Every open position, following the cursor to the end. The rows also carry
+   who the wallet belongs to, so the owner comes back with them. */
+async function fetchPositions(wallet) {
+  const out = [];
+  let owner = null;
+  let cursor = null;
+  for (let page = 0; page < 6; page++) {
+    const body = await getAny(POS_URL(wallet, cursor), 'positions' + (page ? ', page ' + (page + 1) : ''));
+    const peeled = unwrapBody(body, 0);
+    const rows = listIn(peeled);
+    if (!rows) {
+      const x = new Error('Polymarket sent no positions back (' + preview(peeled) + ')');
+      x.plain = true;
+      throw x;
+    }
+    rows.forEach(r => {
+      if (!r || typeof r !== 'object') return;
+      if (!owner) owner = ownerFrom(r);
+      out.push(normalizePosition(r));
+    });
+    cursor = peeled && peeled.pagination && peeled.pagination.next_cursor || null;
+    if (!cursor) break;
+  }
+  return {
+    pos: out,
+    owner
+  };
+}
+
+/* A row says who holds it. Pseudonyms are Polymarket's own invention for
+   wallets that never picked a name, and are still better than hex. */
+function ownerFrom(r) {
+  const name = String(r && (r.name || r.pseudonym) || '').trim();
+  const avatar = String(r && (r.profile_image || r.profileImage) || '').trim();
+  if (!name && !avatar) return null;
+  return {
+    name: name || '',
+    avatar: avatar || '',
+    verified: !!(r && r.verified)
+  };
+}
+/* Activity moved to v2 on 24 Oct 2026; the old path answers 410 Gone. v2
+   pages by cursor rather than offset, wraps the rows in {data, pagination}
+   and renames every field to snake_case. */
+const ACT_URL = (w, since, cursor) => 'https://data-api.polymarket.com/v2/activity?user=' + encodeURIComponent(w) + '&type=TRADE&limit=' + pageSize() + (since ? '&start=' + Math.floor(since) : '') + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '');
+
+/* Back to the names the rest of this file already speaks. */
+function normalizeTrade(r) {
+  return {
+    timestamp: r.timestamp,
+    conditionId: r.condition_id || r.conditionId || '',
+    type: r.type || '',
+    size: r.size,
+    price: r.price,
+    usdcSize: r.usdc_size != null ? r.usdc_size : r.usdcSize,
+    asset: r.token_id || r.asset || '',
+    side: r.side || '',
+    outcome: r.outcome || '',
+    title: r.title || '',
+    slug: r.slug || '',
+    eventSlug: r.event_slug || r.eventSlug || '',
+    icon: r.icon || r.image || null,
+    transactionHash: r.transaction_hash || r.transactionHash || '',
+    name: r.name || '',
+    pseudonym: r.pseudonym || '',
+    profile_image: r.profile_image || ''
+  };
+}
+const OFFLINE = typeof location !== 'undefined' && /^(file|blob):/.test(location.protocol);
+
+/* A failure here has three flavours and only one of them is your fault, so
+   the message has to say which: the browser never let the request out, the
+   request went out and came back refused, or it came back as something that
+   is not a list of positions. */
+function readError(err) {
+  const m = err && err.message || String(err || 'failed');
+  if (err && (err.name === 'TypeError' || /load failed|failed to fetch|networkerror/i.test(m))) {
+    return OFFLINE && !RELAY ? 'the page is open as a file, so the browser blocks Polymarket — open it from your web address instead' : RELAY ? 'your relay could not be reached (' + m + ') — check the address in Connection' : 'Polymarket does not answer browsers on other sites. Set up a relay once in Connection and this works for good.';
+  }
+  return m;
+}
+
+/* Polymarket's data API answers a browser only on their own site. From
+   anywhere else the browser refuses the reply before the page sees it, so a
+   relay has to stand in the middle: a web address of your own that fetches
+   the data server-side and hands it back with permission attached. */
+let RELAY = '';
+function setRelay(v) {
+  RELAY = String(v || '').trim();
+}
+
+/* A public relay is a shared service. Ask it for a dozen big pages back to
+   back and it starts refusing, and a refusal without permission headers
+   reaches the page as a bare network failure — the same shape as being
+   offline. So: space the calls out, retry a failure a couple of times, and
+   if a public relay keeps saying no, try the other public one. A relay you
+   set up yourself is never swapped out from under you. */
+const PUBLIC_RELAYS = ['https://api.allorigins.win/raw?url=', 'https://api.codetabs.com/v1/proxy?quest='];
+/* Talking straight to Polymarket there is no reason to hold back. Through
+   a shared relay there is every reason: smaller pages, and a gap between
+   calls so it does not start refusing. */
+const gap = () => RELAY ? 350 : 0;
+const pageSize = () => RELAY ? 200 : 500;
+const TRIES = 3;
+const TIMEOUT_MS = 22000; // a relay that hangs is a relay that has failed
+
+/* Set while a sync is running so the page can say what it is waiting on,
+   and cleared to call the whole thing off. */
+const Progress = {
+  say: null,
+  stopped: false
+};
+function tell(text) {
+  if (Progress.say) Progress.say(text);
+}
+function stopped() {
+  return Progress.stopped;
+}
+let lastCall = 0;
+async function pace() {
+  const wait = lastCall + gap() - Date.now();
+  if (wait > 0) await new Promise(r => setTimeout(r, wait));
+  lastCall = Date.now();
+}
+function relayChain() {
+  if (!RELAY) return [''];
+  const mine = PUBLIC_RELAYS.indexOf(RELAY) < 0;
+  if (mine) return [RELAY]; // your own relay, used and nothing else
+  return [RELAY].concat(PUBLIC_RELAYS.filter(r => r !== RELAY));
+}
+function through(relay, url) {
+  if (!relay) return url;
+  return relay.indexOf('{url}') >= 0 ? relay.replace('{url}', encodeURIComponent(url)) : relay + encodeURIComponent(url);
+}
+async function getAny(target, label) {
+  const chain = relayChain();
+  const what = label || 'Polymarket';
+  let last = null;
+  for (let c = 0; c < chain.length; c++) {
+    for (let attempt = 0; attempt < TRIES; attempt++) {
+      if (stopped()) {
+        const x = new Error('stopped');
+        x.stop = true;
+        throw x;
+      }
+      await pace();
+      tell(what + (attempt ? ' \u2014 try ' + (attempt + 1) + ' of ' + TRIES : '') + (c ? ' (backup relay)' : ''));
+      try {
+        return await once(through(chain[c], target));
+      } catch (e) {
+        last = e;
+        if (e && e.stop) throw e;
+        /* A clear answer from Polymarket is final; only a blocked, slow or
+           overloaded relay is worth trying again. */
+        if (e && e.fatal) throw e;
+        if (attempt < TRIES - 1) {
+          tell(what + ' \u2014 no answer, waiting to try again');
+          await new Promise(r => setTimeout(r, 700 * Math.pow(2, attempt)));
+        }
+      }
+    }
+  }
+  throw last || new Error('could not reach Polymarket');
+}
+
+/* One attempt, with a deadline. Without one a relay can simply never
+   answer, and the sync waits for it until the end of time. */
+async function once(url) {
+  const ac = typeof AbortController === 'function' ? new AbortController() : null;
+  let timer = null,
+    timedOut = false;
+  if (ac) timer = setTimeout(() => {
+    timedOut = true;
+    ac.abort();
+  }, TIMEOUT_MS);
+  let res;
+  try {
+    res = await fetch(url, ac ? {
+      signal: ac.signal
+    } : undefined);
+  } catch (e) {
+    if (timer) clearTimeout(timer);
+    const x = new Error(timedOut ? 'no answer in ' + Math.round(TIMEOUT_MS / 1000) + ' seconds' : readError(e));
+    x.plain = true;
+    throw x;
+  }
+  if (timer) clearTimeout(timer);
+  if (!res.ok) {
+    const x = new Error(res.status === 400 ? 'Polymarket says that address is not valid (400)' : res.status === 429 || res.status === 503 ? 'the relay is busy (' + res.status + ') — try again in a minute' : 'Polymarket returned ' + res.status + ' ' + (res.statusText || ''));
+    x.plain = true;
+    x.fatal = res.status === 400 || res.status === 403 || res.status === 404;
+    throw x;
+  }
+  let j;
+  try {
+    j = await res.json();
+  } catch (e) {
+    const x = new Error('Polymarket sent something that is not data');
+    x.plain = true;
+    throw x;
+  }
+  return j;
+}
+
+/* A relay may hand back the real answer inside an envelope of its own, and
+   sometimes as a string rather than parsed. Peel until there is data. */
+function unwrapBody(j, depth) {
+  if (typeof j === 'string') {
+    try {
+      return unwrapBody(JSON.parse(j), (depth || 0) + 1);
+    } catch (e) {
+      return j;
+    }
+  }
+  if (!j || typeof j !== 'object' || Array.isArray(j) || (depth || 0) > 3) return j;
+  for (const k of ['contents', 'body', 'response']) {
+    if (j[k] != null) return unwrapBody(j[k], (depth || 0) + 1);
+  }
+  return j;
+}
+function listIn(j) {
+  const b = unwrapBody(j, 0);
+  if (Array.isArray(b)) return b;
+  for (const k of ['data', 'positions', 'results', 'activity', 'items']) {
+    if (Array.isArray(b && b[k])) return b[k];
+  }
+  return null;
+}
+
+/* Enough of the reply to recognise it, never enough to fill the screen. */
+function preview(j) {
+  let t;
+  try {
+    t = typeof j === 'string' ? j : JSON.stringify(j);
+  } catch (e) {
+    t = String(j);
+  }
+  t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+  return t.length > 140 ? t.slice(0, 140) + '…' : t || 'empty';
+}
+
+/* Trades, newest first, as far back as the widest window anyone can pick. */
+async function fetchTrades(wallet, sinceSec) {
+  const out = [];
+  let cursor = null;
+  for (let page = 0; page < 10; page++) {
+    const body = await getAny(ACT_URL(wallet, sinceSec, cursor), 'trade history' + (page ? ', page ' + (page + 1) : ''));
+    const peeled = unwrapBody(body, 0);
+    const rows = listIn(peeled) || [];
+    rows.forEach(r => {
+      if (!r || typeof r !== 'object') return;
+      const t = normalizeTrade(r);
+      if (t.type && t.type !== 'TRADE') return;
+      out.push(t);
+    });
+    cursor = peeled && peeled.pagination && peeled.pagination.next_cursor || null;
+    if (!cursor || rows.length === 0) break;
+  }
+  out.sort((a, b) => num(b.timestamp) - num(a.timestamp));
+  return out;
+}
+
+/* ------------------------------------------------------- shaping it up */
+const mkey = r => String(r && (r.conditionId || r.asset) || '').toLowerCase();
+function bookFrom(raw) {
+  const pos = (raw || []).filter(p => num(p.currentValue) > 0.01 && !p.redeemable).map(p => ({
+    key: mkey(p),
+    asset: p.asset,
+    title: p.title || p.slug || 'Untitled market',
+    icon: p.icon || null,
+    slug: p.slug || '',
+    eventSlug: p.eventSlug || '',
+    outcome: String(p.outcome || '').toUpperCase(),
+    shares: num(p.size),
+    price: num(p.curPrice),
+    value: num(p.currentValue),
+    endDate: p.endDate || null,
+    avg: num(p.avgPrice)
+  }));
+  const tot = pos.reduce((a, p) => a + p.value, 0);
+  pos.forEach(p => {
+    p.pct = tot > 0 ? p.value / tot * 100 : 0;
+  });
+  pos.sort((a, b) => b.value - a.value);
+  /* Markets that have settled, kept apart: the watchlist wants to know. */
+  const done = (raw || []).filter(p => p.redeemable || num(p.curPrice, -1) >= 0 && (num(p.curPrice) <= 0.0005 || num(p.curPrice) >= 0.9995)).map(p => mkey(p));
+  return {
+    at: Date.now(),
+    tot,
+    pos,
+    resolved: done
+  };
+}
+
+/* Two runs of history, joined. The fresh copy wins where they overlap,
+   because it was read against today's holdings; anything older than the
+   window falls off the end. The same fill can arrive from either side, so
+   identity is the transaction plus what it did, not the object. */
+/* One fill's identity: the transaction plus what it did, so the same move
+   read twice is still one move. */
+function eventId(e) {
+  return [e.hash || '', e.asset || '', e.at, e.side, e.shares].join('|');
+}
+function mergeEvents(kept, fresh, floor) {
+  const idOf = eventId;
+  const seen = {};
+  const out = [];
+  (fresh || []).forEach(e => {
+    const k = idOf(e);
+    if (!seen[k]) {
+      seen[k] = 1;
+      out.push(e);
+    }
+  });
+  (kept || []).forEach(e => {
+    const k = idOf(e);
+    if (!seen[k] && e.at >= floor) {
+      seen[k] = 1;
+      out.push(e);
+    }
+  });
+  return out.sort((a, b) => b.at - a.at);
+}
+
+/* A trade only becomes Added, Reduced, New or Exited once you know what the
+   wallet held before it. Walk the trades back from today's holding and the
+   answer falls out; a buy onto nothing is a new position, a sell down to
+   nothing is an exit. */
+function classify(trades, heldByAsset) {
+  const byAsset = {};
+  (trades || []).forEach(t => {
+    const side = String(t.side || '').toUpperCase();
+    if (side !== 'BUY' && side !== 'SELL') return;
+    const a = t.asset || t.conditionId;
+    if (!a) return;
+    (byAsset[a] || (byAsset[a] = [])).push({
+      at: num(t.timestamp),
+      side,
+      shares: num(t.size),
+      price: num(t.price) > 1 ? num(t.price) / 100 : num(t.price),
+      title: t.title || t.slug || 'Untitled market',
+      icon: t.icon || null,
+      slug: t.slug || '',
+      eventSlug: t.eventSlug || '',
+      outcome: String(t.outcome || '').toUpperCase(),
+      key: mkey(t),
+      asset: a,
+      hash: t.transactionHash || null
+    });
+  });
+  const out = [];
+  Object.keys(byAsset).forEach(a => {
+    const list = byAsset[a].sort((x, y) => y.at - x.at);
+    /* The same fill can arrive twice across a page boundary. */
+    for (let i = list.length - 1; i > 0; i--) {
+      const p = list[i],
+        q = list[i - 1];
+      if (p.hash && p.hash === q.hash && p.side === q.side && Math.abs(p.shares - q.shares) < 1e-9) list.splice(i, 1);
+    }
+    let after = num(heldByAsset[a]); // shares held now
+    list.forEach(t => {
+      const before = after - (t.side === 'BUY' ? t.shares : -t.shares);
+      const kind = t.side === 'BUY' ? before <= 0.000001 ? 'NEW' : 'ADDED' : after <= 0.000001 ? 'EXITED' : 'REDUCED';
+      out.push(Object.assign({}, t, {
+        kind,
+        value: t.shares * t.price
+      }));
+      after = before;
+    });
+  });
+  return out.sort((a, b) => b.at - a.at);
+}
+
+/* Everything one wallet did to one market inside the window, said once. */
+function digest(events) {
+  if (!events || !events.length) return null;
+  const es = events.slice().sort((a, b) => a.at - b.at);
+  let inn = 0,
+    out = 0,
+    opened = false;
+  es.forEach(e => {
+    if (e.kind === 'ADDED' || e.kind === 'NEW') {
+      inn += e.value;
+      if (e.kind === 'NEW') opened = true;
+    } else out += e.value;
+  });
+  const exited = es[es.length - 1].kind === 'EXITED';
+  const net = inn - out;
+  let kind, text;
+  if (exited) {
+    kind = 'EXITED';
+    text = 'Exited — ' + money(out) + ' out';
+  } else if (out === 0) {
+    kind = opened ? 'NEW' : 'ADDED';
+    text = (opened ? 'Opened ' : 'Added ') + money(inn);
+  } else if (inn === 0) {
+    kind = 'REDUCED';
+    text = 'Reduced ' + money(out);
+  } else {
+    kind = net >= 0 ? 'ADDED' : 'REDUCED';
+    text = 'Net ' + (net >= 0 ? '+' : '−') + money(Math.abs(net)) + '  (' + money(inn) + ' in, ' + money(out) + ' out)';
+  }
+  return {
+    kind,
+    text,
+    n: es.length,
+    last: es[es.length - 1].at,
+    net,
+    inn,
+    out
+  };
+}
+
+/* ------------------------------------------------------------ width
+
+   A phone is not a narrow desktop. The tables here put a market's name in a
+   flexible column between fixed ones, and below roughly 760px that column
+   is squeezed to nothing — the one thing you actually need to read. So the
+   layouts have two shapes, and this is how a component knows which it is
+   in. Watching the viewport rather than guessing from the user agent, so
+   turning the phone sideways changes the answer. */
+function useNarrow(at) {
+  const limit = at || 760;
+  const get = () => typeof window === 'undefined' ? false : window.innerWidth < limit;
+  const [narrow, setNarrow] = useState(get);
+  useEffect(() => {
+    const on = () => setNarrow(get());
+    window.addEventListener('resize', on);
+    window.addEventListener('orientationchange', on);
+    return () => {
+      window.removeEventListener('resize', on);
+      window.removeEventListener('orientationchange', on);
+    };
+  }, [limit]);
+  return narrow;
+}
+
+/* -------------------------------------------------------- primitives */
+function Btn({
+  children,
+  onClick,
+  kind = 'default',
+  disabled,
+  style,
+  title,
+  ...rest
+}) {
+  const k = {
+    default: {
+      bg: C.card,
+      fg: C.ink2,
+      bd: C.border
+    },
+    primary: {
+      bg: C.blue,
+      fg: '#fff',
+      bd: C.blue
+    },
+    ghost: {
+      bg: 'transparent',
+      fg: C.ink3,
+      bd: 'transparent'
+    }
+  }[kind] || {
+    bg: C.card,
+    fg: C.ink2,
+    bd: C.border
+  };
+  return /*#__PURE__*/React.createElement("button", _extends({}, rest, {
+    type: "button",
+    onClick: onClick,
+    disabled: disabled,
+    title: title,
+    style: Object.assign({
+      background: k.bg,
+      color: k.fg,
+      border: '1px solid ' + k.bd,
+      borderRadius: 7,
+      padding: '7px 13px',
+      font: 'inherit',
+      fontSize: 12.5,
+      fontWeight: 600,
+      cursor: disabled ? 'not-allowed' : 'pointer',
+      opacity: disabled ? 0.45 : 1
+    }, style)
+  }), children);
+}
+function Chip({
+  on,
+  children,
+  onClick,
+  title,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("button", _extends({}, rest, {
+    type: "button",
+    onClick: onClick,
+    title: title,
+    style: {
+      border: '1px solid ' + (on ? '#C3CFFF' : C.border),
+      background: on ? '#EEF2FF' : C.card,
+      color: on ? C.blue : C.ink3,
+      fontWeight: on ? 700 : 500,
+      borderRadius: 999,
+      padding: '5px 12px',
+      font: 'inherit',
+      fontSize: 12.5,
+      cursor: 'pointer'
+    }
+  }), children);
+}
+function IconBtn({
+  children,
+  onClick,
+  title,
+  tone
+}) {
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onClick,
+    title: title,
+    style: {
+      border: '1px solid transparent',
+      background: 'none',
+      borderRadius: 7,
+      width: 26,
+      height: 26,
+      cursor: 'pointer',
+      color: tone || C.ink3,
+      display: 'grid',
+      placeItems: 'center',
+      padding: 0,
+      fontSize: 15,
+      lineHeight: 1,
+      flexShrink: 0
+    },
+    onMouseEnter: e => {
+      e.currentTarget.style.borderColor = C.border;
+      e.currentTarget.style.background = C.cardAlt;
+    },
+    onMouseLeave: e => {
+      e.currentTarget.style.borderColor = 'transparent';
+      e.currentTarget.style.background = 'none';
+    }
+  }, children);
+}
+const BDG = {
+  ADDED: {
+    c: C.green
+  },
+  NEW: {
+    c: C.blue
+  },
+  REDUCED: {
+    c: C.orange
+  },
+  EXITED: {
+    c: C.ink3
+  },
+  YES: {
+    c: C.green
+  },
+  NO: {
+    c: C.red
+  }
+};
+function Badge({
+  kind,
+  width
+}) {
+  const t = BDG[kind] || BDG.EXITED;
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'inline-block',
+      width: width || '100%',
+      textAlign: 'center',
+      fontSize: 11.5,
+      fontWeight: 700,
+      letterSpacing: 0.4,
+      borderRadius: 4,
+      padding: '4px 0',
+      lineHeight: 1.3,
+      color: t.c,
+      background: t.c + '14',
+      border: '1px solid ' + t.c + '30'
+    }
+  }, kind);
+}
+function Dot({
+  colour,
+  size = 10
+}) {
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: size,
+      height: size,
+      borderRadius: 3,
+      background: colour,
+      flexShrink: 0,
+      display: 'inline-block'
+    }
+  });
+}
+function Card({
+  children,
+  style,
+  ...rest
+}) {
+  return /*#__PURE__*/React.createElement("div", _extends({}, rest, {
+    style: Object.assign({
+      background: C.card,
+      border: '1px solid ' + C.border,
+      borderRadius: 12,
+      overflow: 'hidden',
+      marginBottom: 14
+    }, style)
+  }), children);
+}
+function CardHead({
+  children
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      padding: '12px 15px',
+      borderBottom: '1px solid ' + C.border,
+      background: C.cardAlt,
+      flexWrap: 'wrap'
+    }
+  }, children);
+}
+const Tiny = ({
+  children,
+  style
+}) => /*#__PURE__*/React.createElement("span", {
+  style: Object.assign({
+    fontSize: 12,
+    color: C.ink3
+  }, style)
+}, children);
+
+/* share of that wallet's own book, read the same way everywhere */
+function BookShare({
+  pct,
+  colour,
+  biggest
+}) {
+  if (pct === null || pct === undefined) return /*#__PURE__*/React.createElement("span", null);
+  return /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 6,
+      justifyContent: 'flex-end'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 28,
+      height: 4,
+      borderRadius: 2,
+      background: C.cardAlt,
+      position: 'relative',
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      bottom: 0,
+      borderRadius: 2,
+      width: Math.max(6, Math.min(100, pct / Math.max(biggest || 1, 1) * 100)) + '%',
+      background: colour
+    }
+  })), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      minWidth: 36,
+      textAlign: 'right'
+    }
+  }, pct.toFixed(1), "%"));
+}
+function Modal({
+  title,
+  children,
+  onClose,
+  width = 460
+}) {
+  useEffect(() => {
+    const h = e => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [onClose]);
+  return /*#__PURE__*/React.createElement("div", {
+    onClick: e => {
+      if (e.target === e.currentTarget) onClose();
+    },
+    style: {
+      position: 'fixed',
+      inset: 0,
+      background: 'rgba(11,13,18,0.32)',
+      zIndex: 100,
+      display: 'flex',
+      alignItems: 'flex-start',
+      justifyContent: 'center',
+      padding: '8vh 16px 40px',
+      overflowY: 'auto'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: C.card,
+      border: '1px solid ' + C.border,
+      borderRadius: 12,
+      width: '100%',
+      maxWidth: width,
+      boxShadow: '0 18px 50px rgba(11,13,18,0.18)'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '16px 18px 13px',
+      borderBottom: '1px solid ' + C.border,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 14.5,
+      fontWeight: 700,
+      flex: 1
+    }
+  }, title), /*#__PURE__*/React.createElement(IconBtn, {
+    onClick: onClose,
+    title: "Close"
+  }, "\xD7")), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: 18
+    }
+  }, children)));
+}
+
+/* ----------------------------------------------------- the wallet strip */
+const EYE = /*#__PURE__*/React.createElement("svg", {
+  viewBox: "0 0 24 24",
+  width: "15",
+  height: "15",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "1.9"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"
+}), /*#__PURE__*/React.createElement("circle", {
+  cx: "12",
+  cy: "12",
+  r: "3"
+}));
+const EYE_OFF = /*#__PURE__*/React.createElement("svg", {
+  viewBox: "0 0 24 24",
+  width: "15",
+  height: "15",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "1.9"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M17.9 17.9A10.1 10.1 0 0 1 12 20C5 20 1 12 1 12a18 18 0 0 1 5.1-5.9m3.6-1.8A10.1 10.1 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M9.9 9.9a3 3 0 0 0 4.2 4.2"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "m1 1 22 22"
+}));
+const PLUS = /*#__PURE__*/React.createElement("svg", {
+  viewBox: "0 0 24 24",
+  width: "14",
+  height: "14",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2.4",
+  strokeLinecap: "round"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M12 5v14M5 12h14"
+}));
+const REDO = /*#__PURE__*/React.createElement("svg", {
+  viewBox: "0 0 24 24",
+  width: "14",
+  height: "14",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2.2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M3 12a9 9 0 1 0 2.6-6.4"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M3 4v5h5"
+}));
+function WalletStrip({
+  wallets,
+  sel,
+  hidden,
+  onPick,
+  onHide,
+  onRemove,
+  onAdd
+}) {
+  /* A button, not a dashboard. The numbers live in the Wallets tab, which
+     is where you go when you want them. */
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 9,
+      flexWrap: 'wrap',
+      marginBottom: 16
+    }
+  }, wallets.map(w => {
+    const isSel = sel === w.id,
+      isHid = !!hidden[w.id];
+    return /*#__PURE__*/React.createElement("div", {
+      key: w.id,
+      "data-wallet": w.id,
+      onClick: e => {
+        if (e.target.closest('[data-stop]')) return;
+        onPick(w.id);
+      },
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        background: C.card,
+        borderRadius: 999,
+        border: '1px solid ' + (isSel ? C.blue : C.border),
+        boxShadow: isSel ? '0 0 0 2px ' + C.blue + '22' : 'none',
+        opacity: isHid ? 0.45 : 1,
+        padding: '5px 7px 5px 6px',
+        cursor: 'pointer'
+      }
+    }, /*#__PURE__*/React.createElement(WalletMark, {
+      w: w,
+      size: 26
+    }), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 13,
+        fontWeight: 650,
+        maxWidth: 150,
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap'
+      }
+    }, w.label), w.mine && /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 9.5,
+        letterSpacing: 0.5,
+        textTransform: 'uppercase',
+        fontWeight: 700,
+        color: C.ink2,
+        background: C.cardAlt,
+        border: '1px solid ' + C.border,
+        borderRadius: 4,
+        padding: '0 5px',
+        lineHeight: '15px',
+        flexShrink: 0
+      }
+    }, "you"), /*#__PURE__*/React.createElement("span", {
+      "data-stop": true,
+      style: {
+        display: 'flex',
+        gap: 1
+      }
+    }, /*#__PURE__*/React.createElement(IconBtn, {
+      title: isHid ? 'Show this wallet' : 'Hide this wallet',
+      onClick: () => onHide(w.id)
+    }, isHid ? EYE_OFF : EYE), /*#__PURE__*/React.createElement(IconBtn, {
+      title: "Remove this wallet",
+      onClick: () => onRemove(w)
+    }, "\xD7")));
+  }), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onAdd,
+    style: {
+      display: 'flex',
+      gap: 7,
+      alignItems: 'center',
+      justifyContent: 'center',
+      border: '1px dashed ' + C.border,
+      borderRadius: 999,
+      color: C.ink3,
+      font: 'inherit',
+      fontSize: 12.5,
+      cursor: 'pointer',
+      background: C.card,
+      padding: '6px 14px'
+    }
+  }, PLUS, " Add wallet"));
+}
+
+/* --------------------------------------------------------- the feed */
+/* Which way a move pushed that wallet's bet on YES. Buying YES and selling
+   NO are the same gesture — both lean towards YES — and the colour should
+   say so, rather than saying "money went out". So: leaning YES is green,
+   leaning NO is red, whichever side of the book it happened on. */
+function driftOf(kind, outcome) {
+  if (!kind) return null;
+  const bought = kind === 'ADDED' || kind === 'NEW';
+  const yes = String(outcome || '').toUpperCase() === 'YES';
+  return bought === yes ? 'yes' : 'no';
+}
+const driftColour = d => d === 'yes' ? C.green : d === 'no' ? C.red : C.ink3;
+
+/* What the row amounts to, in a few words. The one worth reading is the
+   last: your own money sitting in something the others are walking out of. */
+function verdictOf(cells) {
+  const held = cells.filter(c => c.held);
+  const mine = cells.filter(c => c.w.mine)[0];
+  const others = cells.filter(c => !c.w.mine);
+  const othersHeld = others.filter(c => c.held);
+  if (!held.length) return {
+    text: 'nobody holds this',
+    tone: C.ink3
+  };
+  const sides = {};
+  held.forEach(c => {
+    sides[c.outcome] = 1;
+  });
+  const split = Object.keys(sides).length > 1;
+  const leaving = othersHeld.length > 0 && othersHeld.every(c => c.drift === null || c.outOfIt);
+  if (mine && mine.held && othersHeld.length && othersHeld.every(c => c.outOfIt)) {
+    return {
+      text: 'they are leaving, you are not',
+      tone: C.red
+    };
+  }
+  const piling = others.filter(c => c.drift && !c.outOfIt);
+  if (!split && piling.length >= 2 && piling.every(c => c.drift === piling[0].drift) && (!mine || !mine.held)) {
+    return {
+      text: 'crowd forming, you are out',
+      tone: C.blue
+    };
+  }
+  if (split) return {
+    text: 'split',
+    tone: C.orange
+  };
+  if (leaving) return {
+    text: 'quiet',
+    tone: C.ink3
+  };
+  /* "all 1 agree" is not a sentence. One holder is a fact about who. */
+  if (held.length === 1) return {
+    text: 'only ' + held[0].w.label,
+    tone: C.ink2
+  };
+  return {
+    text: 'all ' + held.length + ' agree',
+    tone: C.green
+  };
+}
+
+/* Cents, the way the rest of the app writes them. Under a cent still has to
+   be distinguishable from nothing, so it keeps a decimal. */
+function cents(v) {
+  const c = num(v) * 100;
+  if (!(c > 0)) return null;
+  return (c < 1 ? c.toFixed(1) : Math.round(c)) + '\u00a2';
+}
+
+/* What a run of fills cost on average: weighted by size, not a mean of
+   prices, or one big fill would count the same as one tiny one. */
+function avgFill(events) {
+  let sh = 0,
+    paid = 0;
+  (events || []).forEach(e => {
+    sh += num(e.shares);
+    paid += num(e.shares) * num(e.price);
+  });
+  return sh > 0 ? paid / sh : 0;
+}
+
+/* The badge next to this already says what happened, so this is only the
+   size of it — the full sentence stays on hover. */
+function amountOf(d) {
+  if (d.kind === 'EXITED') return money(d.out) + ' out';
+  if (d.out === 0) return money(d.inn);
+  if (d.inn === 0) return money(d.out);
+  return (d.net >= 0 ? '+' : '\u2212') + money(Math.abs(d.net));
+}
+
+/* The feed answers "what just happened". This answers "what has each of
+   them been doing", which a list of individual fills does not: a run of adds
+   becomes one number, reduce-then-exit becomes an exit, and a wallet that
+   bought and sold the same market shows its net. */
+/* Polymarket's own page for a market. The event slug is the permanent
+   address; the market slug picks the leg inside a multi-outcome event. */
+function marketUrl(e) {
+  const ev = e && e.eventSlug || '';
+  const mk = e && e.slug || '';
+  if (!ev && !mk) return null;
+  return 'https://polymarket.com/event/' + (ev || mk) + (ev && mk && ev !== mk ? '/' + mk : '');
+}
+const OUTLINK = /*#__PURE__*/React.createElement("svg", {
+  viewBox: "0 0 24 24",
+  width: "13",
+  height: "13",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: "2.2",
+  strokeLinecap: "round",
+  strokeLinejoin: "round"
+}, /*#__PURE__*/React.createElement("path", {
+  d: "M14 4h6v6"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M20 4 11 13"
+}), /*#__PURE__*/React.createElement("path", {
+  d: "M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+}));
+function GoToMarket({
+  e
+}) {
+  const href = marketUrl(e);
+  if (!href) return /*#__PURE__*/React.createElement("span", null);
+  return /*#__PURE__*/React.createElement("a", {
+    href: href,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "data-stop": true,
+    title: "Open this market on Polymarket",
+    onClick: ev => ev.stopPropagation(),
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 24,
+      height: 24,
+      borderRadius: 6,
+      color: C.ink3,
+      textDecoration: 'none'
+    },
+    onMouseEnter: ev => {
+      ev.currentTarget.style.color = C.blue;
+      ev.currentTarget.style.background = C.blue + '12';
+    },
+    onMouseLeave: ev => {
+      ev.currentTarget.style.color = C.ink3;
+      ev.currentTarget.style.background = 'transparent';
+    }
+  }, OUTLINK);
+}
+
+/* A market you are in yourself, marked on someone else's move. */
+function MineDot({
+  on
+}) {
+  if (!on) return /*#__PURE__*/React.createElement("span", null);
+  return /*#__PURE__*/React.createElement("span", {
+    title: "You hold this market too",
+    style: {
+      width: 8,
+      height: 8,
+      background: C.blue,
+      display: 'block',
+      transform: 'rotate(45deg)',
+      borderRadius: 1.5
+    }
+  });
+}
+const SUM_SORTS = [['size', 'Cash in'], ['recent', 'Recent'], ['added', 'Added'], ['reduced', 'Reduced']];
+function ActivitySummary({
+  events,
+  wallets,
+  byId,
+  onOpenMarket,
+  now,
+  sort,
+  mineKeys
+}) {
+  const narrow = useNarrow();
+  const blocks = useMemo(() => {
+    const perWallet = {};
+    events.forEach(e => {
+      const w = perWallet[e.w] || (perWallet[e.w] = {});
+      (w[e.key] || (w[e.key] = [])).push(e);
+    });
+    return wallets.map(w => {
+      const markets = perWallet[w.id];
+      if (!markets) return null;
+      const rows = Object.keys(markets).map(k => {
+        const es = markets[k];
+        const d = digest(es);
+        return d && {
+          key: k,
+          title: es[0].title,
+          icon: es[0].icon,
+          outcome: es[0].outcome,
+          fresh: es.some(e => e.fresh),
+          slug: es[0].slug,
+          eventSlug: es[0].eventSlug,
+          avg: avgFill(es),
+          d
+        };
+      }).filter(Boolean);
+      /* Four questions, four orders: how much went in, what happened last,
+         what they bought into, what they backed out of. */
+      const bought = r => r.d.kind === 'ADDED' || r.d.kind === 'NEW';
+      if (sort === 'size') rows.sort((a, b) => b.d.inn - a.d.inn);else if (sort === 'added') {
+        rows.sort((a, b) => bought(b) - bought(a) || b.d.inn - a.d.inn);
+      } else if (sort === 'reduced') {
+        rows.sort((a, b) => bought(a) - bought(b) || b.d.out - a.d.out);
+      } else rows.sort((a, b) => b.d.last - a.d.last);
+      if (!rows.length) return null;
+      const inn = rows.reduce((a, r) => a + r.d.inn, 0);
+      const out = rows.reduce((a, r) => a + r.d.out, 0);
+      const moves = rows.reduce((a, r) => a + r.d.n, 0);
+      return {
+        w,
+        rows,
+        inn,
+        out,
+        moves
+      };
+    }).filter(Boolean).sort((a, b) => sort === 'size' || sort === 'added' ? b.inn - a.inn : sort === 'reduced' ? b.out - a.out : b.rows[0].d.last - a.rows[0].d.last);
+  }, [events, wallets, sort]);
+  if (!blocks.length) {
+    return /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: 26,
+        textAlign: 'center',
+        color: C.ink3,
+        fontSize: 13
+      }
+    }, "Nothing in this window.");
+  }
+  const ROW = narrow ? {
+    display: 'block',
+    padding: '11px 14px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5,
+    lineHeight: 1.45,
+    borderLeft: '3px solid transparent'
+  } : {
+    display: 'grid',
+    gridTemplateColumns: '12px 32px 50px minmax(0,1fr) 108px 86px 58px 64px 26px',
+    gap: 10,
+    alignItems: 'center',
+    padding: '11px 16px 11px 18px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5,
+    lineHeight: 1.45,
+    borderLeft: '3px solid transparent'
+  };
+  const NEW_ROW = Object.assign({}, ROW, {
+    borderLeft: '3px solid ' + C.blue
+  });
+  return /*#__PURE__*/React.createElement("div", null, blocks.map(b => /*#__PURE__*/React.createElement("div", {
+    key: b.w.id,
+    "data-summary-wallet": b.w.id
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      padding: '13px 16px 9px',
+      borderTop: '1px solid ' + C.border
+    }
+  }, /*#__PURE__*/React.createElement(WalletMark, {
+    w: b.w,
+    size: 26
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 14,
+      fontWeight: 700
+    }
+  }, b.w.label), /*#__PURE__*/React.createElement(Tiny, null, b.rows.length, " market", b.rows.length === 1 ? '' : 's', " \xB7", ' ', b.moves, " move", b.moves === 1 ? '' : 's'), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontSize: 12.5
+    }
+  }, b.inn > 0 && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.green
+    }
+  }, "+", money(b.inn)), " in"), b.inn > 0 && b.out > 0 && ' · ', b.out > 0 && /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.orange
+    }
+  }, "\u2212", money(b.out)), " out"))), b.rows.map(r => narrow ? /*#__PURE__*/React.createElement("div", {
+    key: r.key,
+    "data-fresh": r.fresh ? '1' : undefined,
+    style: r.fresh ? NEW_ROW : ROW
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement(MineDot, {
+    on: mineKeys && mineKeys[r.key]
+  }), /*#__PURE__*/React.createElement(MarketIcon, {
+    src: r.icon,
+    size: 24
+  }), /*#__PURE__*/React.createElement("span", {
+    "data-summary-market": r.key,
+    onClick: () => onOpenMarket(r.key),
+    style: {
+      flex: 1,
+      minWidth: 0,
+      color: C.ink,
+      cursor: 'pointer',
+      fontWeight: 600,
+      lineHeight: 1.35
+    }
+  }, r.title), /*#__PURE__*/React.createElement(GoToMarket, {
+    e: r
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      marginTop: 7,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(Badge, {
+    kind: r.outcome === 'YES' ? 'YES' : 'NO',
+    width: 44
+  }), /*#__PURE__*/React.createElement(Badge, {
+    kind: r.d.kind,
+    width: 78
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.ink2,
+      fontWeight: 600
+    },
+    title: r.d.text
+  }, amountOf(r.d)), /*#__PURE__*/React.createElement(Tiny, null, cents(r.avg) ? '@ ' + cents(r.avg) : '—'), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      marginLeft: 'auto'
+    }
+  }, ago(r.d.last, now)))) : /*#__PURE__*/React.createElement("div", {
+    key: r.key,
+    "data-fresh": r.fresh ? '1' : undefined,
+    style: r.fresh ? NEW_ROW : ROW
+  }, /*#__PURE__*/React.createElement(MineDot, {
+    on: mineKeys && mineKeys[r.key]
+  }), /*#__PURE__*/React.createElement(MarketIcon, {
+    src: r.icon,
+    size: 30
+  }), /*#__PURE__*/React.createElement(Badge, {
+    kind: r.outcome === 'YES' ? 'YES' : 'NO',
+    width: 50
+  }), /*#__PURE__*/React.createElement("span", {
+    "data-summary-market": r.key,
+    onClick: () => onOpenMarket(r.key),
+    title: r.title,
+    style: {
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      color: C.ink2,
+      cursor: 'pointer'
+    }
+  }, r.title), /*#__PURE__*/React.createElement(Badge, {
+    kind: r.d.kind
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      textAlign: 'right',
+      color: C.ink2,
+      fontWeight: 600
+    },
+    title: r.d.text
+  }, amountOf(r.d)), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      textAlign: 'right'
+    },
+    title: "Average price across these moves"
+  }, cents(r.avg) ? '@ ' + cents(r.avg) : '—'), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      textAlign: 'right'
+    }
+  }, ago(r.d.last, now)), /*#__PURE__*/React.createElement(GoToMarket, {
+    e: r
+  }))))));
+}
+function ActivityView({
+  events,
+  wallets,
+  books,
+  sel,
+  onClearSel,
+  onOpenMarket,
+  now
+}) {
+  const narrow = useNarrow();
+  const [sub, setSub] = useState('summary');
+  const [sumSort, setSumSort] = useState('size');
+  /* Everything your own wallets hold, so someone else's move in one of them
+     can be flagged. */
+  const mineKeys = useMemo(() => {
+    const m = {};
+    wallets.filter(w => w.mine).forEach(w => {
+      const b = books[w.id];
+      if (b) b.pos.forEach(p => {
+        m[p.key] = 1;
+      });
+    });
+    return m;
+  }, [wallets, books]);
+  const byId = useMemo(() => {
+    const m = {};
+    wallets.forEach(w => {
+      m[w.id] = w;
+    });
+    return m;
+  }, [wallets]);
+  if (!events.length) {
+    return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 13,
+        fontWeight: 700
+      }
+    }, "Activity")), /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: 26,
+        textAlign: 'center',
+        color: C.ink3,
+        fontSize: 13
+      }
+    }, "Nothing in this window."));
+  }
+  let inn = 0,
+    out = 0,
+    news = 0,
+    arrived = 0;
+  events.forEach(e => {
+    if (e.kind === 'ADDED' || e.kind === 'NEW') {
+      inn += e.value;
+      if (e.kind === 'NEW') news++;
+    } else out += e.value;
+    if (e.fresh) arrived++;
+  });
+  const days = [];
+  events.forEach(e => {
+    const d = new Date(e.at * 1000).toDateString();
+    if (!days.length || days[days.length - 1].d !== d) days.push({
+      d,
+      at: e.at,
+      rows: []
+    });
+    days[days.length - 1].rows.push(e);
+  });
+  /* who did it, then what it was done to: the wallet's own mark sits beside
+     the market's picture so a row never has to be read to be placed. */
+  /* A bar down the left edge of everything the last sync brought in. It is
+     a border rather than a shade so a run of new moves reads as one block,
+     and the padding gives the width back so nothing shifts. */
+  /* Wide: one line, every figure in its own column. Narrow: the market's
+     name gets a line of its own and the figures sit under it, because a
+     name squeezed into a 40px column is worse than no name at all. */
+  const ROW = narrow ? {
+    display: 'block',
+    padding: '11px 14px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5,
+    lineHeight: 1.45,
+    borderLeft: '3px solid transparent'
+  } : {
+    display: 'grid',
+    gridTemplateColumns: '12px 56px 24px 32px 84px 48px minmax(0,1fr) 108px 74px 82px 88px 26px',
+    gap: 9,
+    alignItems: 'center',
+    padding: '11px 16px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5,
+    lineHeight: 1.45,
+    borderLeft: '3px solid transparent'
+  };
+  const NEW_ROW = Object.assign({}, ROW, {
+    borderLeft: '3px solid ' + C.blue
+  });
+  return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontWeight: 700
+    }
+  }, "Activity"), sel && byId[sel] ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 7,
+      fontSize: 12.5,
+      fontWeight: 600,
+      background: C.card,
+      border: '1px solid ' + C.border,
+      borderRadius: 999,
+      padding: '3px 6px 3px 10px'
+    }
+  }, /*#__PURE__*/React.createElement(Dot, {
+    colour: byId[sel].colour
+  }), byId[sel].label, /*#__PURE__*/React.createElement(IconBtn, {
+    onClick: onClearSel,
+    title: "Show every wallet"
+  }, "\xD7")), /*#__PURE__*/React.createElement(Chip, {
+    onClick: onClearSel
+  }, "Show all")) : /*#__PURE__*/React.createElement(Tiny, null, "everyone you follow \xB7 tap a card to see just one"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      gap: 6,
+      marginLeft: 10
+    }
+  }, /*#__PURE__*/React.createElement(Chip, {
+    on: sub === 'summary',
+    onClick: () => setSub('summary')
+  }, "Summary"), /*#__PURE__*/React.createElement(Chip, {
+    on: sub === 'every',
+    onClick: () => setSub('every')
+  }, "Every move")), sub === 'summary' && /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      gap: 6
+    }
+  }, SUM_SORTS.map(o => /*#__PURE__*/React.createElement(Chip, {
+    key: o[0],
+    on: sumSort === o[0],
+    onClick: () => setSumSort(o[0])
+  }, o[1]))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontSize: 12,
+      color: C.ink3
+    }
+  }, events.length, " move", events.length === 1 ? '' : 's', " \xB7", ' ', arrived > 0 && /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.blue,
+      fontWeight: 600
+    },
+    title: "Brought in by the last sync"
+  }, arrived, " since last sync \xB7 "), news, " new", inn > 0 && /*#__PURE__*/React.createElement("span", null, " \xB7 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.green
+    }
+  }, "+", money(inn)), " in"), out > 0 && /*#__PURE__*/React.createElement("span", null, " \xB7 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.orange
+    }
+  }, "\u2212", money(out)), " out"))), sub === 'summary' ? /*#__PURE__*/React.createElement(ActivitySummary, {
+    events: events,
+    byId: byId,
+    now: now,
+    sort: sumSort,
+    mineKeys: mineKeys,
+    wallets: sel ? wallets.filter(w => w.id === sel) : wallets,
+    onOpenMarket: onOpenMarket
+  }) : days.map(day => /*#__PURE__*/React.createElement("div", {
+    key: day.d
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 11,
+      letterSpacing: 0.6,
+      textTransform: 'uppercase',
+      color: C.ink3,
+      fontWeight: 700,
+      padding: '13px 15px 6px'
+    }
+  }, new Date(day.at * 1000).toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short'
+  })), day.rows.map((e, i) => {
+    const w = byId[e.w] || {};
+    const b = books[e.w];
+    const held = b && b.pos.filter(p => p.key === e.key)[0];
+    const big = b && b.pos.length ? b.pos[0].pct : 1;
+    const up = e.kind === 'ADDED' || e.kind === 'NEW';
+    if (narrow) {
+      return /*#__PURE__*/React.createElement("div", {
+        key: e.at + '-' + e.asset + '-' + i,
+        "data-fresh": e.fresh ? '1' : undefined,
+        style: e.fresh ? NEW_ROW : ROW
+      }, /*#__PURE__*/React.createElement("div", {
+        style: {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8
+        }
+      }, /*#__PURE__*/React.createElement(MineDot, {
+        on: mineKeys[e.key]
+      }), /*#__PURE__*/React.createElement(WalletMark, {
+        w: w,
+        size: 20
+      }), /*#__PURE__*/React.createElement(MarketIcon, {
+        src: e.icon,
+        size: 24
+      }), /*#__PURE__*/React.createElement("span", {
+        "data-market": e.key,
+        onClick: () => onOpenMarket(e.key),
+        style: {
+          flex: 1,
+          minWidth: 0,
+          color: C.ink,
+          cursor: 'pointer',
+          fontWeight: 600,
+          lineHeight: 1.35
+        }
+      }, e.title), /*#__PURE__*/React.createElement(GoToMarket, {
+        e: e
+      })), /*#__PURE__*/React.createElement("div", {
+        style: {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          marginTop: 7,
+          flexWrap: 'wrap'
+        }
+      }, /*#__PURE__*/React.createElement(Badge, {
+        kind: e.kind,
+        width: 78
+      }), /*#__PURE__*/React.createElement(Badge, {
+        kind: e.outcome === 'YES' ? 'YES' : 'NO',
+        width: 44
+      }), /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontWeight: 600,
+          whiteSpace: 'nowrap',
+          color: up ? C.green : C.orange
+        }
+      }, signed(e.kind, e.value)), /*#__PURE__*/React.createElement(Tiny, {
+        style: {
+          whiteSpace: 'nowrap'
+        }
+      }, Math.round(e.shares).toLocaleString(), " sh @ ", cents(e.price) || '—'), /*#__PURE__*/React.createElement("span", {
+        style: {
+          marginLeft: 'auto',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          whiteSpace: 'nowrap'
+        }
+      }, /*#__PURE__*/React.createElement(Tiny, null, ago(e.at, now)), /*#__PURE__*/React.createElement("span", {
+        style: {
+          color: C.ink2,
+          fontWeight: 600
+        },
+        title: held ? 'Holds ' + Math.round(held.shares).toLocaleString() + ' shares' : 'Holds nothing here now'
+      }, held ? money(held.value) : /*#__PURE__*/React.createElement(Tiny, null, "out")))));
+    }
+    return /*#__PURE__*/React.createElement("div", {
+      key: e.at + '-' + e.asset + '-' + i,
+      "data-fresh": e.fresh ? '1' : undefined,
+      style: e.fresh ? NEW_ROW : ROW
+    }, /*#__PURE__*/React.createElement(MineDot, {
+      on: mineKeys[e.key]
+    }), /*#__PURE__*/React.createElement(Tiny, null, ago(e.at, now)), /*#__PURE__*/React.createElement(WalletMark, {
+      w: w,
+      size: 24
+    }), /*#__PURE__*/React.createElement(MarketIcon, {
+      src: e.icon,
+      size: 32
+    }), /*#__PURE__*/React.createElement(Badge, {
+      kind: e.kind
+    }), /*#__PURE__*/React.createElement(Badge, {
+      kind: e.outcome === 'YES' ? 'YES' : 'NO',
+      width: 46
+    }), /*#__PURE__*/React.createElement("span", {
+      "data-market": e.key,
+      onClick: () => onOpenMarket(e.key),
+      title: e.title,
+      style: {
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        color: C.ink2,
+        cursor: 'pointer'
+      },
+      onMouseEnter: ev => {
+        ev.currentTarget.style.color = C.blue;
+        ev.currentTarget.style.textDecoration = 'underline';
+      },
+      onMouseLeave: ev => {
+        ev.currentTarget.style.color = C.ink2;
+        ev.currentTarget.style.textDecoration = 'none';
+      }
+    }, e.title), /*#__PURE__*/React.createElement(Tiny, {
+      style: {
+        textAlign: 'right'
+      }
+    }, Math.round(e.shares).toLocaleString(), " sh @ ", Math.round(e.price * 100), "\xA2"), /*#__PURE__*/React.createElement("span", {
+      style: {
+        textAlign: 'right',
+        fontWeight: 600,
+        whiteSpace: 'nowrap',
+        color: up ? C.green : C.orange
+      }
+    }, signed(e.kind, e.value)), /*#__PURE__*/React.createElement("span", {
+      style: {
+        textAlign: 'right',
+        whiteSpace: 'nowrap',
+        color: C.ink2
+      },
+      title: held ? 'Holds ' + Math.round(held.shares).toLocaleString() + ' shares, in at ' + (cents(held.avg) || '—') : 'Holds nothing here now'
+    }, held ? money(held.value) : /*#__PURE__*/React.createElement(Tiny, null, "out")), /*#__PURE__*/React.createElement(BookShare, {
+      pct: held ? held.pct : null,
+      colour: w.colour,
+      biggest: big
+    }), /*#__PURE__*/React.createElement(GoToMarket, {
+      e: e
+    }));
+  }))));
+}
+
+/* ------------------------------------------------- the comparison */
+
+/* One market, every wallet side by side. The bar stands up for YES and
+   hangs down for NO, so agreement is a row of bars pointing the same way
+   and a disagreement is visible without reading a word. Height is share of
+   that wallet's own book, scaled against the biggest holder here, so a
+   $300k wallet and a $900 one can be compared at all. */
+function cellsFor(m, wallets, books, events, cutoff) {
+  return wallets.map(w => {
+    const bk = books[w.id];
+    const pos = bk ? bk.pos.filter(p => p.key === m.key)[0] : null;
+    const es = (events || []).filter(e => e.w === w.id && e.key === m.key && e.at >= cutoff);
+    const d = es.length ? digest(es) : null;
+    const outcome = pos ? pos.outcome : es.length ? es[0].outcome : '';
+    return {
+      w,
+      held: pos || null,
+      outcome,
+      pct: pos ? pos.pct : 0,
+      value: pos ? pos.value : 0,
+      avg: pos ? pos.avg : es.length ? avgFill(es) : 0,
+      moves: es.length,
+      d,
+      moved: d ? d.kind === 'EXITED' ? -d.out : d.net : 0,
+      movedAvg: es.length ? avgFill(es) : 0,
+      outOfIt: !!d && (d.kind === 'EXITED' || d.kind === 'REDUCED'),
+      drift: d ? driftOf(d.kind, outcome) : null,
+      fresh: es.some(e => e.fresh)
+    };
+  });
+}
+
+/* Every wallet's figure for one market, laid out as rows rather than as
+   columns of differing height — a column that happened to have fewer lines
+   used to float, and the centre lines stopped agreeing with each other. */
+function MarketCompare({
+  m,
+  wallets,
+  books,
+  events,
+  cutoff,
+  cols,
+  names
+}) {
+  const narrow = useNarrow();
+  const cells = useMemo(() => cellsFor(m, wallets, books, events, cutoff), [m, wallets, books, events, cutoff]);
+  const H = 84,
+    half = H / 2;
+  const top = Math.max.apply(null, cells.map(c => c.pct).concat([0.0001]));
+
+  /* On a phone the columns become rows: one line per wallet, with the bar
+     laid on its side so up/down still reads as yes/no. */
+  if (narrow) {
+    return /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: '10px 14px 14px',
+        background: '#FCFCFD'
+      }
+    }, cells.map(c => {
+      const yes = String(c.outcome).toUpperCase() === 'YES';
+      const h = c.held ? Math.max(6, Math.sqrt(c.pct / top) * 20) : 0;
+      return /*#__PURE__*/React.createElement("div", {
+        key: c.w.id,
+        "data-cell": c.w.id,
+        style: {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 9,
+          padding: '8px 0',
+          borderTop: '1px solid #F2F4F7'
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          position: 'relative',
+          width: 14,
+          height: 46,
+          flexShrink: 0
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: 23,
+          height: 1,
+          background: C.border
+        }
+      }), c.held && /*#__PURE__*/React.createElement("span", {
+        style: {
+          position: 'absolute',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 10,
+          borderRadius: 2,
+          background: c.w.colour,
+          height: h,
+          top: yes ? 23 - h : 23
+        }
+      })), /*#__PURE__*/React.createElement(WalletMark, {
+        w: c.w,
+        size: 22
+      }), /*#__PURE__*/React.createElement("span", {
+        style: {
+          minWidth: 0,
+          flex: 1
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 13,
+          fontWeight: 650,
+          display: 'block',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis'
+        }
+      }, c.w.label), /*#__PURE__*/React.createElement(Tiny, null, c.held ? c.outcome + ' · in at ' + (cents(c.avg) || '—') : 'out')), /*#__PURE__*/React.createElement("span", {
+        style: {
+          textAlign: 'right',
+          whiteSpace: 'nowrap'
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 13.5,
+          fontWeight: 700,
+          display: 'block',
+          color: c.held ? C.ink : C.ink3
+        }
+      }, c.held ? money(c.value) : 'out'), c.d ? /*#__PURE__*/React.createElement("span", {
+        style: {
+          fontSize: 12,
+          fontWeight: 700,
+          color: driftColour(c.drift)
+        }
+      }, (c.drift === 'yes' ? '▲ ' : '▼ ') + money(Math.abs(c.moved)) + (cents(c.movedAvg) ? ' @ ' + cents(c.movedAvg) : '')) : /*#__PURE__*/React.createElement(Tiny, null, "no moves")));
+    }));
+  }
+  const row = (label, render, key) => /*#__PURE__*/React.createElement("div", {
+    key: key,
+    style: {
+      display: 'grid',
+      gridTemplateColumns: cols,
+      gap: 10,
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      textAlign: 'right',
+      paddingRight: 4
+    }
+  }, label), cells.map(c => /*#__PURE__*/React.createElement("div", {
+    key: c.w.id,
+    style: {
+      textAlign: 'center',
+      minWidth: 0
+    }
+  }, render(c))), /*#__PURE__*/React.createElement("span", null));
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '14px 16px 16px',
+      background: '#FCFCFD',
+      display: 'grid',
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gridTemplateColumns: cols,
+      gap: 10,
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      textAlign: 'right',
+      paddingRight: 4
+    }
+  }, "up = yes \xB7 down = no"), cells.map(c => {
+    const yes = String(c.outcome).toUpperCase() === 'YES';
+    /* Square root, not straight proportion: side by side, 86% of one
+       book and 2% of another are both worth seeing, and a linear
+       scale turns the second into a smudge. */
+    const h = c.held ? Math.max(7, Math.sqrt(c.pct / top) * (half - 6)) : 0;
+    return /*#__PURE__*/React.createElement("div", {
+      key: c.w.id,
+      "data-cell": c.w.id,
+      style: {
+        position: 'relative',
+        height: H
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        top: half,
+        height: 1,
+        background: C.border
+      }
+    }), c.held ? /*#__PURE__*/React.createElement("div", {
+      title: c.w.label + ' — ' + c.outcome + ' · ' + money(c.value) + ' · ' + c.pct.toFixed(1) + '% of their book',
+      style: {
+        position: 'absolute',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: 16,
+        borderRadius: 3,
+        background: c.w.colour,
+        height: h,
+        top: yes ? half - h : half
+      }
+    }) : /*#__PURE__*/React.createElement("span", {
+      style: {
+        position: 'absolute',
+        left: '50%',
+        top: half - 9,
+        transform: 'translateX(-50%)',
+        fontSize: 11,
+        color: C.ink3
+      }
+    }, "\u2014"));
+  }), /*#__PURE__*/React.createElement("span", null)), row('holds', c => /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontWeight: 700,
+      color: c.held ? C.ink : C.ink3
+    },
+    title: c.held ? Math.round(c.held.shares).toLocaleString() + ' shares' : ''
+  }, c.held ? money(c.value) : 'out'), 'holds'), row('in at', c => /*#__PURE__*/React.createElement(Tiny, null, c.held && cents(c.avg) ? cents(c.avg) : ' '), 'entry'), row('moved', c => c.d ? /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12.5,
+      fontWeight: 700,
+      color: driftColour(c.drift)
+    },
+    title: c.d.text + ' · ' + c.moves + ' move' + (c.moves === 1 ? '' : 's')
+  }, (c.drift === 'yes' ? '▲ ' : '▼ ') + money(Math.abs(c.moved))) : /*#__PURE__*/React.createElement(Tiny, null, "no moves"), 'moved'), row('at', c => /*#__PURE__*/React.createElement(Tiny, null, c.d && cents(c.movedAvg) ? cents(c.movedAvg) : ' '), 'movedat'), names !== false && row('', c => /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement(WalletMark, {
+    w: c.w,
+    size: 18
+  }), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    }
+  }, c.w.label)), 'names'));
+}
+
+/* ------------------------------------------------------ one market */
+function MarketRow({
+  m,
+  wallets,
+  books,
+  events,
+  watched,
+  onToggleWatch,
+  onOpen,
+  open,
+  now,
+  sub,
+  onSub,
+  pinned
+}) {
+  const narrow = useNarrow();
+  const byId = {};
+  wallets.forEach(w => {
+    byId[w.id] = w;
+  });
+  const holders = m.holders;
+  const tot = holders.reduce((a, h) => a + h.value, 0);
+  const outs = {};
+  holders.forEach(h => {
+    outs[h.outcome] = 1;
+  });
+  const mine = events.filter(e => e.key === m.key);
+  const biggest = Math.max.apply(null, holders.map(h => h.pct).concat([0.0001]));
+  const ROW = narrow ? {
+    display: 'block',
+    padding: '12px 14px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5,
+    lineHeight: 1.45
+  } : {
+    display: 'grid',
+    gridTemplateColumns: '34px minmax(0,1fr) 54px 190px 92px 74px 26px',
+    gap: 12,
+    alignItems: 'center',
+    padding: '13px 16px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5,
+    lineHeight: 1.45
+  };
+  const bars = holders.map(h => {
+    const w = byId[h.w] || {};
+    const yes = h.outcome === 'YES';
+    const len = Math.max(4, h.pct / biggest * 48);
+    return /*#__PURE__*/React.createElement("div", {
+      key: h.w,
+      title: (w.label || '') + ' — ' + h.outcome + ', ' + h.pct.toFixed(1) + '% of their book',
+      style: {
+        position: 'relative',
+        height: 8,
+        background: C.cardAlt,
+        borderRadius: 2
+      }
+    }, /*#__PURE__*/React.createElement("span", {
+      style: Object.assign({
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        borderRadius: 2,
+        width: len + '%',
+        background: w.colour
+      }, yes ? {
+        left: '50%'
+      } : {
+        right: '50%'
+      })
+    }));
+  });
+  const head = narrow ? /*#__PURE__*/React.createElement("div", {
+    style: Object.assign({}, ROW, {
+      cursor: pinned ? 'default' : 'pointer',
+      background: pinned ? '#FCFCFD' : undefined
+    }),
+    "data-mrow": m.key,
+    onClick: e => {
+      if (e.target.closest('[data-stop]') || pinned) return;
+      onOpen(m.key);
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 9
+    }
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: m.icon,
+    size: 26
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      fontSize: 13.5,
+      fontWeight: 600,
+      lineHeight: 1.35
+    }
+  }, m.title), /*#__PURE__*/React.createElement("span", {
+    "data-stop": true
+  }, /*#__PURE__*/React.createElement(IconBtn, {
+    title: watched ? 'Remove from watchlist' : 'Add to watchlist',
+    tone: watched ? C.ink3 : C.blue,
+    onClick: () => onToggleWatch(m.key)
+  }, watched ? '×' : PLUS))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12,
+      marginTop: 9
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'relative',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 3,
+      flex: 1,
+      minWidth: 0
+    }
+  }, bars, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: '50%',
+      top: -2,
+      bottom: -2,
+      width: 1,
+      background: '#B9BFC9'
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontWeight: 600,
+      whiteSpace: 'nowrap'
+    }
+  }, money(tot)), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      whiteSpace: 'nowrap'
+    }
+  }, mine.length ? mine.length + ' move' + (mine.length === 1 ? '' : 's') : '—'))) : /*#__PURE__*/React.createElement("div", {
+    style: Object.assign({}, ROW, {
+      cursor: pinned ? 'default' : 'pointer',
+      background: pinned ? '#FCFCFD' : undefined
+    }),
+    "data-mrow": m.key,
+    onClick: e => {
+      if (e.target.closest('[data-stop]') || pinned) return;
+      onOpen(m.key);
+    }
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: m.icon,
+    size: 34
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    },
+    title: m.title
+  }, m.title), /*#__PURE__*/React.createElement("span", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'relative',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 3
+    }
+  }, bars, /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      left: '50%',
+      top: -2,
+      bottom: -2,
+      width: 1,
+      background: '#B9BFC9'
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    style: {
+      textAlign: 'right',
+      fontWeight: 600
+    }
+  }, money(tot)), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      textAlign: 'right'
+    }
+  }, mine.length ? mine.length + ' move' + (mine.length === 1 ? '' : 's') : '—'), /*#__PURE__*/React.createElement("span", {
+    "data-stop": true
+  }, /*#__PURE__*/React.createElement(IconBtn, {
+    title: watched ? 'Remove from watchlist' : 'Add to watchlist',
+    tone: watched ? C.ink3 : C.blue,
+    onClick: () => onToggleWatch(m.key)
+  }, watched ? '×' : PLUS)));
+  if (!open) return /*#__PURE__*/React.createElement("div", null, head);
+  const DROW = {
+    display: 'grid',
+    gridTemplateColumns: '132px 46px 78px 58px 92px minmax(0,1fr)',
+    gap: 12,
+    alignItems: 'center',
+    padding: '5px 0',
+    fontSize: 12.5
+  };
+  const tab = sub || 'summary';
+  /* Summary is now the side-by-side comparison, using the same column
+     widths as the Compare tab so the two read identically. */
+  const cols = 'minmax(0,1fr) repeat(' + Math.max(1, wallets.length) + ', 96px) 186px';
+  const body = tab === 'summary' ? /*#__PURE__*/React.createElement(MarketCompare, {
+    m: m,
+    wallets: wallets,
+    books: books,
+    events: events,
+    cutoff: 0,
+    cols: cols
+  }) : mine.length ? mine.map((e, i) => {
+    const w = byId[e.w] || {};
+    const d = driftOf(e.kind, e.outcome);
+    return /*#__PURE__*/React.createElement("div", {
+      key: i,
+      style: DROW
+    }, /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 7,
+        fontWeight: 600
+      }
+    }, /*#__PURE__*/React.createElement(Dot, {
+      colour: w.colour
+    }), w.label), /*#__PURE__*/React.createElement("span", {
+      style: {
+        width: 84
+      }
+    }, /*#__PURE__*/React.createElement(Badge, {
+      kind: e.kind
+    })), /*#__PURE__*/React.createElement("span", {
+      style: {
+        textAlign: 'right',
+        fontWeight: 600,
+        color: driftColour(d)
+      }
+    }, signed(e.kind, e.value)), /*#__PURE__*/React.createElement(Tiny, {
+      style: {
+        textAlign: 'right'
+      }
+    }, "@ ", cents(e.price) || '—'), /*#__PURE__*/React.createElement(Tiny, {
+      style: {
+        textAlign: 'right'
+      }
+    }, Math.round(e.shares).toLocaleString(), " sh"), /*#__PURE__*/React.createElement(Tiny, null, ago(e.at, now)));
+  }) : /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      display: 'block',
+      padding: '6px 0'
+    }
+  }, "No moves in this window.");
+  return /*#__PURE__*/React.createElement("div", null, head, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: '#FCFCFD',
+      borderTop: '1px solid ' + C.border,
+      padding: '11px 15px 13px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 6,
+      marginBottom: 9
+    }
+  }, /*#__PURE__*/React.createElement(Chip, {
+    on: tab === 'summary',
+    onClick: () => onSub(m.key, 'summary')
+  }, "Summary"), /*#__PURE__*/React.createElement(Chip, {
+    on: tab === 'moves',
+    onClick: () => onSub(m.key, 'moves')
+  }, "Every move")), body));
+}
+
+/* ------------------------------------------------- markets / watchlist */
+
+/* --------------------------------------------------- the compare tab */
+function CompareView({
+  markets,
+  wallets,
+  books,
+  events,
+  cutoff,
+  now,
+  onOpenMarket
+}) {
+  const narrow = useNarrow();
+  const [open, setOpen] = useState(null);
+  /* Which wallets this comparison is between. Empty means all of them, so
+     the table is useful before you have chosen anything. */
+  const [picked, setPicked] = useState({});
+  const chosen = wallets.filter(w => picked[w.id]);
+  const cmp = chosen.length ? chosen : wallets;
+  const cols = 'minmax(0,1fr) repeat(' + Math.max(1, cmp.length) + ', 96px) 186px';
+  const rows = useMemo(() => markets.map(m => {
+    const cells = cellsFor(m, cmp, books, events, cutoff);
+    return {
+      m,
+      cells,
+      verdict: verdictOf(cells),
+      total: cells.reduce((a, c) => a + c.value, 0),
+      moves: cells.reduce((a, c) => a + c.moves, 0),
+      fresh: cells.some(c => c.fresh)
+    };
+  }).sort((a, b) => b.total - a.total), [markets, cmp, books, events, cutoff]);
+  if (!wallets.length) {
+    return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: 26,
+        textAlign: 'center',
+        color: C.ink3,
+        fontSize: 13
+      }
+    }, "Follow some wallets first."));
+  }
+  if (!rows.length) {
+    return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: 26,
+        textAlign: 'center',
+        color: C.ink3,
+        fontSize: 13
+      }
+    }, "Nothing on the watchlist yet. Add markets on the Markets tab."));
+  }
+  const HEAD = {
+    display: 'grid',
+    gridTemplateColumns: cols,
+    gap: 10,
+    alignItems: 'center',
+    padding: '10px 16px',
+    borderBottom: '1px solid ' + C.border,
+    fontSize: 11,
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
+    color: C.ink3,
+    fontWeight: 700
+  };
+  const ROW = {
+    display: 'grid',
+    gridTemplateColumns: cols,
+    gap: 10,
+    alignItems: 'center',
+    padding: '11px 16px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5,
+    cursor: 'pointer',
+    borderLeft: '3px solid transparent'
+  };
+  return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontWeight: 700
+    }
+  }, "Compare"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      gap: 6,
+      flexWrap: 'wrap'
+    }
+  }, wallets.map(w => /*#__PURE__*/React.createElement(Chip, {
+    key: w.id,
+    on: !!picked[w.id],
+    "data-pick": w.id,
+    onClick: () => setPicked(Object.assign({}, picked, {
+      [w.id]: !picked[w.id]
+    }))
+  }, w.label)), chosen.length > 0 && /*#__PURE__*/React.createElement(Chip, {
+    onClick: () => setPicked({})
+  }, "All")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontSize: 12,
+      color: C.ink3
+    }
+  }, rows.length, " market", rows.length === 1 ? '' : 's')), /*#__PURE__*/React.createElement("div", {
+    style: {
+      overflowX: 'auto'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: narrow ? null : {
+      minWidth: 300 + cmp.length * 106 + 186
+    }
+  }, !narrow && /*#__PURE__*/React.createElement("div", {
+    style: HEAD
+  }, /*#__PURE__*/React.createElement("span", null, "Market"), cmp.map(w => /*#__PURE__*/React.createElement("span", {
+    key: w.id,
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 6,
+      justifyContent: 'center',
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement(WalletMark, {
+    w: w,
+    size: 18
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    }
+  }, w.label))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      textAlign: 'right'
+    }
+  }, "Verdict")), rows.map(r => narrow ?
+  /*#__PURE__*/
+  /* A phone gets a card per market: the name, the verdict, and the
+     wallets underneath when you open it. A column per wallet does
+     not fit and never will. */
+  React.createElement("div", {
+    key: r.m.key,
+    "data-compare": r.m.key,
+    style: {
+      borderTop: '1px solid #F2F4F7',
+      borderLeft: '3px solid ' + (r.fresh ? C.blue : 'transparent')
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    onClick: () => setOpen(open === r.m.key ? null : r.m.key),
+    style: {
+      padding: '12px 14px',
+      cursor: 'pointer'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 9
+    }
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: r.m.icon,
+    size: 26
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      fontSize: 13.5,
+      fontWeight: 600,
+      lineHeight: 1.35
+    }
+  }, r.m.title)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      marginTop: 8,
+      flexWrap: 'wrap'
+    }
+  }, r.cells.filter(c => c.held).map(c => /*#__PURE__*/React.createElement("span", {
+    key: c.w.id,
+    "data-stance": c.w.id,
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 5
+    }
+  }, /*#__PURE__*/React.createElement(WalletMark, {
+    w: c.w,
+    size: 16
+  }), /*#__PURE__*/React.createElement(Badge, {
+    kind: c.outcome === 'YES' ? 'YES' : 'NO',
+    width: 40
+  }), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      color: driftColour(c.drift)
+    }
+  }, c.pct.toFixed(1), "%", c.drift ? c.drift === 'yes' ? ' \u25B2' : ' \u25BC' : ''))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontWeight: 700,
+      fontSize: 12.5,
+      color: r.verdict.tone,
+      whiteSpace: 'nowrap'
+    }
+  }, r.verdict.text))), open === r.m.key && /*#__PURE__*/React.createElement(MarketCompare, {
+    m: r.m,
+    wallets: cmp,
+    books: books,
+    events: events,
+    cutoff: cutoff,
+    cols: cols,
+    names: false
+  })) : /*#__PURE__*/React.createElement("div", {
+    key: r.m.key,
+    "data-compare": r.m.key
+  }, /*#__PURE__*/React.createElement("div", {
+    style: Object.assign({}, ROW, r.fresh ? {
+      borderLeft: '3px solid ' + C.blue
+    } : null),
+    onClick: () => setOpen(open === r.m.key ? null : r.m.key)
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: r.m.icon,
+    size: 28
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      fontWeight: 600
+    },
+    title: r.m.title
+  }, r.m.title)), r.cells.map(c => /*#__PURE__*/React.createElement("span", {
+    key: c.w.id,
+    "data-stance": c.w.id,
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      gap: 2
+    }
+  }, c.held ? /*#__PURE__*/React.createElement(Badge, {
+    kind: c.outcome === 'YES' ? 'YES' : 'NO',
+    width: 54
+  }) : /*#__PURE__*/React.createElement(Tiny, null, "\u2014"), c.held && /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      color: driftColour(c.drift)
+    }
+  }, c.pct.toFixed(1), "%", c.drift ? c.drift === 'yes' ? ' ▲' : ' ▼' : ''))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      textAlign: 'right',
+      fontWeight: 700,
+      fontSize: 12.5,
+      color: r.verdict.tone
+    }
+  }, r.verdict.text)), open === r.m.key && /*#__PURE__*/React.createElement(MarketCompare, {
+    m: r.m,
+    wallets: cmp,
+    books: books,
+    events: events,
+    cutoff: cutoff,
+    cols: cols,
+    names: false
+  }))))));
+}
+function MarketsView({
+  markets,
+  index,
+  wallets,
+  books,
+  events,
+  watch,
+  focus,
+  onToggleWatch,
+  onUnfocus,
+  sorts,
+  now
+}) {
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState({});
+  const [sub, setSub] = useState({});
+  const [msort, setMsort] = useState('value');
+  const setS = (k, v) => setSub(Object.assign({}, sub, {
+    [k]: v
+  }));
+  const common = {
+    wallets,
+    books,
+    events,
+    now,
+    onToggleWatch,
+    onOpen: k => setOpen(Object.assign({}, open, {
+      [k]: !open[k]
+    })),
+    onSub: setS
+  };
+  const hits = q.trim().length > 1 ? markets.filter(m => m.title.toLowerCase().indexOf(q.toLowerCase().trim()) >= 0 && watch.indexOf(m.key) < 0).slice(0, 8) : [];
+  const rows = watch.map(k => index[k]).filter(Boolean).map(m => {
+    const outs = {};
+    m.holders.forEach(h => {
+      outs[h.outcome] = 1;
+    });
+    return {
+      m,
+      tot: m.holders.reduce((a, h) => a + h.value, 0),
+      nw: m.holders.length,
+      acts: events.filter(e => e.key === m.key).length,
+      dis: Object.keys(outs).length > 1
+    };
+  });
+  const cmp = {
+    value: (a, b) => b.tot - a.tot,
+    wallets: (a, b) => b.nw - a.nw || b.tot - a.tot,
+    active: (a, b) => b.acts - a.acts || b.tot - a.tot,
+    dis: (a, b) => (b.dis ? 1 : 0) - (a.dis ? 1 : 0) || b.tot - a.tot
+  }[msort];
+  rows.sort(cmp);
+  const fm = focus ? index[focus] : null;
+  return /*#__PURE__*/React.createElement("div", null, fm && /*#__PURE__*/React.createElement(Card, {
+    style: {
+      borderColor: '#C3CFFF',
+      boxShadow: '0 0 0 2px ' + C.blue + '14'
+    }
+  }, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontWeight: 700
+    }
+  }, "Market"), /*#__PURE__*/React.createElement(Tiny, null, "opened from the activity feed"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      display: 'flex',
+      gap: 7
+    }
+  }, watch.indexOf(fm.key) < 0 ? /*#__PURE__*/React.createElement(Btn, {
+    kind: "primary",
+    onClick: () => onToggleWatch(fm.key)
+  }, "+ Add to watchlist") : /*#__PURE__*/React.createElement(Btn, {
+    onClick: () => onToggleWatch(fm.key)
+  }, "In watchlist \u2014 remove"), /*#__PURE__*/React.createElement(Btn, {
+    onClick: onUnfocus
+  }, "Close"))), /*#__PURE__*/React.createElement(MarketRow, _extends({}, common, {
+    m: fm,
+    watched: watch.indexOf(fm.key) >= 0,
+    pinned: true,
+    open: true,
+    sub: sub[fm.key]
+  }))), /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontWeight: 700
+    }
+  }, "Watchlist"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      gap: 6,
+      marginLeft: 8,
+      flexWrap: 'wrap'
+    }
+  }, [['value', 'Exposure'], ['wallets', 'Most wallets'], ['active', 'Most active'], ['dis', 'Disagreement']].map(s => /*#__PURE__*/React.createElement(Chip, {
+    key: s[0],
+    on: msort === s[0],
+    onClick: () => setMsort(s[0])
+  }, s[1]))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontSize: 12,
+      color: C.ink3
+    }
+  }, watch.length, " market", watch.length === 1 ? '' : 's')), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '11px 15px'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    value: q,
+    onChange: e => setQ(e.target.value),
+    placeholder: "Search any market these wallets are in, then add it\u2026",
+    style: {
+      width: '100%',
+      border: '1px solid ' + C.border,
+      borderRadius: 8,
+      padding: '10px 13px',
+      font: 'inherit',
+      fontSize: 13.5,
+      outline: 'none'
+    }
+  })), hits.map(m => /*#__PURE__*/React.createElement("div", {
+    key: m.key,
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      padding: '10px 16px',
+      borderTop: '1px solid #F2F4F7'
+    }
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: m.icon,
+    size: 28
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      fontSize: 13.5,
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    }
+  }, m.title), /*#__PURE__*/React.createElement(Tiny, null, m.holders.length, " wallet", m.holders.length === 1 ? '' : 's'), /*#__PURE__*/React.createElement(IconBtn, {
+    title: "Add to watchlist",
+    tone: C.blue,
+    onClick: () => {
+      onToggleWatch(m.key);
+      setQ('');
+    }
+  }, PLUS))), q.trim().length > 1 && !hits.length && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: '8px 15px',
+      borderTop: '1px solid #F2F4F7'
+    }
+  }, /*#__PURE__*/React.createElement(Tiny, null, "Nothing matches, or it is already on the list.")), rows.length === 0 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: 24,
+      textAlign: 'center',
+      color: C.ink3,
+      fontSize: 13
+    }
+  }, "Your own markets are added here on their own. Search above to follow others."), rows.map(r => /*#__PURE__*/React.createElement("div", {
+    key: r.m.key
+  }, /*#__PURE__*/React.createElement(MarketRow, _extends({}, common, {
+    m: r.m,
+    watched: true,
+    open: !!open[r.m.key],
+    sub: sub[r.m.key]
+  })), r.m.gone && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      padding: '8px 15px 10px',
+      background: '#FFF8E6',
+      borderTop: '1px solid #F0DFB0',
+      fontSize: 12.5,
+      color: '#6B5420'
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1
+    }
+  }, r.m.resolved ? 'This market has resolved.' : 'Nobody you follow holds this any more.'), /*#__PURE__*/React.createElement(Btn, {
+    onClick: () => onToggleWatch(r.m.key)
+  }, "Remove from watchlist"))))));
+}
+
+/* ----------------------------------------------------------- wallets */
+function WalletsView({
+  wallets,
+  books,
+  events,
+  now
+}) {
+  const narrow = useNarrow();
+  const [sort, setSort] = useState('size');
+  return /*#__PURE__*/React.createElement("div", null, wallets.map(w => {
+    const b = books[w.id];
+    if (!b) return null;
+    const touched = {};
+    events.filter(e => e.w === w.id).forEach(e => {
+      if (!touched[e.key] || e.at > touched[e.key].at) touched[e.key] = e;
+    });
+    const ps = b.pos.slice().sort(sort === 'size' ? (x, y) => y.value - x.value : (x, y) => (touched[y.key] ? touched[y.key].at : 0) - (touched[x.key] ? touched[x.key].at : 0) || y.value - x.value);
+    const big = b.pos.length ? b.pos[0].pct : 1;
+    const ROW = narrow ? {
+      display: 'grid',
+      gridTemplateColumns: '26px 40px minmax(0,1fr) auto',
+      gap: 9,
+      alignItems: 'center',
+      padding: '10px 14px',
+      borderTop: '1px solid #F2F4F7',
+      fontSize: 13,
+      lineHeight: 1.35
+    } : {
+      display: 'grid',
+      gridTemplateColumns: '32px 50px minmax(0,1fr) 84px 96px 92px',
+      gap: 12,
+      alignItems: 'center',
+      padding: '11px 16px',
+      borderTop: '1px solid #F2F4F7',
+      fontSize: 13.5,
+      lineHeight: 1.45
+    };
+    return /*#__PURE__*/React.createElement(Card, {
+      key: w.id,
+      "data-wallet-book": w.id
+    }, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement(WalletMark, {
+      w: w,
+      size: 26
+    }), /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 13,
+        fontWeight: 700
+      }
+    }, w.label), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'flex',
+        gap: 6,
+        marginLeft: 8
+      }
+    }, [['size', 'Size'], ['recent', 'Recently moved']].map(s => /*#__PURE__*/React.createElement(Chip, {
+      key: s[0],
+      on: sort === s[0],
+      onClick: () => setSort(s[0])
+    }, s[1]))), /*#__PURE__*/React.createElement("span", {
+      style: {
+        marginLeft: 'auto',
+        fontSize: 12,
+        color: C.ink3
+      }
+    }, money(b.tot), " \xB7 ", b.pos.length, " markets")), ps.slice(0, 14).map(p => {
+      const t = touched[p.key];
+      if (narrow) {
+        return /*#__PURE__*/React.createElement("div", {
+          key: p.key + p.asset,
+          style: ROW
+        }, /*#__PURE__*/React.createElement(MarketIcon, {
+          src: p.icon,
+          size: 26
+        }), /*#__PURE__*/React.createElement(Badge, {
+          kind: p.outcome === 'YES' ? 'YES' : 'NO',
+          width: 40
+        }), /*#__PURE__*/React.createElement("span", {
+          style: {
+            minWidth: 0,
+            color: C.ink2,
+            lineHeight: 1.35
+          }
+        }, p.title), /*#__PURE__*/React.createElement("span", {
+          style: {
+            textAlign: 'right',
+            whiteSpace: 'nowrap'
+          }
+        }, /*#__PURE__*/React.createElement("span", {
+          style: {
+            fontWeight: 700,
+            display: 'block'
+          }
+        }, money(p.value)), /*#__PURE__*/React.createElement(Tiny, null, p.pct.toFixed(1), "%", t ? ' · ' + t.kind.toLowerCase() : '')));
+      }
+      return /*#__PURE__*/React.createElement("div", {
+        key: p.key + p.asset,
+        style: ROW
+      }, /*#__PURE__*/React.createElement(MarketIcon, {
+        src: p.icon,
+        size: 30
+      }), /*#__PURE__*/React.createElement(Badge, {
+        kind: p.outcome === 'YES' ? 'YES' : 'NO',
+        width: 46
+      }), /*#__PURE__*/React.createElement("span", {
+        title: p.title,
+        style: {
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          color: C.ink2
+        }
+      }, p.title), /*#__PURE__*/React.createElement("span", {
+        style: {
+          textAlign: 'right',
+          fontWeight: 600
+        }
+      }, money(p.value)), /*#__PURE__*/React.createElement(BookShare, {
+        pct: p.pct,
+        colour: w.colour,
+        biggest: big
+      }), /*#__PURE__*/React.createElement("span", {
+        style: {
+          textAlign: 'right'
+        }
+      }, t ? /*#__PURE__*/React.createElement(Badge, {
+        kind: t.kind
+      }) : /*#__PURE__*/React.createElement(Tiny, null, "\u2014")));
+    }), b.pos.length > 14 && /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: '8px 15px',
+        borderTop: '1px solid #F2F4F7'
+      }
+    }, /*#__PURE__*/React.createElement(Tiny, null, "+ ", b.pos.length - 14, " smaller positions")));
+  }));
+}
+
+/* --------------------------------------------------------- add wallet */
+function AddWallet({
+  onSave,
+  onClose,
+  taken
+}) {
+  const [addr, setAddr] = useState('');
+  const [label, setLabel] = useState('');
+  const [mine, setMine] = useState(false);
+  const a = addr.trim().toLowerCase();
+  const ok = /^0x[0-9a-f]{40}$/.test(a);
+  const dup = taken.indexOf(a) >= 0;
+  const inp = {
+    width: '100%',
+    border: '1px solid ' + C.border,
+    borderRadius: 7,
+    padding: '9px 11px',
+    font: 'inherit',
+    fontSize: 13.5,
+    outline: 'none',
+    marginTop: 6
+  };
+  return /*#__PURE__*/React.createElement(Modal, {
+    title: "Follow a wallet",
+    onClose: onClose
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      fontSize: 11.5,
+      fontWeight: 700,
+      letterSpacing: 0.6,
+      textTransform: 'uppercase',
+      color: C.ink2
+    }
+  }, "Wallet address"), /*#__PURE__*/React.createElement("input", {
+    value: addr,
+    onChange: e => setAddr(e.target.value),
+    autoFocus: true,
+    placeholder: "0x\u2026",
+    style: Object.assign({}, inp, {
+      fontFamily: MONO,
+      fontSize: 12.5
+    })
+  }), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      display: 'block',
+      marginTop: 6
+    }
+  }, dup ? 'You already follow that one.' : a && !ok ? 'That is not a 42-character address.' : 'Public, on-chain, and readable by anyone. Nothing you paste here can move funds.'), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      fontSize: 11.5,
+      fontWeight: 700,
+      letterSpacing: 0.6,
+      textTransform: 'uppercase',
+      color: C.ink2
+    }
+  }, "Name it"), /*#__PURE__*/React.createElement("input", {
+    value: label,
+    onChange: e => setLabel(e.target.value),
+    placeholder: "Forecaster",
+    style: inp
+  })), /*#__PURE__*/React.createElement("label", {
+    style: {
+      display: 'flex',
+      gap: 9,
+      alignItems: 'center',
+      marginTop: 15,
+      fontSize: 13,
+      color: C.ink2,
+      cursor: 'pointer'
+    }
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    checked: mine,
+    onChange: e => setMine(e.target.checked)
+  }), "This one is mine \u2014 watch everything it holds"), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      marginTop: 20
+    }
+  }, /*#__PURE__*/React.createElement(Btn, {
+    kind: "primary",
+    disabled: !ok || dup,
+    onClick: () => onSave({
+      addr: a,
+      label: label.trim() || shortAddr(a),
+      named: !!label.trim(),
+      mine
+    })
+  }, "Follow"), /*#__PURE__*/React.createElement(Btn, {
+    onClick: onClose
+  }, "Cancel")));
+}
+
+/* ------------------------------------------------------ the connection */
+const RELAY_PRESETS = [{
+  id: 'direct',
+  label: 'Straight to Polymarket',
+  url: '',
+  note: 'What you want. Nothing sits in the middle, nothing to set up, and it is the fastest. Leave it here unless a sync comes back blocked.'
+}, {
+  id: 'allorigins',
+  label: 'Public relay (allorigins.win)',
+  url: 'https://api.allorigins.win/raw?url=',
+  note: 'Only if going straight is blocked. A stranger’s server sees which wallets you look at — all public information, and it can never move funds. Often slow or busy.'
+}, {
+  id: 'codetabs',
+  label: 'Public relay (codetabs.com)',
+  url: 'https://api.codetabs.com/v1/proxy?quest=',
+  note: 'A second one to fall back on. Same trade-off.'
+}];
+function ConnectionModal({
+  value,
+  onSave,
+  onClose
+}) {
+  const [v, setV] = useState(value || '');
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState(null);
+  const inp = {
+    width: '100%',
+    border: '1px solid ' + C.border,
+    borderRadius: 7,
+    padding: '9px 11px',
+    font: 'inherit',
+    fontSize: 12.5,
+    fontFamily: MONO,
+    outline: 'none',
+    marginTop: 6
+  };
+
+  /* A real wallet with real positions, so a pass means a pass. */
+  const test = async () => {
+    setBusy(true);
+    setResult(null);
+    const probe = 'https://data-api.polymarket.com/v2/positions?user=' + '0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b&limit=3';
+    const t = String(v || '').trim();
+    const url = !t ? probe : t.indexOf('{url}') >= 0 ? t.replace('{url}', encodeURIComponent(probe)) : t + encodeURIComponent(probe);
+    try {
+      const res = await fetch(url);
+      const text = await res.text();
+      let j = null,
+        parsed = true;
+      try {
+        j = JSON.parse(text);
+      } catch (e) {
+        parsed = false;
+      }
+      if (!res.ok) {
+        setResult({
+          ok: false,
+          m: 'The relay answered ' + res.status + '. ' + preview(parsed ? j : text)
+        });
+      } else if (!parsed) {
+        setResult({
+          ok: false,
+          m: 'Not data at all \u2014 it sent: ' + preview(text)
+        });
+      } else {
+        const arr = listIn(j);
+        setResult(arr ? {
+          ok: true,
+          m: 'Working \u2014 read ' + arr.length + ' position' + (arr.length === 1 ? '' : 's') + '.'
+        } : {
+          ok: false,
+          m: 'It answered with: ' + preview(j)
+        });
+      }
+    } catch (e) {
+      setResult({
+        ok: false,
+        m: t ? 'Could not reach that address.' : 'Blocked \u2014 try one of the relays above.'
+      });
+    }
+    setBusy(false);
+  };
+  return /*#__PURE__*/React.createElement(Modal, {
+    title: "Connection",
+    onClose: onClose
+  }, /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      display: 'block',
+      lineHeight: 1.55
+    }
+  }, "This page reads Polymarket directly, which is how it should be. A relay \\u2014 an address that fetches the data on the page\\u2019s behalf \\u2014 is only worth setting up if a sync comes back saying the browser blocked it."), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      display: 'grid',
+      gap: 8
+    }
+  }, RELAY_PRESETS.map(r => /*#__PURE__*/React.createElement("button", {
+    key: r.id,
+    onClick: () => {
+      setV(r.url);
+      setResult(null);
+    },
+    style: {
+      textAlign: 'left',
+      cursor: 'pointer',
+      font: 'inherit',
+      border: '1px solid ' + (String(v || '').trim() === r.url ? C.blue : C.border),
+      background: String(v || '').trim() === r.url ? C.blue + '0C' : C.card,
+      borderRadius: 8,
+      padding: '10px 12px'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 13,
+      fontWeight: 650
+    }
+  }, r.label), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      display: 'block',
+      marginTop: 3,
+      lineHeight: 1.5
+    }
+  }, r.note)))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16
+    }
+  }, /*#__PURE__*/React.createElement("label", {
+    style: {
+      fontSize: 11.5,
+      fontWeight: 700,
+      letterSpacing: 0.6,
+      textTransform: 'uppercase',
+      color: C.ink2
+    }
+  }, "Relay address"), /*#__PURE__*/React.createElement("input", {
+    value: v,
+    onChange: e => {
+      setV(e.target.value);
+      setResult(null);
+    },
+    placeholder: "https://\\u2026/?url=",
+    style: inp
+  }), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      display: 'block',
+      marginTop: 6,
+      lineHeight: 1.5
+    }
+  }, "Empty means straight to Polymarket. Your own relay goes here, ending in ", /*#__PURE__*/React.createElement("code", null, "?url="), ".")), result && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 12,
+      fontSize: 12.5,
+      fontWeight: 600,
+      lineHeight: 1.5,
+      wordBreak: 'break-word',
+      color: result.ok ? C.green : C.red
+    }
+  }, result.m), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 8,
+      marginTop: 18
+    }
+  }, /*#__PURE__*/React.createElement(Btn, {
+    kind: "primary",
+    onClick: () => onSave(String(v || '').trim())
+  }, "Save"), /*#__PURE__*/React.createElement(Btn, {
+    onClick: test,
+    disabled: busy
+  }, busy ? 'Testing\u2026' : 'Test it'), /*#__PURE__*/React.createElement(Btn, {
+    onClick: onClose
+  }, "Cancel")));
+}
+
+/* ----------------------------------------------------------- the app */
+function App() {
+  const [ready, setReady] = useState(false);
+  const [wallets, setWallets] = useState([]);
+  const [books, setBooks] = useState({});
+  const [events, setEvents] = useState({});
+  const [watch, setWatch] = useState([]);
+  const [tab, setTab] = useState('activity');
+  const [win, setWin] = useState(168);
+  const [sel, setSel] = useState(null);
+  const [hidden, setHidden] = useState({});
+  const [focus, setFocus] = useState(null);
+  const [adding, setAdding] = useState(false);
+  const [conn, setConn] = useState(false);
+  const [relay, setRelayV] = useState('');
+  const [syncing, setSyncing] = useState(false);
+  const [status, setStatus] = useState(OFFLINE ? {
+    kind: 'error',
+    text: 'This page is open as a file, so the browser will not let it reach ' + 'Polymarket. Put it on your GitHub Pages address and open it there.'
+  } : null);
+  const [now, setNow] = useState(Date.now());
+  const narrow = useNarrow();
+  const wRef = useRef([]);
+  const bRef = useRef({});
+  const eRef = useRef({});
+  const watRef = useRef([]);
+  const syRef = useRef({});
+  const putWallets = v => {
+    wRef.current = v;
+    setWallets(v);
+    Store.set(K_WALLETS, v);
+  };
+  const putBooks = v => {
+    bRef.current = v;
+    setBooks(v);
+    Store.set(K_BOOKS, v);
+  };
+  const putEvents = v => {
+    eRef.current = v;
+    setEvents(v);
+    Store.set(K_EVENTS, v);
+  };
+  const putWatch = v => {
+    watRef.current = v;
+    setWatch(v);
+    Store.set(K_WATCH, v);
+  };
+  /* When each wallet was last read, so the next read can start there. */
+  const putSynced = v => {
+    syRef.current = v;
+    Store.set(K_SYNCED, v);
+  };
+  useEffect(() => {
+    (async () => {
+      const w = await Store.get(K_WALLETS, []);
+      const b = await Store.get(K_BOOKS, {});
+      const e = await Store.get(K_EVENTS, {});
+      const t = await Store.get(K_WATCH, []);
+      const p = await Store.get(K_PREFS, null);
+      const sy = await Store.get(K_SYNCED, {});
+      syRef.current = sy && typeof sy === 'object' ? sy : {};
+      const rl = await Store.get(K_RELAY, '');
+      setRelay(rl);
+      setRelayV(typeof rl === 'string' ? rl : '');
+      wRef.current = Array.isArray(w) ? w : [];
+      setWallets(wRef.current);
+      bRef.current = b && typeof b === 'object' ? b : {};
+      setBooks(bRef.current);
+      eRef.current = e && typeof e === 'object' ? e : {};
+      setEvents(eRef.current);
+      watRef.current = Array.isArray(t) ? t : [];
+      setWatch(watRef.current);
+      if (p && typeof p === 'object') {
+        if (WINDOWS.some(x => x.h === p.win)) setWin(p.win);
+        if (p.tab) setTab(p.tab);
+        if (p.hidden && typeof p.hidden === 'object') setHidden(p.hidden);
+      }
+      setReady(true);
+    })();
+  }, []);
+  useEffect(() => {
+    if (ready) Store.set(K_PREFS, {
+      win,
+      tab,
+      hidden
+    });
+  }, [ready, win, tab, hidden]);
+
+  /* ---- sync */
+  const sync = useCallback(async full => {
+    const ws = wRef.current;
+    if (!ws.length || syncing) return;
+    setSyncing(true);
+    Progress.stopped = false;
+    /* The window the app will ever show. Everything older is dropped. */
+    const floor = Math.floor(Date.now() / 1000) - 45 * 86400;
+    /* And the point each wallet is read from: the whole window the first
+       time, and only what has happened since the last read after that, with
+       two hours of overlap so nothing can slip through the seam. */
+    const marks = Object.assign({}, syRef.current);
+    const startFor = w => {
+      if (full) return floor;
+      const had = num(marks[w.id]);
+      return had > 0 ? Math.max(floor, had - 2 * 3600) : floor;
+    };
+    const nb = Object.assign({}, bRef.current),
+      ne = Object.assign({}, eRef.current);
+    const failed = [];
+    const named = {};
+
+    /* Wallets are read at the same time rather than one after another, and
+       each wallet's positions and history are read at the same time as each
+       other, so the whole sync takes about as long as its slowest wallet
+       instead of the sum of all of them. */
+    let done = 0,
+      note = '';
+    const say = () => setStatus({
+      kind: 'info',
+      text: 'Reading ' + ws.length + ' wallet' + (ws.length === 1 ? '' : 's') + '\u2026 ' + done + ' done' + (note ? ' \u00b7 ' + note : '')
+    });
+    /* Calls overlap now, so the note is whatever was last asked for rather
+       than a single thread of work \u2014 enough to show it is alive, and to
+       show a retry when one happens. */
+    Progress.say = what => {
+      note = what;
+      say();
+    };
+    say();
+    await Promise.all(ws.map(async w => {
+      try {
+        const from = startFor(w);
+        const [book, trades] = await Promise.all([fetchPositions(w.addr), fetchTrades(w.addr, from).catch(() => [])]);
+        nb[w.id] = bookFrom(book.pos);
+        const held = {};
+        book.pos.forEach(p => {
+          held[p.asset] = num(p.size);
+        });
+        const fresh = classify(trades, held).filter(t => t.at >= from).map(t => Object.assign({
+          w: w.id
+        }, t));
+        /* A full read replaces the history; a catch-up is folded into it. */
+        const kept = eRef.current[w.id] || [];
+        const list = full || from <= floor ? fresh.filter(t => t.at >= floor) : mergeEvents(kept, fresh, floor);
+        /* What this sync actually brought in, so the feed can mark it. On a
+           wallet's first read nothing is marked \u2014 all of it is new, and a
+           page of stripes says nothing. A full re-read finds the same moves
+           again, so it marks nothing either. */
+        const before = {};
+        kept.forEach(e => {
+          before[eventId(e)] = 1;
+        });
+        const hadBefore = kept.length > 0;
+        ne[w.id] = list.map(e => Object.assign({}, e, {
+          fresh: hadBefore && !before[eventId(e)]
+        }));
+        marks[w.id] = Math.floor(Date.now() / 1000);
+        /* Who it belongs to, from the positions or, failing that, a trade. */
+        const o = book.owner || (trades.length ? ownerFrom(trades[0]) : null);
+        if (o) named[w.id] = o;
+      } catch (err) {
+        if (err && err.stop) failed.push({
+          label: w.label,
+          why: 'stopped'
+        });else failed.push({
+          label: w.label,
+          why: err && err.plain ? err.message : readError(err)
+        });
+      }
+      done += 1;
+      say();
+    }));
+
+    /* A name you typed is yours to keep; one we invented gets replaced. */
+    if (Object.keys(named).length) {
+      const next = wRef.current.map(w => {
+        const o = named[w.id];
+        if (!o) return w;
+        const auto = !w.named || w.label === shortAddr(w.addr);
+        return Object.assign({}, w, {
+          avatar: o.avatar || w.avatar || '',
+          label: auto && o.name ? o.name : w.label
+        });
+      });
+      putWallets(next);
+    }
+    putBooks(nb);
+    putEvents(ne);
+    putSynced(marks);
+    setNow(Date.now());
+
+    /* Your own markets follow themselves onto the list. */
+    const mineIds = ws.filter(w => w.mine).map(w => w.id);
+    const add = [];
+    mineIds.forEach(id => {
+      const bk = nb[id];
+      if (bk) bk.pos.forEach(p => {
+        if (watRef.current.indexOf(p.key) < 0 && add.indexOf(p.key) < 0) add.push(p.key);
+      });
+    });
+    if (add.length) putWatch(watRef.current.concat(add));
+    Progress.say = null;
+    const wasStopped = Progress.stopped;
+    Progress.stopped = false;
+    setSyncing(false);
+    if (wasStopped) {
+      setStatus({
+        kind: 'info',
+        text: 'Stopped. Whatever was read before you stopped is kept.'
+      });
+      return;
+    }
+    const reasons = failed.map(f => f.why);
+    const same = reasons.length && reasons.every(r => r === reasons[0]);
+    setStatus(failed.length ? {
+      kind: 'error',
+      text: failed.length === ws.length ? 'No wallet could be read — ' + reasons[0] : 'Could not read ' + failed.map(f => f.label).join(', ') + (same ? ' — ' + reasons[0] : '. ' + failed.map(f => f.label + ': ' + f.why).join('; '))
+    } : {
+      kind: 'ok',
+      text: 'Synced ' + new Date().toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit'
+      }) + ' · ' + ws.length + ' wallet' + (ws.length === 1 ? '' : 's') + (full ? ' · full re-read' : '') + (add.length ? ' · ' + add.length + ' added to the watchlist' : '')
+    });
+  }, [syncing]);
+
+  /* ---- derived */
+  /* Two different audiences. The feed is for watching other people, so your
+     own wallet is never in it — you know what you did. The markets tab is
+     for comparing, where leaving yourself out would defeat the point, so you
+     are always there and the eye governs everyone else. */
+  const forMarkets = useMemo(() => wallets.filter(w => w.mine || !hidden[w.id]), [wallets, hidden]);
+  const forFeed = useMemo(() => wallets.filter(w => !w.mine && !hidden[w.id]), [wallets, hidden]);
+  const cutoff = Math.floor(now / 1000) - win * 3600;
+  const allEvents = useMemo(() => {
+    const out = [];
+    forFeed.forEach(w => {
+      (events[w.id] || []).forEach(e => {
+        if (e.at >= cutoff) out.push(e);
+      });
+    });
+    return out.sort((a, b) => b.at - a.at);
+  }, [forFeed, events, cutoff]);
+  const feed = useMemo(() => sel ? allEvents.filter(e => e.w === sel) : allEvents, [allEvents, sel]);
+  /* The comparison counts your own moves even though the feed does not. */
+  const marketEvents = useMemo(() => {
+    const out = [];
+    forMarkets.forEach(w => {
+      (events[w.id] || []).forEach(e => {
+        if (e.at >= cutoff) out.push(e);
+      });
+    });
+    return out.sort((a, b) => b.at - a.at);
+  }, [forMarkets, events, cutoff]);
+  const counts = useMemo(() => {
+    const m = {};
+    wallets.forEach(w => {
+      m[w.id] = (events[w.id] || []).filter(e => e.at >= cutoff).length;
+    });
+    return m;
+  }, [wallets, events, cutoff]);
+
+  /* every market anyone in the comparison holds, or touched in the window */
+  const index = useMemo(() => {
+    const ix = {};
+    const put = (key, title, icon) => {
+      if (!key) return null;
+      if (!ix[key]) ix[key] = {
+        key,
+        title,
+        icon: icon || null,
+        holders: [],
+        resolved: false
+      };
+      if (icon && !ix[key].icon) ix[key].icon = icon;
+      if (title && title.length < ix[key].title.length) ix[key].title = title;
+      return ix[key];
+    };
+    forMarkets.forEach(w => {
+      const b = books[w.id];
+      if (b) {
+        b.pos.forEach(p => {
+          const m = put(p.key, p.title, p.icon);
+          if (m) m.holders.push({
+            w: w.id,
+            outcome: p.outcome,
+            value: p.value,
+            pct: p.pct,
+            avg: p.avg,
+            shares: p.shares
+          });
+        });
+        (b.resolved || []).forEach(k => {
+          if (ix[k]) ix[k].resolved = true;
+        });
+      }
+      (events[w.id] || []).forEach(e => {
+        if (e.at >= cutoff) put(e.key, e.title, e.icon);
+      });
+    });
+    Object.keys(ix).forEach(k => {
+      ix[k].gone = ix[k].resolved || ix[k].holders.length === 0;
+    });
+    return ix;
+  }, [forMarkets, books, events, cutoff]);
+  const markets = useMemo(() => Object.keys(index).map(k => index[k]).sort((a, b) => b.holders.reduce((s, h) => s + h.value, 0) - a.holders.reduce((s, h) => s + h.value, 0)), [index]);
+  const toggleWatch = useCallback(k => {
+    const i = watRef.current.indexOf(k);
+    putWatch(i < 0 ? watRef.current.concat([k]) : watRef.current.filter(x => x !== k));
+  }, []);
+  const addWallet = useCallback(d => {
+    const used = wRef.current.map(w => w.colour);
+    const colour = d.mine ? MINE_COLOUR : WCOLOURS.filter(c => used.indexOf(c) < 0)[0] || WCOLOURS[wRef.current.length % WCOLOURS.length];
+    putWallets(wRef.current.concat([{
+      id: 'w' + Date.now().toString(36),
+      addr: d.addr,
+      label: d.label,
+      named: !!d.named,
+      avatar: '',
+      colour,
+      mine: !!d.mine
+    }]));
+    setAdding(false);
+    setStatus({
+      kind: 'info',
+      text: 'Added ' + d.label + ' — press Sync to read it.'
+    });
+  }, []);
+  const removeWallet = useCallback(w => {
+    putWallets(wRef.current.filter(x => x.id !== w.id));
+    const nb = Object.assign({}, bRef.current);
+    delete nb[w.id];
+    putBooks(nb);
+    const ne = Object.assign({}, eRef.current);
+    delete ne[w.id];
+    putEvents(ne);
+    const ns = Object.assign({}, syRef.current);
+    delete ns[w.id];
+    putSynced(ns);
+    if (sel === w.id) setSel(null);
+  }, [sel]);
+  if (!ready) return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: '100vh',
+      display: 'grid',
+      placeItems: 'center',
+      color: C.ink3,
+      fontFamily: MONO,
+      fontSize: 13
+    }
+  }, "Loading\u2026");
+  const TABS = [['activity', 'Activity'], ['markets', 'Markets'], ['compare', 'Compare'], ['wallets', 'Wallets']];
+  return /*#__PURE__*/React.createElement("div", {
+    style: {
+      minHeight: '100vh'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'sticky',
+      top: 0,
+      zIndex: 50,
+      background: 'rgba(255,255,255,0.93)',
+      backdropFilter: 'blur(10px)',
+      borderBottom: '1px solid ' + C.border
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1180,
+      margin: '0 auto',
+      padding: narrow ? '8px 12px' : '11px 18px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: narrow ? 8 : 16,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 9
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      width: 8,
+      height: 8,
+      background: C.blue,
+      borderRadius: 2
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13.5,
+      fontWeight: 700,
+      letterSpacing: 0.2
+    }
+  }, "Wallet Watch"), !narrow && /*#__PURE__*/React.createElement("span", {
+    title: 'Build ' + APP_VERSION + ' — ' + APP_BUILT,
+    style: {
+      fontFamily: MONO,
+      fontSize: 11,
+      color: C.blue,
+      background: C.blue + '18',
+      border: '1px solid ' + C.blue + '3A',
+      borderRadius: 4,
+      padding: '1px 6px',
+      fontWeight: 700
+    }
+  }, APP_VERSION)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 3,
+      background: C.card,
+      border: '1px solid ' + C.border,
+      borderRadius: 8,
+      padding: 3
+    }
+  }, TABS.map(t => /*#__PURE__*/React.createElement("button", {
+    key: t[0],
+    onClick: () => setTab(t[0]),
+    style: {
+      background: tab === t[0] ? C.border : 'transparent',
+      color: tab === t[0] ? C.ink : C.ink3,
+      border: 'none',
+      borderRadius: 6,
+      padding: '6px 13px',
+      font: 'inherit',
+      fontSize: 12.5,
+      fontWeight: 600,
+      cursor: 'pointer'
+    }
+  }, t[1]))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      flex: 1
+    }
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      gap: 6,
+      alignItems: 'center'
+    }
+  }, !narrow && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10.5,
+      letterSpacing: 0.7,
+      textTransform: 'uppercase',
+      color: C.ink3,
+      fontWeight: 700
+    }
+  }, "Window"), WINDOWS.map(x => /*#__PURE__*/React.createElement(Chip, {
+    key: x.h,
+    on: win === x.h,
+    onClick: () => setWin(x.h)
+  }, x.l))), !narrow && /*#__PURE__*/React.createElement(Btn, {
+    onClick: () => setConn(true),
+    title: "How this page reaches Polymarket"
+  }, relay ? 'Connection \u00b7 relay' : 'Connection'), syncing ? /*#__PURE__*/React.createElement(Btn, {
+    onClick: () => {
+      Progress.stopped = true;
+    }
+  }, "Stop") : null, /*#__PURE__*/React.createElement(Btn, {
+    kind: "primary",
+    onClick: () => sync(false),
+    disabled: syncing || !wallets.length
+  }, syncing ? 'Syncing…' : 'Sync'), /*#__PURE__*/React.createElement(IconBtn, {
+    title: "Re-read all history from scratch",
+    onClick: () => {
+      if (!syncing && wallets.length) sync(true);
+    }
+  }, REDO)), status && /*#__PURE__*/React.createElement("div", {
+    style: {
+      borderTop: '1px solid ' + C.border,
+      background: status.kind === 'error' ? C.red + '12' : C.cardAlt
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1180,
+      margin: '0 auto',
+      padding: '8px 18px',
+      fontSize: 12.5,
+      color: status.kind === 'error' ? C.red : C.ink3,
+      display: 'flex',
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: MONO,
+      color: status.kind === 'error' ? C.red : status.kind === 'ok' ? C.green : C.blue
+    }
+  }, status.kind === 'error' ? '!' : status.kind === 'ok' ? '✓' : '…'), /*#__PURE__*/React.createElement("span", null, status.text), status.kind === 'error' && /relay|Connection/i.test(status.text) && /*#__PURE__*/React.createElement("button", {
+    onClick: () => setConn(true),
+    style: {
+      font: 'inherit',
+      fontSize: 12.5,
+      fontWeight: 700,
+      color: C.red,
+      background: 'none',
+      border: 'none',
+      textDecoration: 'underline',
+      cursor: 'pointer',
+      padding: 0,
+      flexShrink: 0
+    }
+  }, "Fix it")))), /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 1180,
+      margin: '0 auto',
+      padding: '16px 18px 80px'
+    }
+  }, /*#__PURE__*/React.createElement(WalletStrip, {
+    wallets: wallets,
+    sel: sel,
+    hidden: hidden,
+    onPick: id => setSel(sel === id ? null : id),
+    onHide: id => {
+      setHidden(Object.assign({}, hidden, {
+        [id]: !hidden[id]
+      }));
+      if (sel === id) setSel(null);
+    },
+    onRemove: removeWallet,
+    onAdd: () => setAdding(true)
+  }), !wallets.length ? /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: 30,
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 600,
+      marginBottom: 7
+    }
+  }, "Nobody followed yet"), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      display: 'block',
+      marginBottom: 16,
+      lineHeight: 1.6
+    }
+  }, "Add a wallet address and press Sync. Start with your own and tick \u201Cthis one is mine\u201D, so everything you hold is watched from the off."), /*#__PURE__*/React.createElement(Btn, {
+    kind: "primary",
+    onClick: () => setAdding(true)
+  }, "Add a wallet"))) : tab === 'activity' ? /*#__PURE__*/React.createElement(ActivityView, {
+    events: feed,
+    wallets: wallets,
+    books: books,
+    sel: sel,
+    onClearSel: () => setSel(null),
+    now: now,
+    onOpenMarket: k => {
+      setFocus(k);
+      setTab('markets');
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  }) : tab === 'markets' ? /*#__PURE__*/React.createElement(MarketsView, {
+    markets: markets,
+    index: index,
+    wallets: wallets,
+    books: books,
+    events: marketEvents,
+    watch: watch,
+    focus: focus,
+    now: now,
+    onToggleWatch: toggleWatch,
+    onUnfocus: () => setFocus(null)
+  }) : tab === 'compare' ? /*#__PURE__*/React.createElement(CompareView, {
+    markets: markets.filter(m => watch.indexOf(m.key) >= 0),
+    wallets: forMarkets,
+    books: books,
+    events: marketEvents,
+    cutoff: cutoff,
+    now: now,
+    onOpenMarket: k => {
+      setFocus(k);
+      setTab('markets');
+    }
+  }) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(WalletsView, {
+    books: books,
+    events: marketEvents,
+    now: now,
+    wallets: sel ? forMarkets.filter(w => w.id === sel) : forMarkets
+  }), narrow && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'center',
+      paddingBottom: 8
+    }
+  }, /*#__PURE__*/React.createElement(Btn, {
+    onClick: () => setConn(true)
+  }, relay ? 'Connection \u00b7 relay' : 'Connection')))), conn && /*#__PURE__*/React.createElement(ConnectionModal, {
+    value: relay,
+    onSave: v => {
+      setRelay(v);
+      setRelayV(v);
+      Store.set(K_RELAY, v);
+      setConn(false);
+      setStatus({
+        kind: 'info',
+        text: v ? 'Relay saved \u2014 press Sync.' : 'Relay cleared \u2014 calls go straight to Polymarket.'
+      });
+    },
+    onClose: () => setConn(false)
+  }), adding && /*#__PURE__*/React.createElement(AddWallet, {
+    onSave: addWallet,
+    onClose: () => setAdding(false),
+    taken: wallets.map(w => w.addr)
+  }));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
+  } catch (e) {
+    fail('Runtime error: ' + ((e && e.message) || e));
+  }
+})();
+</script>
+</body>
+</html>
