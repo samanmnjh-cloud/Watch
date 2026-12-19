@@ -591,8 +591,8 @@ const C = {
   ink2: '#3F4552',
   ink3: '#6B7280'
 };
-const APP_VERSION = 'v18';
-const APP_BUILT = '2026-12-08';
+const APP_VERSION = 'v19';
+const APP_BUILT = '2026-12-19';
 const MONO = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 /* Green, red and orange already mean added, reduced and trimmed, so a wallet
@@ -606,6 +606,7 @@ const K_WATCH = 'ww_watch';
 const K_PREFS = 'ww_prefs';
 const K_RELAY = 'ww_relay';
 const K_SYNCED = 'ww_synced';
+const K_PRICES = 'ww_prices';
 
 /* ------------------------------------------------------------- helpers */
 const num = (v, d = 0) => Number.isFinite(+v) ? +v : d;
@@ -1183,6 +1184,59 @@ function digest(events) {
     inn,
     out
   };
+}
+
+/* ------------------------------------------------------- price log
+
+   Polymarket tells us today's price; it does not tell us yesterday's. So
+   every sync writes down what your own markets were worth at that moment,
+   and the Portfolio tab reads the difference. Only your wallets' markets
+   are logged, and only a few hundred points each, so it stays small. */
+const PRICE_CAP = 240; // points kept per market
+const PRICE_AGE = 46 * 86400; // and nothing older than the window
+
+function logPrices(log, books, wallets, atSec) {
+  const next = Object.assign({}, log);
+  const floor = atSec - PRICE_AGE;
+  const seen = {};
+  wallets.filter(w => w.mine).forEach(w => {
+    const b = books[w.id];
+    if (!b) return;
+    b.pos.forEach(p => {
+      if (seen[p.key] || !(p.price > 0)) return;
+      seen[p.key] = 1;
+      const old = next[p.key] || [];
+      const last = old.length ? old[old.length - 1] : null;
+      /* A sync that found the same price needs no new point; the gap
+         itself says the price held. */
+      if (last && Math.abs(last.p - p.price) < 1e-9 && atSec - last.t < 3600) return;
+      const list = old.concat([{
+        t: atSec,
+        p: p.price
+      }]).filter(x => x.t >= floor);
+      next[p.key] = list.length > PRICE_CAP ? list.slice(list.length - PRICE_CAP) : list;
+    });
+  });
+  /* Markets you no longer hold stop being logged and age out on their own. */
+  return next;
+}
+
+/* The price this market was at, at or before a moment. Null when the log
+   does not reach that far back \u2014 better to say nothing than to pretend
+   a market was flat before you started watching it. */
+function priceAt(points, atSec) {
+  if (!points || !points.length) return null;
+  let found = null;
+  for (let i = 0; i < points.length; i++) {
+    if (points[i].t <= atSec) found = points[i];else break;
+  }
+  return found ? found.p : null;
+}
+
+/* What it was at the sync before this one. */
+function priceBefore(points) {
+  if (!points || points.length < 2) return null;
+  return points[points.length - 2].p;
 }
 
 /* ------------------------------------------------------------ width
@@ -1836,9 +1890,206 @@ function MineDot({
     }
   });
 }
-const SUM_SORTS = [['size', 'Cash in'], ['recent', 'Recent'], ['added', 'Added'], ['reduced', 'Reduced']];
+
+/* "Cash in" was Added wearing a different hat, so it is gone. "Moved" is
+   the one that was missing: how much money changed hands either way. */
+const SUM_SORTS = [['moved', 'Moved'], ['recent', 'Recent'], ['added', 'Added'], ['reduced', 'Reduced']];
+
+/* Which way a wallet is leaning in a market, as a mark small enough to sit
+   on someone else's row. Tells you, while reading one wallet, that two
+   others were in the same market this week and which side they took. */
+function OtherLeans({
+  keyOf,
+  mineId,
+  events,
+  wallets,
+  max
+}) {
+  const marks = useMemo(() => {
+    const byWallet = {};
+    (events || []).forEach(e => {
+      if (e.key !== keyOf || e.w === mineId) return;
+      (byWallet[e.w] || (byWallet[e.w] = [])).push(e);
+    });
+    return Object.keys(byWallet).map(id => {
+      const w = wallets.filter(x => x.id === id)[0];
+      const d = digest(byWallet[id]);
+      if (!w || !d) return null;
+      return {
+        w,
+        d,
+        drift: driftOf(d.kind, byWallet[id][0].outcome),
+        last: d.last,
+        size: d.inn + d.out
+      };
+    }).filter(Boolean).sort((a, b) => b.size - a.size);
+  }, [keyOf, mineId, events, wallets]);
+  if (!marks.length) return /*#__PURE__*/React.createElement("span", null);
+  const show = marks.slice(0, max || 4);
+  return /*#__PURE__*/React.createElement("span", {
+    "data-others": keyOf,
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 5
+    }
+  }, show.map(m => /*#__PURE__*/React.createElement("span", {
+    key: m.w.id,
+    title: m.w.label + ' \u2014 ' + m.d.text,
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/React.createElement(WalletMark, {
+    w: m.w,
+    size: 15
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 10,
+      fontWeight: 700,
+      lineHeight: 1,
+      color: driftColour(m.drift)
+    }
+  }, m.drift === 'yes' ? '\u25B2' : '\u25BC'))), marks.length > show.length && /*#__PURE__*/React.createElement(Tiny, null, "+", marks.length - show.length));
+}
+
+/* Markets that two or more of the others are trading, side by side. The
+   ones where something is actually going on. */
+function ContestedView({
+  events,
+  wallets,
+  now,
+  onOpenMarket,
+  mineKeys
+}) {
+  const narrow = useNarrow();
+  const rows = useMemo(() => {
+    const byMarket = {};
+    events.forEach(e => {
+      const w = wallets.filter(x => x.id === e.w)[0];
+      if (!w || w.mine) return; // your own moves are not a crowd
+      const m = byMarket[e.key] || (byMarket[e.key] = {
+        e,
+        byWallet: {}
+      });
+      (m.byWallet[e.w] || (m.byWallet[e.w] = {
+        w,
+        es: []
+      })).es.push(e);
+    });
+    return Object.keys(byMarket).map(k => {
+      const m = byMarket[k];
+      const who = Object.keys(m.byWallet).map(id => {
+        const g = m.byWallet[id];
+        const d = digest(g.es);
+        return d && {
+          w: g.w,
+          d,
+          drift: driftOf(d.kind, g.es[0].outcome),
+          outcome: g.es[0].outcome,
+          size: d.inn + d.out
+        };
+      }).filter(Boolean).sort((a, b) => b.size - a.size);
+      if (who.length < 2) return null; // one wallet is not a contest
+      const leans = {};
+      who.forEach(x => {
+        leans[x.drift] = 1;
+      });
+      return {
+        key: k,
+        e: m.e,
+        who,
+        split: Object.keys(leans).length > 1,
+        total: who.reduce((a, x) => a + x.size, 0),
+        last: Math.max.apply(null, who.map(x => x.d.last))
+      };
+    }).filter(Boolean).sort((a, b) => b.total - a.total);
+  }, [events, wallets]);
+  if (!rows.length) {
+    return /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: 26,
+        textAlign: 'center',
+        color: C.ink3,
+        fontSize: 13
+      }
+    }, "No market has had two of them in it this window.");
+  }
+  return /*#__PURE__*/React.createElement("div", null, rows.map(r => /*#__PURE__*/React.createElement("div", {
+    key: r.key,
+    "data-contested": r.key,
+    style: {
+      padding: '12px 15px',
+      borderTop: '1px solid #F2F4F7'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 9
+    }
+  }, /*#__PURE__*/React.createElement(MineDot, {
+    on: mineKeys && mineKeys[r.key]
+  }), /*#__PURE__*/React.createElement(MarketIcon, {
+    src: r.e.icon,
+    size: 26
+  }), /*#__PURE__*/React.createElement("span", {
+    onClick: () => onOpenMarket(r.key),
+    style: {
+      flex: 1,
+      minWidth: 0,
+      fontWeight: 600,
+      cursor: 'pointer',
+      lineHeight: 1.35,
+      whiteSpace: narrow ? 'normal' : 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    }
+  }, r.e.title), r.split && /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      color: C.orange,
+      fontWeight: 700,
+      whiteSpace: 'nowrap'
+    }
+  }, "both ways"), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      whiteSpace: 'nowrap'
+    }
+  }, ago(r.last, now)), /*#__PURE__*/React.createElement(GoToMarket, {
+    e: r.e
+  })), r.who.map(x => /*#__PURE__*/React.createElement("div", {
+    key: x.w.id,
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      marginTop: 7,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(WalletMark, {
+    w: x.w,
+    size: 18
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12.5,
+      fontWeight: 650,
+      minWidth: 92
+    }
+  }, x.w.label), /*#__PURE__*/React.createElement(Badge, {
+    kind: x.outcome === 'YES' ? 'YES' : 'NO',
+    width: 40
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12.5,
+      fontWeight: 700,
+      color: driftColour(x.drift)
+    }
+  }, (x.drift === 'yes' ? '\u25B2 ' : '\u25BC ') + money(x.size)), /*#__PURE__*/React.createElement(Tiny, null, x.d.text))))));
+}
 function ActivitySummary({
   events,
+  allEvents,
   wallets,
   byId,
   onOpenMarket,
@@ -1874,7 +2125,7 @@ function ActivitySummary({
       /* Four questions, four orders: how much went in, what happened last,
          what they bought into, what they backed out of. */
       const bought = r => r.d.kind === 'ADDED' || r.d.kind === 'NEW';
-      if (sort === 'size') rows.sort((a, b) => b.d.inn - a.d.inn);else if (sort === 'added') {
+      if (sort === 'moved') rows.sort((a, b) => b.d.inn + b.d.out - (a.d.inn + a.d.out));else if (sort === 'added') {
         rows.sort((a, b) => bought(b) - bought(a) || b.d.inn - a.d.inn);
       } else if (sort === 'reduced') {
         rows.sort((a, b) => bought(a) - bought(b) || b.d.out - a.d.out);
@@ -1890,7 +2141,7 @@ function ActivitySummary({
         out,
         moves
       };
-    }).filter(Boolean).sort((a, b) => sort === 'size' || sort === 'added' ? b.inn - a.inn : sort === 'reduced' ? b.out - a.out : b.rows[0].d.last - a.rows[0].d.last);
+    }).filter(Boolean).sort((a, b) => sort === 'moved' ? b.inn + b.out - (a.inn + a.out) : sort === 'added' ? b.inn - a.inn : sort === 'reduced' ? b.out - a.out : b.rows[0].d.last - a.rows[0].d.last);
   }, [events, wallets, sort]);
   if (!blocks.length) {
     return /*#__PURE__*/React.createElement("div", {
@@ -1981,7 +2232,13 @@ function ActivitySummary({
       fontWeight: 600,
       lineHeight: 1.35
     }
-  }, r.title), /*#__PURE__*/React.createElement(GoToMarket, {
+  }, r.title), /*#__PURE__*/React.createElement(OtherLeans, {
+    keyOf: r.key,
+    mineId: b.w.id,
+    events: allEvents,
+    wallets: wallets,
+    max: 3
+  }), /*#__PURE__*/React.createElement(GoToMarket, {
     e: r
   })), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2020,6 +2277,13 @@ function ActivitySummary({
     kind: r.outcome === 'YES' ? 'YES' : 'NO',
     width: 50
   }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("span", {
     "data-summary-market": r.key,
     onClick: () => onOpenMarket(r.key),
     title: r.title,
@@ -2030,7 +2294,12 @@ function ActivitySummary({
       color: C.ink2,
       cursor: 'pointer'
     }
-  }, r.title), /*#__PURE__*/React.createElement(Badge, {
+  }, r.title), /*#__PURE__*/React.createElement(OtherLeans, {
+    keyOf: r.key,
+    mineId: b.w.id,
+    events: allEvents,
+    wallets: wallets
+  })), /*#__PURE__*/React.createElement(Badge, {
     kind: r.d.kind
   }), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -2054,6 +2323,7 @@ function ActivitySummary({
 }
 function ActivityView({
   events,
+  allEvents,
   wallets,
   books,
   sel,
@@ -2063,7 +2333,7 @@ function ActivityView({
 }) {
   const narrow = useNarrow();
   const [sub, setSub] = useState('summary');
-  const [sumSort, setSumSort] = useState('size');
+  const [sumSort, setSumSort] = useState('moved');
   /* Everything your own wallets hold, so someone else's move in one of them
      can be flagged. */
   const mineKeys = useMemo(() => {
@@ -2182,6 +2452,9 @@ function ActivityView({
     on: sub === 'summary',
     onClick: () => setSub('summary')
   }, "Summary"), /*#__PURE__*/React.createElement(Chip, {
+    on: sub === 'shared',
+    onClick: () => setSub('shared')
+  }, "Shared markets"), /*#__PURE__*/React.createElement(Chip, {
     on: sub === 'every',
     onClick: () => setSub('every')
   }, "Every move")), sub === 'summary' && /*#__PURE__*/React.createElement("span", {
@@ -2213,8 +2486,15 @@ function ActivityView({
     style: {
       color: C.orange
     }
-  }, "\u2212", money(out)), " out"))), sub === 'summary' ? /*#__PURE__*/React.createElement(ActivitySummary, {
+  }, "\u2212", money(out)), " out"))), sub === 'shared' ? /*#__PURE__*/React.createElement(ContestedView, {
     events: events,
+    wallets: wallets,
+    now: now,
+    mineKeys: mineKeys,
+    onOpenMarket: onOpenMarket
+  }) : sub === 'summary' ? /*#__PURE__*/React.createElement(ActivitySummary, {
+    events: events,
+    allEvents: allEvents,
     byId: byId,
     now: now,
     sort: sumSort,
@@ -2272,7 +2552,13 @@ function ActivityView({
           fontWeight: 600,
           lineHeight: 1.35
         }
-      }, e.title), /*#__PURE__*/React.createElement(GoToMarket, {
+      }, e.title), /*#__PURE__*/React.createElement(OtherLeans, {
+        keyOf: e.key,
+        mineId: e.w,
+        events: allEvents,
+        wallets: wallets,
+        max: 3
+      }), /*#__PURE__*/React.createElement(GoToMarket, {
         e: e
       })), /*#__PURE__*/React.createElement("div", {
         style: {
@@ -2332,6 +2618,13 @@ function ActivityView({
       kind: e.outcome === 'YES' ? 'YES' : 'NO',
       width: 46
     }), /*#__PURE__*/React.createElement("span", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 8,
+        minWidth: 0
+      }
+    }, /*#__PURE__*/React.createElement("span", {
       "data-market": e.key,
       onClick: () => onOpenMarket(e.key),
       title: e.title,
@@ -2350,7 +2643,12 @@ function ActivityView({
         ev.currentTarget.style.color = C.ink2;
         ev.currentTarget.style.textDecoration = 'none';
       }
-    }, e.title), /*#__PURE__*/React.createElement(Tiny, {
+    }, e.title), /*#__PURE__*/React.createElement(OtherLeans, {
+      keyOf: e.key,
+      mineId: e.w,
+      events: allEvents,
+      wallets: wallets
+    })), /*#__PURE__*/React.createElement(Tiny, {
       style: {
         textAlign: 'right'
       }
@@ -2730,8 +3028,14 @@ function MarketRow({
       lineHeight: 1.35
     }
   }, m.title), /*#__PURE__*/React.createElement("span", {
-    "data-stop": true
-  }, /*#__PURE__*/React.createElement(IconBtn, {
+    "data-stop": true,
+    style: {
+      display: 'flex',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(GoToMarket, {
+    e: m
+  }), /*#__PURE__*/React.createElement(IconBtn, {
     title: watched ? 'Remove from watchlist' : 'Add to watchlist',
     tone: watched ? C.ink3 : C.blue,
     onClick: () => onToggleWatch(m.key)
@@ -2817,8 +3121,14 @@ function MarketRow({
       textAlign: 'right'
     }
   }, mine.length ? mine.length + ' move' + (mine.length === 1 ? '' : 's') : '—'), /*#__PURE__*/React.createElement("span", {
-    "data-stop": true
-  }, /*#__PURE__*/React.createElement(IconBtn, {
+    "data-stop": true,
+    style: {
+      display: 'flex',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/React.createElement(GoToMarket, {
+    e: m
+  }), /*#__PURE__*/React.createElement(IconBtn, {
     title: watched ? 'Remove from watchlist' : 'Add to watchlist',
     tone: watched ? C.ink3 : C.blue,
     onClick: () => onToggleWatch(m.key)
@@ -2907,6 +3217,370 @@ function MarketRow({
 }
 
 /* ------------------------------------------------- markets / watchlist */
+
+/* ------------------------------------------------- what moved on me */
+
+/* Your own book, ordered by how far each market has travelled. Not what
+   you did \u2014 what happened to you while you were not looking. */
+const DRIFT_SINCE = [['sync', 'Since last sync'], ['24', 'Last 24h'], ['48', 'Last 2 days'], ['168', 'Last 7 days']];
+function PortfolioView({
+  wallets,
+  books,
+  prices,
+  now,
+  onOpenMarket
+}) {
+  const narrow = useNarrow();
+  const [since, setSince] = useState('sync');
+  const mine = wallets.filter(w => w.mine);
+  const rows = useMemo(() => {
+    const nowSec = Math.floor(now / 1000);
+    const out = [];
+    mine.forEach(w => {
+      const b = books[w.id];
+      if (!b) return;
+      b.pos.forEach(p => {
+        const pts = prices[p.key];
+        const was = since === 'sync' ? priceBefore(pts) : priceAt(pts, nowSec - parseInt(since, 10) * 3600);
+        const move = was === null || !(was > 0) ? null : p.price - was;
+        out.push({
+          w,
+          p,
+          was,
+          move,
+          /* What the move is worth on the shares you actually hold. */
+          cash: move === null ? null : move * p.shares
+        });
+      });
+    });
+    return out.sort((a, b2) => {
+      if (a.move === null && b2.move === null) return b2.p.value - a.p.value;
+      if (a.move === null) return 1;
+      if (b2.move === null) return -1;
+      return Math.abs(b2.move) - Math.abs(a.move);
+    });
+  }, [mine, books, prices, since, now]);
+  if (!mine.length) {
+    return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: 26,
+        textAlign: 'center',
+        color: C.ink3,
+        fontSize: 13
+      }
+    }, "Mark one of your wallets as yours \\u2014 the checkbox when you add it \\u2014 and this tab follows it."));
+  }
+  const known = rows.filter(r => r.move !== null);
+  const up = known.filter(r => r.move > 0).length;
+  const down = known.filter(r => r.move < 0).length;
+  const net = known.reduce((a, r) => a + r.cash, 0);
+  const ROW = narrow ? {
+    display: 'block',
+    padding: '11px 14px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5
+  } : {
+    display: 'grid',
+    gridTemplateColumns: '30px 46px minmax(0,1fr) 86px 86px 92px 88px 26px',
+    gap: 10,
+    alignItems: 'center',
+    padding: '11px 16px',
+    borderTop: '1px solid #F2F4F7',
+    fontSize: 13.5
+  };
+  const moveCell = r => {
+    if (r.move === null) return /*#__PURE__*/React.createElement(Tiny, null, "no earlier price");
+    const c = r.move > 0 ? C.green : r.move < 0 ? C.red : C.ink3;
+    const pts = Math.abs(r.move) * 100;
+    return /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontWeight: 700,
+        color: c,
+        whiteSpace: 'nowrap'
+      }
+    }, r.move > 0 ? '\u25B2 ' : r.move < 0 ? '\u25BC ' : '', (pts < 1 ? pts.toFixed(1) : Math.round(pts)) + '\u00a2');
+  };
+  return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontWeight: 700
+    }
+  }, "Portfolio"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'flex',
+      gap: 6,
+      flexWrap: 'wrap'
+    }
+  }, DRIFT_SINCE.map(o => /*#__PURE__*/React.createElement(Chip, {
+    key: o[0],
+    on: since === o[0],
+    onClick: () => setSince(o[0])
+  }, o[1]))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontSize: 12,
+      color: C.ink3
+    }
+  }, rows.length, " market", rows.length === 1 ? '' : 's', known.length > 0 && /*#__PURE__*/React.createElement("span", null, " \\u00b7 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.green
+    }
+  }, up, " up"), ' ', "\\u00b7 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: C.red
+    }
+  }, down, " down"), ' ', "\\u00b7 ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: net >= 0 ? C.green : C.red,
+      fontWeight: 700
+    }
+  }, (net >= 0 ? '+' : '\u2212') + money(Math.abs(net)))))), !rows.length && /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: 26,
+      textAlign: 'center',
+      color: C.ink3,
+      fontSize: 13
+    }
+  }, "Nothing held. Press Sync."), rows.map(r => narrow ? /*#__PURE__*/React.createElement("div", {
+    key: r.w.id + r.p.key + r.p.asset,
+    "data-drift": r.p.key,
+    style: ROW
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8
+    }
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: r.p.icon,
+    size: 24
+  }), /*#__PURE__*/React.createElement("span", {
+    onClick: () => onOpenMarket(r.p.key),
+    style: {
+      flex: 1,
+      minWidth: 0,
+      fontWeight: 600,
+      lineHeight: 1.35,
+      cursor: 'pointer'
+    }
+  }, r.p.title), /*#__PURE__*/React.createElement(GoToMarket, {
+    e: r.p
+  })), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 9,
+      marginTop: 7,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(Badge, {
+    kind: r.p.outcome === 'YES' ? 'YES' : 'NO',
+    width: 44
+  }), moveCell(r), /*#__PURE__*/React.createElement(Tiny, null, cents(r.was) ? cents(r.was) + ' \u2192 ' + cents(r.p.price) : cents(r.p.price)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontWeight: 700
+    }
+  }, money(r.p.value)))) : /*#__PURE__*/React.createElement("div", {
+    key: r.w.id + r.p.key + r.p.asset,
+    "data-drift": r.p.key,
+    style: ROW
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: r.p.icon,
+    size: 28
+  }), /*#__PURE__*/React.createElement(Badge, {
+    kind: r.p.outcome === 'YES' ? 'YES' : 'NO',
+    width: 46
+  }), /*#__PURE__*/React.createElement("span", {
+    onClick: () => onOpenMarket(r.p.key),
+    title: r.p.title,
+    style: {
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      color: C.ink2,
+      cursor: 'pointer'
+    }
+  }, r.p.title), /*#__PURE__*/React.createElement("span", {
+    style: {
+      textAlign: 'right'
+    }
+  }, moveCell(r)), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      textAlign: 'right'
+    }
+  }, cents(r.was) ? cents(r.was) + ' \u2192 ' + cents(r.p.price) : cents(r.p.price)), /*#__PURE__*/React.createElement("span", {
+    style: {
+      textAlign: 'right',
+      fontWeight: 600,
+      color: r.cash === null ? C.ink3 : r.cash > 0 ? C.green : r.cash < 0 ? C.red : C.ink3
+    },
+    title: "What that move is worth on the shares you hold"
+  }, r.cash === null ? '\u2014' : (r.cash >= 0 ? '+' : '\u2212') + money(Math.abs(r.cash))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      textAlign: 'right',
+      fontWeight: 600
+    }
+  }, money(r.p.value)), /*#__PURE__*/React.createElement(GoToMarket, {
+    e: r.p
+  }))));
+}
+
+/* ----------------------------------------------------- against you */
+
+/* A wallet leaning the other way in a market you hold. Not advice \u2014 just
+   the thing you would want to have noticed. */
+function AlertsView({
+  wallets,
+  books,
+  events,
+  cutoff,
+  now,
+  onOpenMarket
+}) {
+  const narrow = useNarrow();
+  const alerts = useMemo(() => {
+    const mine = {};
+    wallets.filter(w => w.mine).forEach(w => {
+      const b = books[w.id];
+      if (b) b.pos.forEach(p => {
+        mine[p.key] = p;
+      });
+    });
+    const byMarket = {};
+    events.forEach(e => {
+      if (e.at < cutoff) return;
+      const held = mine[e.key];
+      if (!held) return;
+      const w = wallets.filter(x => x.id === e.w)[0];
+      if (!w || w.mine) return;
+      const lean = driftOf(e.kind, e.outcome);
+      const myLean = held.outcome === 'YES' ? 'yes' : 'no';
+      if (!lean || lean === myLean) return; // only the ones against you
+      const m = byMarket[e.key] || (byMarket[e.key] = {
+        held,
+        byWallet: {}
+      });
+      (m.byWallet[w.id] || (m.byWallet[w.id] = {
+        w,
+        es: []
+      })).es.push(e);
+    });
+    return Object.keys(byMarket).map(k => {
+      const m = byMarket[k];
+      const who = Object.keys(m.byWallet).map(id => {
+        const g = m.byWallet[id];
+        const d = digest(g.es);
+        return {
+          w: g.w,
+          d,
+          against: d ? Math.abs(d.net === 0 ? d.out : d.net) : 0,
+          last: d ? d.last : 0
+        };
+      }).sort((a, b) => b.against - a.against);
+      return {
+        key: k,
+        held: m.held,
+        who,
+        total: who.reduce((a, x) => a + x.against, 0),
+        last: Math.max.apply(null, who.map(x => x.last))
+      };
+    }).sort((a, b) => b.total - a.total);
+  }, [wallets, books, events, cutoff]);
+  if (!alerts.length) {
+    return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+      style: {
+        fontSize: 13,
+        fontWeight: 700
+      }
+    }, "Alerts"), /*#__PURE__*/React.createElement(Tiny, null, "wallets leaning against a market you hold")), /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: 26,
+        textAlign: 'center',
+        color: C.ink3,
+        fontSize: 13
+      }
+    }, "Nobody has moved against you in this window."));
+  }
+  return /*#__PURE__*/React.createElement(Card, null, /*#__PURE__*/React.createElement(CardHead, null, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 13,
+      fontWeight: 700
+    }
+  }, "Alerts"), /*#__PURE__*/React.createElement(Tiny, null, "wallets leaning against a market you hold"), /*#__PURE__*/React.createElement("span", {
+    style: {
+      marginLeft: 'auto',
+      fontSize: 12,
+      color: C.ink3
+    }
+  }, alerts.length, " market", alerts.length === 1 ? '' : 's')), alerts.map(a => /*#__PURE__*/React.createElement("div", {
+    key: a.key,
+    "data-alert": a.key,
+    style: {
+      padding: '12px 15px',
+      borderTop: '1px solid #F2F4F7',
+      borderLeft: '3px solid ' + C.orange
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 9
+    }
+  }, /*#__PURE__*/React.createElement(MarketIcon, {
+    src: a.held.icon,
+    size: 26
+  }), /*#__PURE__*/React.createElement(Badge, {
+    kind: a.held.outcome === 'YES' ? 'YES' : 'NO',
+    width: 44
+  }), /*#__PURE__*/React.createElement("span", {
+    onClick: () => onOpenMarket(a.key),
+    style: {
+      flex: 1,
+      minWidth: 0,
+      fontWeight: 600,
+      cursor: 'pointer',
+      lineHeight: 1.35,
+      whiteSpace: narrow ? 'normal' : 'nowrap',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    }
+  }, a.held.title), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      whiteSpace: 'nowrap'
+    }
+  }, "you hold ", money(a.held.value)), /*#__PURE__*/React.createElement(GoToMarket, {
+    e: a.held
+  })), a.who.map(x => /*#__PURE__*/React.createElement("div", {
+    key: x.w.id,
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      marginTop: 7,
+      paddingLeft: 2,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/React.createElement(WalletMark, {
+    w: x.w,
+    size: 18
+  }), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12.5,
+      fontWeight: 650
+    }
+  }, x.w.label), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 12.5,
+      fontWeight: 700,
+      color: driftColour(driftOf(x.d.kind, x.d.kind === 'EXITED' || x.d.kind === 'REDUCED' ? a.held.outcome : x.d.outcome))
+    }
+  }, x.d.text), /*#__PURE__*/React.createElement(Tiny, {
+    style: {
+      marginLeft: 'auto'
+    }
+  }, ago(x.last, now)))))));
+}
 
 /* --------------------------------------------------- the compare tab */
 function CompareView({
@@ -3372,6 +4046,11 @@ function WalletsView({
 }) {
   const narrow = useNarrow();
   const [sort, setSort] = useState('size');
+  /* Fourteen rows is enough to glance at; the rest arrive twenty at a time
+     so a wallet holding three hundred markets does not cost anything until
+     you ask for it. */
+  const [shown, setShown] = useState({});
+  const limitFor = id => shown[id] || 14;
   return /*#__PURE__*/React.createElement("div", null, wallets.map(w => {
     const b = books[w.id];
     if (!b) return null;
@@ -3427,7 +4106,7 @@ function WalletsView({
         fontSize: 12,
         color: C.ink3
       }
-    }, money(b.tot), " \xB7 ", b.pos.length, " markets")), ps.slice(0, 14).map(p => {
+    }, money(b.tot), " \xB7 ", b.pos.length, " markets")), ps.slice(0, limitFor(w.id)).map(p => {
       const t = touched[p.key];
       if (narrow) {
         return /*#__PURE__*/React.createElement("div", {
@@ -3490,12 +4169,25 @@ function WalletsView({
       }, t ? /*#__PURE__*/React.createElement(Badge, {
         kind: t.kind
       }) : /*#__PURE__*/React.createElement(Tiny, null, "\u2014")));
-    }), b.pos.length > 14 && /*#__PURE__*/React.createElement("div", {
+    }), ps.length > limitFor(w.id) && /*#__PURE__*/React.createElement("div", {
       style: {
-        padding: '8px 15px',
-        borderTop: '1px solid #F2F4F7'
+        padding: '9px 15px',
+        borderTop: '1px solid #F2F4F7',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10
       }
-    }, /*#__PURE__*/React.createElement(Tiny, null, "+ ", b.pos.length - 14, " smaller positions")));
+    }, /*#__PURE__*/React.createElement(Btn, {
+      "data-more": w.id,
+      onClick: () => setShown(Object.assign({}, shown, {
+        [w.id]: limitFor(w.id) + 20
+      }))
+    }, "Show 20 more"), /*#__PURE__*/React.createElement(Tiny, null, ps.length - limitFor(w.id), " smaller position", ps.length - limitFor(w.id) === 1 ? '' : 's', " not shown"), limitFor(w.id) > 14 && /*#__PURE__*/React.createElement(Btn, {
+      kind: "ghost",
+      onClick: () => setShown(Object.assign({}, shown, {
+        [w.id]: 14
+      }))
+    }, "Collapse")));
   }));
 }
 
@@ -3792,12 +4484,16 @@ function App() {
     text: 'This page is open as a file, so the browser will not let it reach ' + 'Polymarket. Put it on your GitHub Pages address and open it there.'
   } : null);
   const [now, setNow] = useState(Date.now());
+  /* Six tabs plus the window chips crowd a laptop too, not just a phone. */
+  const tight = useNarrow(1180);
+  const [prices, setPrices] = useState({});
   const narrow = useNarrow();
   const wRef = useRef([]);
   const bRef = useRef({});
   const eRef = useRef({});
   const watRef = useRef([]);
   const syRef = useRef({});
+  const prRef = useRef({});
   const putWallets = v => {
     wRef.current = v;
     setWallets(v);
@@ -3823,6 +4519,11 @@ function App() {
     syRef.current = v;
     Store.set(K_SYNCED, v);
   };
+  const putPrices = v => {
+    prRef.current = v;
+    setPrices(v);
+    Store.set(K_PRICES, v);
+  };
   useEffect(() => {
     (async () => {
       const w = await Store.get(K_WALLETS, []);
@@ -3830,6 +4531,9 @@ function App() {
       const e = await Store.get(K_EVENTS, {});
       const t = await Store.get(K_WATCH, []);
       const p = await Store.get(K_PREFS, null);
+      const pr = await Store.get(K_PRICES, {});
+      prRef.current = pr && typeof pr === 'object' ? pr : {};
+      setPrices(prRef.current);
       const sy = await Store.get(K_SYNCED, {});
       syRef.current = sy && typeof sy === 'object' ? sy : {};
       const rl = await Store.get(K_RELAY, '');
@@ -3959,6 +4663,7 @@ function App() {
     putBooks(nb);
     putEvents(ne);
     putSynced(marks);
+    putPrices(logPrices(prRef.current, nb, wRef.current, Math.floor(Date.now() / 1000)));
     setNow(Date.now());
 
     /* Your own markets follow themselves onto the list. */
@@ -4035,24 +4740,32 @@ function App() {
   /* every market anyone in the comparison holds, or touched in the window */
   const index = useMemo(() => {
     const ix = {};
-    const put = (key, title, icon) => {
+    /* Carries the slugs too, so a market row can link out the way an
+       activity row does. */
+    const put = src => {
+      const key = src && src.key;
       if (!key) return null;
       if (!ix[key]) ix[key] = {
         key,
-        title,
-        icon: icon || null,
+        title: src.title,
+        icon: src.icon || null,
+        slug: src.slug || '',
+        eventSlug: src.eventSlug || '',
         holders: [],
         resolved: false
       };
-      if (icon && !ix[key].icon) ix[key].icon = icon;
-      if (title && title.length < ix[key].title.length) ix[key].title = title;
-      return ix[key];
+      const m = ix[key];
+      if (src.icon && !m.icon) m.icon = src.icon;
+      if (src.slug && !m.slug) m.slug = src.slug;
+      if (src.eventSlug && !m.eventSlug) m.eventSlug = src.eventSlug;
+      if (src.title && src.title.length < m.title.length) m.title = src.title;
+      return m;
     };
     forMarkets.forEach(w => {
       const b = books[w.id];
       if (b) {
         b.pos.forEach(p => {
-          const m = put(p.key, p.title, p.icon);
+          const m = put(p);
           if (m) m.holders.push({
             w: w.id,
             outcome: p.outcome,
@@ -4067,7 +4780,7 @@ function App() {
         });
       }
       (events[w.id] || []).forEach(e => {
-        if (e.at >= cutoff) put(e.key, e.title, e.icon);
+        if (e.at >= cutoff) put(e);
       });
     });
     Object.keys(ix).forEach(k => {
@@ -4121,7 +4834,10 @@ function App() {
       fontSize: 13
     }
   }, "Loading\u2026");
-  const TABS = [['activity', 'Activity'], ['markets', 'Markets'], ['compare', 'Compare'], ['wallets', 'Wallets']];
+
+  /* Alerts and Portfolio sit near the front because they are the two you
+     open to find out whether anything needs you. */
+  const TABS = [['activity', 'Activity'], ['alerts', 'Alerts'], ['portfolio', 'Portfolio'], ['markets', 'Markets'], ['compare', 'Compare'], ['wallets', 'Wallets']];
   return /*#__PURE__*/React.createElement("div", {
     style: {
       minHeight: '100vh'
@@ -4183,7 +4899,12 @@ function App() {
       background: C.card,
       border: '1px solid ' + C.border,
       borderRadius: 8,
-      padding: 3
+      padding: 3,
+      overflowX: 'auto',
+      maxWidth: '100%',
+      flexShrink: 1,
+      WebkitOverflowScrolling: 'touch',
+      scrollbarWidth: 'none'
     }
   }, TABS.map(t => /*#__PURE__*/React.createElement("button", {
     key: t[0],
@@ -4193,11 +4914,13 @@ function App() {
       color: tab === t[0] ? C.ink : C.ink3,
       border: 'none',
       borderRadius: 6,
-      padding: '6px 13px',
+      padding: '6px 10px',
       font: 'inherit',
       fontSize: 12.5,
       fontWeight: 600,
-      cursor: 'pointer'
+      cursor: 'pointer',
+      whiteSpace: 'nowrap',
+      flexShrink: 0
     }
   }, t[1]))), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -4209,7 +4932,7 @@ function App() {
       gap: 6,
       alignItems: 'center'
     }
-  }, !narrow && /*#__PURE__*/React.createElement("span", {
+  }, !tight && /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 10.5,
       letterSpacing: 0.7,
@@ -4312,6 +5035,7 @@ function App() {
     onClick: () => setAdding(true)
   }, "Add a wallet"))) : tab === 'activity' ? /*#__PURE__*/React.createElement(ActivityView, {
     events: feed,
+    allEvents: allEvents,
     wallets: wallets,
     books: books,
     sel: sel,
@@ -4336,6 +5060,25 @@ function App() {
     now: now,
     onToggleWatch: toggleWatch,
     onUnfocus: () => setFocus(null)
+  }) : tab === 'alerts' ? /*#__PURE__*/React.createElement(AlertsView, {
+    wallets: wallets,
+    books: books,
+    events: marketEvents,
+    cutoff: cutoff,
+    now: now,
+    onOpenMarket: k => {
+      setFocus(k);
+      setTab('markets');
+    }
+  }) : tab === 'portfolio' ? /*#__PURE__*/React.createElement(PortfolioView, {
+    wallets: wallets,
+    books: books,
+    prices: prices,
+    now: now,
+    onOpenMarket: k => {
+      setFocus(k);
+      setTab('markets');
+    }
   }) : tab === 'compare' ? /*#__PURE__*/React.createElement(CompareView, {
     markets: markets.filter(m => watch.indexOf(m.key) >= 0),
     wallets: forMarkets,
