@@ -591,7 +591,7 @@ const C = {
   ink2: '#3F4552',
   ink3: '#6B7280'
 };
-const APP_VERSION = 'v19';
+const APP_VERSION = 'v20';
 const APP_BUILT = '2026-12-19';
 const MONO = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
@@ -1958,15 +1958,22 @@ function OtherLeans({
    ones where something is actually going on. */
 function ContestedView({
   events,
+  facts,
   wallets,
   now,
   onOpenMarket,
   mineKeys
 }) {
   const narrow = useNarrow();
+  /* Its own range, rather than the header's window. Who else is in a market
+     is a fact about the last few weeks; reading it through a 24h chip makes
+     the whole tab empty itself every time you sync. */
+  const [range, setRange] = useState(720);
   const rows = useMemo(() => {
+    const floor = Math.floor(now / 1000) - range * 3600;
     const byMarket = {};
     events.forEach(e => {
+      if (e.at < floor) return;
       const w = wallets.filter(x => x.id === e.w)[0];
       if (!w || w.mine) return; // your own moves are not a crowd
       const m = byMarket[e.key] || (byMarket[e.key] = {
@@ -1998,25 +2005,42 @@ function ContestedView({
       });
       return {
         key: k,
-        e: m.e,
+        e: factOf(facts, m.e),
         who,
         split: Object.keys(leans).length > 1,
         total: who.reduce((a, x) => a + x.size, 0),
         last: Math.max.apply(null, who.map(x => x.d.last))
       };
     }).filter(Boolean).sort((a, b) => b.total - a.total);
-  }, [events, wallets]);
+  }, [events, wallets, range, now]);
+
+  /* Worded, not abbreviated, so these never read as the header's window
+     chips — they are a different question. */
+  const RANGES = [[168, 'the week'], [720, 'the month'], [1104, 'everything stored']];
+  const chips = /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 6,
+      alignItems: 'center',
+      padding: '10px 15px',
+      borderTop: '1px solid #F2F4F7'
+    }
+  }, /*#__PURE__*/React.createElement(Tiny, null, "markets two of them are both in, over"), RANGES.map(r => /*#__PURE__*/React.createElement(Chip, {
+    key: r[0],
+    on: range === r[0],
+    onClick: () => setRange(r[0])
+  }, r[1])));
   if (!rows.length) {
-    return /*#__PURE__*/React.createElement("div", {
+    return /*#__PURE__*/React.createElement("div", null, chips, /*#__PURE__*/React.createElement("div", {
       style: {
         padding: 26,
         textAlign: 'center',
         color: C.ink3,
         fontSize: 13
       }
-    }, "No market has had two of them in it this window.");
+    }, "No market has had two of them in it over this stretch."));
   }
-  return /*#__PURE__*/React.createElement("div", null, rows.map(r => /*#__PURE__*/React.createElement("div", {
+  return /*#__PURE__*/React.createElement("div", null, chips, rows.map(r => /*#__PURE__*/React.createElement("div", {
     key: r.key,
     "data-contested": r.key,
     style: {
@@ -2090,6 +2114,7 @@ function ContestedView({
 function ActivitySummary({
   events,
   allEvents,
+  facts,
   wallets,
   byId,
   onOpenMarket,
@@ -2110,14 +2135,15 @@ function ActivitySummary({
       const rows = Object.keys(markets).map(k => {
         const es = markets[k];
         const d = digest(es);
+        const f = factOf(facts, es[0]);
         return d && {
           key: k,
-          title: es[0].title,
-          icon: es[0].icon,
+          title: f.title,
+          icon: f.icon,
           outcome: es[0].outcome,
           fresh: es.some(e => e.fresh),
-          slug: es[0].slug,
-          eventSlug: es[0].eventSlug,
+          slug: f.slug,
+          eventSlug: f.eventSlug,
           avg: avgFill(es),
           d
         };
@@ -2142,7 +2168,7 @@ function ActivitySummary({
         moves
       };
     }).filter(Boolean).sort((a, b) => sort === 'moved' ? b.inn + b.out - (a.inn + a.out) : sort === 'added' ? b.inn - a.inn : sort === 'reduced' ? b.out - a.out : b.rows[0].d.last - a.rows[0].d.last);
-  }, [events, wallets, sort]);
+  }, [events, wallets, sort, facts]);
   if (!blocks.length) {
     return /*#__PURE__*/React.createElement("div", {
       style: {
@@ -2324,6 +2350,8 @@ function ActivitySummary({
 function ActivityView({
   events,
   allEvents,
+  stored,
+  facts,
   wallets,
   books,
   sel,
@@ -2487,14 +2515,16 @@ function ActivityView({
       color: C.orange
     }
   }, "\u2212", money(out)), " out"))), sub === 'shared' ? /*#__PURE__*/React.createElement(ContestedView, {
-    events: events,
+    events: stored || events,
+    facts: facts,
     wallets: wallets,
     now: now,
     mineKeys: mineKeys,
     onOpenMarket: onOpenMarket
   }) : sub === 'summary' ? /*#__PURE__*/React.createElement(ActivitySummary, {
     events: events,
-    allEvents: allEvents,
+    allEvents: stored || allEvents,
+    facts: facts,
     byId: byId,
     now: now,
     sort: sumSort,
@@ -2522,6 +2552,8 @@ function ActivityView({
     const held = b && b.pos.filter(p => p.key === e.key)[0];
     const big = b && b.pos.length ? b.pos[0].pct : 1;
     const up = e.kind === 'ADDED' || e.kind === 'NEW';
+    /* Name and picture from the market, not from this one trade. */
+    const f = factOf(facts, e);
     if (narrow) {
       return /*#__PURE__*/React.createElement("div", {
         key: e.at + '-' + e.asset + '-' + i,
@@ -2539,7 +2571,7 @@ function ActivityView({
         w: w,
         size: 20
       }), /*#__PURE__*/React.createElement(MarketIcon, {
-        src: e.icon,
+        src: f.icon,
         size: 24
       }), /*#__PURE__*/React.createElement("span", {
         "data-market": e.key,
@@ -2552,14 +2584,14 @@ function ActivityView({
           fontWeight: 600,
           lineHeight: 1.35
         }
-      }, e.title), /*#__PURE__*/React.createElement(OtherLeans, {
+      }, f.title), /*#__PURE__*/React.createElement(OtherLeans, {
         keyOf: e.key,
         mineId: e.w,
-        events: allEvents,
+        events: stored || allEvents,
         wallets: wallets,
         max: 3
       }), /*#__PURE__*/React.createElement(GoToMarket, {
-        e: e
+        e: f
       })), /*#__PURE__*/React.createElement("div", {
         style: {
           display: 'flex',
@@ -2610,7 +2642,7 @@ function ActivityView({
       w: w,
       size: 24
     }), /*#__PURE__*/React.createElement(MarketIcon, {
-      src: e.icon,
+      src: f.icon,
       size: 32
     }), /*#__PURE__*/React.createElement(Badge, {
       kind: e.kind
@@ -2627,7 +2659,7 @@ function ActivityView({
     }, /*#__PURE__*/React.createElement("span", {
       "data-market": e.key,
       onClick: () => onOpenMarket(e.key),
-      title: e.title,
+      title: f.title,
       style: {
         whiteSpace: 'nowrap',
         overflow: 'hidden',
@@ -2643,10 +2675,10 @@ function ActivityView({
         ev.currentTarget.style.color = C.ink2;
         ev.currentTarget.style.textDecoration = 'none';
       }
-    }, e.title), /*#__PURE__*/React.createElement(OtherLeans, {
+    }, f.title), /*#__PURE__*/React.createElement(OtherLeans, {
       keyOf: e.key,
       mineId: e.w,
-      events: allEvents,
+      events: stored || allEvents,
       wallets: wallets
     })), /*#__PURE__*/React.createElement(Tiny, {
       style: {
@@ -2671,7 +2703,7 @@ function ActivityView({
       colour: w.colour,
       biggest: big
     }), /*#__PURE__*/React.createElement(GoToMarket, {
-      e: e
+      e: f
     }));
   }))));
 }
@@ -3217,6 +3249,55 @@ function MarketRow({
 }
 
 /* ------------------------------------------------- markets / watchlist */
+
+/* --------------------------------------------------- market facts
+
+   A market's name and picture belong to the market, not to whichever trade
+   happened to be read first. The activity feed does not always carry an
+   icon, so a row built from one event could show a blank box while the
+   position for the same market had the picture all along \u2014 and could lose
+   it again when a newer, barer event arrived. This gathers the best copy of
+   each fact from everywhere it appears, once, and everything reads from it. */
+function marketFacts(books, eventsByWallet) {
+  const ix = {};
+  const take = src => {
+    const k = src && src.key;
+    if (!k) return;
+    const m = ix[k] || (ix[k] = {
+      key: k,
+      title: '',
+      icon: null,
+      slug: '',
+      eventSlug: ''
+    });
+    if (src.icon && !m.icon) m.icon = src.icon;
+    if (src.slug && !m.slug) m.slug = src.slug;
+    if (src.eventSlug && !m.eventSlug) m.eventSlug = src.eventSlug;
+    /* Shortest non-empty title: the feed sometimes appends the outcome. */
+    if (src.title && (!m.title || src.title.length < m.title.length)) m.title = src.title;
+  };
+  Object.keys(books || {}).forEach(id => {
+    const b = books[id];
+    if (b) b.pos.forEach(take);
+  });
+  Object.keys(eventsByWallet || {}).forEach(id => {
+    (eventsByWallet[id] || []).forEach(take);
+  });
+  return ix;
+}
+
+/* A row's market, as well as we know it. */
+function factOf(facts, e) {
+  const f = facts && facts[e.key];
+  if (!f) return e;
+  return {
+    key: e.key,
+    title: f.title || e.title,
+    icon: f.icon || e.icon,
+    slug: f.slug || e.slug,
+    eventSlug: f.eventSlug || e.eventSlug
+  };
+}
 
 /* ------------------------------------------------- what moved on me */
 
@@ -4487,6 +4568,9 @@ function App() {
   /* Six tabs plus the window chips crowd a laptop too, not just a phone. */
   const tight = useNarrow(1180);
   const [prices, setPrices] = useState({});
+  /* Built from every book and every stored event, so a market's name and
+     picture never depend on which trade was read last. */
+  const facts = useMemo(() => marketFacts(books, events), [books, events]);
   const narrow = useNarrow();
   const wRef = useRef([]);
   const bRef = useRef({});
@@ -4720,6 +4804,17 @@ function App() {
   }, [forFeed, events, cutoff]);
   const feed = useMemo(() => sel ? allEvents.filter(e => e.w === sel) : allEvents, [allEvents, sel]);
   /* The comparison counts your own moves even though the feed does not. */
+  /* Everything still stored for the wallets in play, with no window applied.
+     Shared markets and the little wallet marks read from this: who else is
+     in a market is a fact about the last few weeks, and should not blink out
+     because you flipped the chip to 24h. */
+  const storedEvents = useMemo(() => {
+    const out = [];
+    forMarkets.forEach(w => {
+      (events[w.id] || []).forEach(e => out.push(e));
+    });
+    return out.sort((a, b) => b.at - a.at);
+  }, [forMarkets, events]);
   const marketEvents = useMemo(() => {
     const out = [];
     forMarkets.forEach(w => {
@@ -5036,6 +5131,8 @@ function App() {
   }, "Add a wallet"))) : tab === 'activity' ? /*#__PURE__*/React.createElement(ActivityView, {
     events: feed,
     allEvents: allEvents,
+    stored: storedEvents,
+    facts: facts,
     wallets: wallets,
     books: books,
     sel: sel,
